@@ -1,18 +1,66 @@
-Math
-====
+Mathematics and Physics
+=======================
 
-.. image:: ../images/map-of-mathematics.png
+Here is a collection of my notes on mathematics and physics, organized by area.
+
+Mathematical foundations:
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
 
-   electronics
+   maps
+   foundations
    beautiful-proofs
-   machine-learning
-   algorithms
-   physics-I
-   eigenvalues-and-eigenvectors
-   probability-basics
-   lagrange-dual-function
 
+- TODO: proof techniques
+
+Continuous Mathematics:
+
+.. toctree::
+   :maxdepth: 2
+
+   linear-algebra
+
+- TODO: Real Analysis
+- TODO: more linear algebra concepts
+
+Probability:
+
+.. toctree::
+   :maxdepth: 2
+
+   probability-theory
+   probability-distributions
+   bayesian-curve-fitting
+
+- TODO: information theory
+
+Machine learning and optimization:
+
+.. toctree::
+   :maxdepth: 2
+
+   optimization
+   machine-learning
+
+Theoretical computer science:
+
+.. toctree::
+   :maxdepth: 2
+
+   algorithms
+   formal-languages
+
+- TODO: theory of computation
+- TODO: bisimulation relation
+
+Physics:
+
+.. toctree::
+   :maxdepth: 2
+
+   physics/cinematics
+   physics/dynamics
+   physics/work
+   physics/thermodynamics
+   physics/electronics

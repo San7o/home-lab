@@ -1,0 +1,2411 @@
+Cinematica
+==========
+
+La cinematica e’ quella branca della meccanica che studia il moto dei
+corpi ricorrendo esclusivamente alle nozioni di spazio e di tempo,
+indipendentemente dalle cause (forze) del moto stesso di cui si occupa
+invece la dinamica.
+
+Vettori
+-------
+
+Un vettore e’ caratterizzato da:
+
+-  verso (“punta”)
+-  direzione (retta)
+-  lunghezza (o modulo)
+
+Operazioni tra vettori:
+
+1. **Somma**: :math:`\vec{c} = \vec{a} + \vec{b}` e’ uguale alla somma
+   degli elementi individuali
+
+   -  graficamente questo so può rappresentare con il metodo del
+      parallelogramma o il metodo del punta-coda
+
+2. **Prodotto**: :math:`\vec{w}=c\vec{v}` e’ uguale al prodotto di tutti
+   gli elementi di v
+
+   -  :math:`|v^2|=\sum_{i=0}^{N} v_i^2`
+
+3. **Sottrazione**:
+   :math:`\vec{d}=\vec{a}-\vec{b} = \vec{a} + -1 * \vec{b}`
+4. **Prodotto scalare**: :math:`s = \vec{a} * \vec{b}`
+
+   -  :math:`\vec{a} * \vec{b} = cos(\theta) |\vec{a}| |\vec{b}|`
+
+Moto rettilineo uniforme
+------------------------
+
+La legge oraria del moto uniforme, ossia lo spazio in funzione del
+tempo, ha accelerazione nulla ed e’ la seguente:
+
+.. math::  \vec{X}(t) = \vec{X_0} + \vec{v}(t-t_0) 
+
+Moto rettilineo uniformemente accelerato
+----------------------------------------
+
+Nel moto rettilineo uniformemente accelerato, l’accelerazione non e’
+nulla, bensi’ costante. La funzione della velocità e dello spazio sono
+le seguenti:
+
+.. math::  (1)\ \vec v(t) = \vec{v_i} + a\Delta t
+
+.. math::  (2)\ \vec{X}(t) = \vec{X_i} + \vec{v_i}\Delta t + \frac{1}{2}a\Delta t^2 
+
+Equazione della velocità
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sappiamo che, per definizione:
+
+.. math::  \vec{a} = \lim_{\Delta t \to 0} \frac{\Delta \vec{v}}{\Delta t} = \frac{d\vec{v}}{dt}
+
+.. math::  \vec{a}\ dt = d\vec{v} 
+
+Integriamo ora a destra e a sinistra:
+
+.. math::  \int_{t_i}^{t_f} a\ dt = \int_{t_i}^{t_f} d\vec{v} 
+
+Per la proprietà fondamentale degli integrali, l’integrale di :math:`dt`
+è proprio :math:`\Delta t`. Lo stesso discorso vale per delta v:
+
+.. math::  \vec{a} \Delta t = \Delta \vec{v} 
+
+Dunque
+
+.. math::  \vec{v_f} = \vec{v_i} + a\Delta t 
+
+Equazione dello spazio
+~~~~~~~~~~~~~~~~~~~~~~
+
+Per il moto rettilineo uniforme, vale:
+
+.. math::  \vec{X}(t) = \vec{X_0} + \vec{v}\Delta t
+
+.. math::  \vec{X}(t) = \vec{X_0} + \vec{v} \int_{0}^{t_f} dt 
+
+.. math::  \vec{X}(t) = \vec{X_0} + \int_{0}^{t_f}\vec{v}dt 
+
+Sostituisco :math:`v` con quanto risultato precedentemente:
+
+.. math::  \vec{X}(t) = \vec{X_0} + \int_{0}^{t_f} (\vec{v_i} +a \Delta t) dt 
+
+.. math::  \vec{X}(t) = \vec{X_0} + \int_{0}^{t_f}\vec{v_i} dt + \int_{0}^{t_f} a\Delta t dt 
+
+.. math::  \vec{X}(t) = \vec{X_0} + \vec{v_i}\Delta t + \frac{1}{2}a\Delta t^2 
+
+Alternativamente, si puo’ vedere lo spazio come la somma di tanti
+piccoli spazi :math:`S=\int dS`, dove ogni differenza di spazio e’ data
+da :math:`dS = v_f dt` e dalla definizione di accelerazione
+:math:`v_f = a\Delta t + v_o`, dunque
+:math:`S = \int (a \Delta t + v_o) dt = S_o + v_o \Delta t + \frac{1}{2}a\Delta t^2`
+
+Moto Parabolico
+---------------
+
+Osserviamo che il moto parabolico può essere visto come l’unione di due
+moti rettilinei:
+
+-  sull’asse :math:`x`, un moto rettilineo uniforme
+-  sull’asse :math:`y`, un moto rettilineo uniformemente accelerato
+
+.. math:: x=v_{0x}t
+
+.. math:: y=v_{oy}t -\frac{1}{2}gt^2
+
+Allora:
+
+.. math:: y = -\frac{g}{2v_{ox}^2}x^2 + \frac{v_{0y}}{v_0x}x+0
+
+Infatti l’equazione rappresenta proprio il moto di una parabola.
+
+.. math:: y = ax^2 + bx + c
+
+-  :math:`a` e’ sempre minore di 0
+-  :math:`b = tan(\alpha)`
+-  :math:`x_{max}` si ottiene ponendo la derivata dello spazio a 0
+-  la gittata si ottiene ponendo :math:`y` a 0
+
+Un’altra definizione di parabola e’ come il luogo geometrico dei punti
+equidistanti da un punto fisso, detto *fuoco* e da una retta, detta
+*direttrice*.
+
+Moto armonico
+-------------
+
+La funzione oraria del moto armonico e’ sa seguente:
+
+.. math::  X(t) = A sin(\omega t + \phi) 
+
+Dove chiamiamo:
+
+-  :math:`A`: ampiezza di oscillazione
+-  :math:`w`: pulsazione
+-  :math:`\phi`: fase
+
+La :math:`\phi` rappresenta la traslazione dallo 0 sull’asse del tempo.
+Osservando l’analisi dimensionale, vale che :math:`A` e’ una lunghezza e
+:math:`wt` e’ una quantità non dimensionale. Di conseguenza omega delve
+essere :math:`|\frac{1}{t}|` scritto anche :math:`T^{-1}`. Nella
+prossima sezione mostreremo che vale :math:`\omega T = 2 \pi` dunque
+omega si può misurare anche in :math:`\frac{rad}{s}`.
+
+Periodo del moto armonico
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Una funzione f(x) si dice periodica con periodo T se
+
+.. math::  f(x+T) = f(x)\ \forall x \in D_f 
+
+Ci chiediamo ora per quale :math:`T` vale la seguente espressione:
+
+.. math::  sin(\omega t + \phi) =?\ sin(\omega (T+t) +\phi)
+
+Assumiamo la fase nulla. Deve valere che
+
+.. math::  sin(\omega (T+t)) = sin(\omega t + 2 \pi) 
+
+Questo si verifica se
+
+.. math::  \omega (T+t) = \omega t +2\pi 
+
+.. math::  \omega T = 2 \pi 
+
+.. math::  T = \frac{2 \pi}{\omega} 
+
+Velocità e accelerazione del moto armonico
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Possiamo derivare lo spazio per ottenere l’equazione della velocità:
+
+.. math::  v(t) = \omega A cos(\omega T + \phi) 
+
+E deriviamo ulteriormente per ottenere l’accelerazione:
+
+.. math:: a(r)= -w^2 A cos(\omega T + \phi) 
+
+Possiamo fare delle altre osservazioni, per esempio che il punto di
+velocità massima e’ quando l’equazione dello spazio tocca lo zero,
+questo perché quando il seno e’ 0, il suo coseno e’ 1. L’accelerazione
+e’ specchiata rispetto all’asse x allo spazio.
+
+Equazione differenziale del moto armonico
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Osserviamo che l’equazione del moto armonico vista in precedenza e’ la
+soluzione dell’equazione differenziale:
+
+.. math::  \theta (t)'' + \omega^2\theta (t)= 0 
+
+Infatti questa e’ un’equazione differenziale lineare di secondo ordine,
+e ha come soluzione:
+
+.. math:: \theta (t) = Asin(\omega t)+Bcos(\omega t)
+
+Questa osservazione ci e’ molto utile per trovare :math:`w` sia nel moto
+del pendolo che nel moto della molla.
+
+Moto circolare
+--------------
+
+Un caso di moto armonico e’ il moto circolare, dove entrambe le
+direzioni :math:`x` ed :math:`y` seguono il moto armonico.
+
+Coordinate polari
+~~~~~~~~~~~~~~~~~
+
+In un **moto circolare**, e’ utile identificare un punto nello spazio in
+funzione del raggio :math:`\rho` e dell’angolo :math:`\phi`
+
+.. math:: (x, y) \rightarrow (\rho, \phi)
+
+Dati :math:`x` e :math:`y`:
+
+.. math:: (\rho, \phi) = (\sqrt{x^2 + y^2},\ atan(\frac{y}{x}))
+
+Dati :math:`\rho` e :math:`\phi`:
+
+.. math:: (x, y) = (\rho\ cos(\phi), \rho \ sin(\phi))
+
+per casa: calcolare velocità e accelerazione.
+
+Accelerazione nel moto circolare
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La velocità, per definizione, e’ sempre **tangente alla traiettoria**,
+infatti descrive la direzione dello spostamento nel prossimo istante.
+
+.. math:: \frac{v_y}{v_x} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}}=\frac{dy}{dx} = y'(x)
+
+Sia :math:`\hat{u}_t` il versore della tangente, posso scrivere:
+
+.. math:: \vec{v} = |\vec{v}| \hat{u}_t
+
+Allo stesso modo l’accelerazione:
+
+.. math:: \vec{a} = \frac{d\vec{v}}{dt} = \frac{d}{dt}(|\vec{v}|\hat{u}_t)=\frac{d|\vec{v}|}{dt}\hat{u}_t + |\vec{v}|\frac{d\vec{u}_t}{dt}
+
+Vale:
+
+.. math:: \frac{d\hat{u}_t}{dt} = \frac{ \hat{u}_t' - \hat{u}_t}{dt}=\frac{d\phi}{dt}\hat{u}_{normale}
+
+infatti, la differenza infinitesima tra le tangenti di due velocità
+vicine nel tempo, sara’ il vettore perpendicolare alla velocità (per la
+regola dei parallelogrammi) anche detto vettore **normale**. E’ molto
+semplice una dimostrazione grafica: osserviamo che lo spazio tra due
+angoli :math:`\phi` molto vicini nel tempo può essere **approssimato**
+ad un arco di circonferenza di raggio :math:`r` (anche se il percorso
+più in grande e’ un circuito di formula 1), **usando un sistema di
+riferimento che meglio approssima la circonferenza**.
+
+Usando ora la formula per calcolare l’arco di circonferenza (che viene
+approssimato qua):
+
+.. math:: r\ d\phi=dS \rightarrow \frac{d\phi}{dS}=\frac{1}{r}
+
+Vale:
+
+.. math:: \frac{d\phi}{dt} = \frac{d\phi}{dS} \frac{dS}{dt} = \frac{v}{r}
+
+Riportando questo all’equazione dell’accelerazione:
+
+.. math:: \vec{a}=\frac{dv}{dt}\hat{u}_t + \frac{v^2}{r}\hat{u}_{normale}
+
+Dunque abbiamo 3 vettori:
+
+-  **accelerazione tangenziale** :math:`\hat{v}_t`
+-  **accelerazione normale** con verso :math:`\hat{u}_{normale}`
+-  il raggio di curvatura :math:`r`
+
+Moto Circolare Uniforme
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Un oggetto si muove lungo una circonferenza con velocità angolare
+:math:`\omega`.
+
+Con velocità costante, l’accelerazione normale dalla formula precedente
+diventa:
+
+.. math:: \hat{a}=\frac{v^2}{R}\hat{u}_n
+
+Con accelerazione normale e velocità costante, anche il raggio e’
+costante. Chiamiamo l’accelerazione normale come **accelerazione
+centripeta**. Definiamo la **velocità angolare** come:
+
+.. math:: \omega =^{def} \frac{d\phi}{dt} = \frac{dS}{Rdt} = \frac{v}{R}
+
+Da notare che questa definizione vale solo per il moto circolare
+uniforme.
+
+Velocità e Accelerazione
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sia :math:`P` un punto nella circonferenza di raggio :math:`R`.
+Ricordando che il moto circolare e’ la composizione di due moti
+armonici, vale a dire che possiamo scomporre il moto nelle sue
+componenti :math:`X` e :math:`Y`:
+
+.. math::  X_p = Rcos(\alpha) 
+
+.. math::  Y_p = Rsin(\alpha) 
+
+Inoltre, dato che l’angolo e’ dato da:
+
+.. math::  \alpha = \omega t 
+
+Vale:
+
+.. math::  X_p = Rcos(\omega t) 
+
+.. math::  Y_p = Rsin(\omega p) 
+
+Deriviamo ora lo spazio, trovando la velocità:
+
+.. math::  v_{xp} = -\omega Rsin(\omega t) 
+
+.. math::  v_{yp} = \omega Rcos(\omega t) 
+
+Derivando ancora troviamo l’accelerazione:
+
+.. math::  a_{xp} = -\omega ^2 Rcos(\omega t) 
+
+.. math::  a_{yp} = -\omega ^2Rsin(\omega t) 
+
+Osserviamo che possiamo sostituire :math:`R\ cos(wt)` con :math:`X`,
+allo stesso modo :math:`Y`:
+
+.. math::  a_{xp} = -\omega ^2X_p 
+
+.. math::  a_{yp} = -\omega ^2Y_p 
+
+Sommando ora le componenti:
+
+.. math::  |\vec{a_p}| = \sqrt{a_{xp}^2 + a_{yp}^2} 
+
+.. math::  |\vec{a_p}| = \sqrt{\omega ^4 X_p^2 + \omega ^4 Y_p^2} 
+
+.. math::  \vec{a_p} = \omega ^2 \sqrt{X_p^2 + Y_p^2}
+
+Concludiamo che:
+
+.. math::  a = \omega ^ 2R 
+
+Questa accelerazione rappresenta l’accelerazione centripeta vista in
+precedenza, infatti le due equazioni sono equivalenti:
+
+.. math:: a=\frac{v^2}{R}=\frac{(\frac{C}{T})^2}{R}=\frac{(\frac{2\pi R}{T})^2}{R}=\frac{4\pi^2 R}{T^2}=\omega^2 R
+
+Accelerazione centrifuga
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Quanto discusso sull’accelerazione centripeta vale nei sistemi di
+riferimento inerziali, tuttavia se ci posizioniamo nel sistema di
+riferimento centrato nell’oggetto in movimento, osserviamo che l’oggetto
+vedrà il centro della circonferenza ruotare intorno a se. Lo stesso
+oggetto non verrà spinto verso la direzione dell’accelerazione
+centripeta perché dalla sua prospettiva e’ il mondo esterno a muoversi,
+ma sentirà una forza apparente, uguale ma opposta alla forza centripeta
+cosi’ da bilanciare le forze. Chiamiamo questa **accelerazione
+centrifuga**.
+
+Definizioni importanti
+----------------------
+
+Definiamo:
+
+-  velocità tangenziale: :math:`v = \frac{C}{T} = \frac{2\pi R}{T}`
+-  velocità angolare istantanea:
+   :math:`\omega = \frac{2\pi}{T}\ (\frac{rad}{s})`
+-  :math:`a_c = \frac{\Delta \vec{v}}{\Delta t}`
+
+Ne deriviamo che:
+
+-  :math:`v = \omega R`
+-  :math:`a_{centripeta} = \omega ^ 2R = \frac{v^2}{R}`
+-  :math:`\vec{F}_c = m\vec{a}_c`
+-  L’accelerazione centripeta è sempre rivolta verso il centro.
+
+Dinamica
+========
+
+La dinamica si occupa dello studio delle forze.
+
+Statica
+-------
+
+In statica, la risultante delle forze :math:`\vec{R}` e’ pari a
+:math:`0`. Si immagini un’oggetto su un piano in assenza di movimento.
+Il corpo e’ soggetto all forza peso, che deve essere annullata da
+un’altra forza :math:`N` detta **reazione vincolare**.
+
+.. math::  \vec{R} = \vec{F}_p + \vec{N} = 0 
+
+Quando ci si sposta da una condizione di equilibrio, si può
+generalizzare una certa **forza di richiamo**, anche detta **forza
+elastica** (legge di Hooke):
+
+.. math:: F_{richiamo} = -k \Delta S
+
+-  viene direttamente dalla terza legge della dinamica, esprimendo
+   l’accelerazione come la doppia derivata dello spazio.
+
+Leggi della dinamica
+--------------------
+
+Prima legge della dinamica - Legge di inerzia
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un corpo permane nel suo stato di quiete e moto rettilineo uniforme
+finché non intervenga un agente esterno. Similmente, lo stato di moto di
+un corpo non varia se non per l’azione di un agente esterno.
+
+-  un sistema in cui questo principio vale e’ detto sistema inerziale
+
+Seconda legge della dinamica - Legge di Newton
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ricordando che, per definizione:
+
+.. math::  a =^{def} \lim_{\Delta t \to 0 } \frac{\Delta v}{\Delta t} 
+
+**In un sistema inerziale**, vale:
+
+.. math::  \vec{F} = m_{inerziale} \cdot \vec{a} 
+
+Più precisamente, per il principio di sovrapposizione, vale che la forza
+risultante e’:
+
+.. math::  \vec{R}_c = \sum_{i = 0}^{N} \vec{F}_{i \rightarrow c} = m \sum_{i = 0}^{N} \vec{a}_i = m \vec{a}_{tot} 
+
+attenzione: questi principi non si dimostrano, sono verità’ della natura
+(a differenza dei teoremi).
+
+-  Questa forza e’ l’agente esterno di cui parla il primo principio.
+-  La sua unita’ di misura e’ :math:`kgm/s^2` o :math:`N` (Newton).
+
+Excursus sulla massa
+^^^^^^^^^^^^^^^^^^^^
+
+La massa della legge di newton e’ detta massa inerziale. La massa serve
+per bilanciare il rapporto tra la forza e l’accelerazione, rappresenta
+la capacita’ di un corpo di partecipare al moto. Questa e’ la sua ragion
+d’esistere. In un corpo in caduta, vale che
+:math:`\vec{F} = m_{gravitazionale} \vec{a}`, da notare che qui si parla
+di massa gravitazionale. In altri contesti questa variabile viene
+chiamata in modo diverso (da vedere la sezione sulla legge di
+gravitazione universale). Solo sperimentalmente vale che il valore e’
+uguale alla massa inerziale, ma da un punto di vista puramente teorico e
+concettuale questa uguaglianza non e’ ovvia.
+
+Terza legge della dinamica - Principio di Azione Reazione
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. math::  \vec{F}_{1->2} = - \vec{F}_{2->1} 
+
+Nota: non è vero che allora le accelerazioni sono opposte (lo sarebbero
+solo con masse uguali).
+
+-  **Esempio**: Rinculo. Ad una forza al proiettile corrisponde la
+   stessa forza sull’uomo che spara. Ma le accelerazioni sono diverse:
+   il proiettile accelera molto mentre l’uomo meno.
+
+Quantità di moto e impulso
+--------------------------
+
+Definiamo la quantità’ di moto :math:`\vec{p}` come:
+
+.. math:: \vec{p}=m\vec{v}
+
+Definiamo impulso :math:`\vec{J}` come:
+
+.. math:: \vec{J} = \vec{p}_f - \vec{p}_i = \Delta \vec{p} = m \Delta \vec{v}
+
+Allora:
+
+.. math:: \vec{F} = \frac{d\vec{p}}{dt}
+
+questa ultima formula e’ la forma più generale della legge di Newton.
+
+Moto del pendolo
+----------------
+
+Supponiamo di avere un filo sospeso da un soffitto con una massa
+attaccata all’altra estremità’. Si assuma che valgano i seguenti punti:
+
+-  il vincolo tra il filo e il soffitto non presenta attrito
+-  il filo e’ inestensibile, puntiforme (non ha fattori geometrici che
+   oppongono resistenza all’aria) e senza massa
+-  la massa si trova nel vuoto (assenza di aria)
+-  ci troviamo in un campo di forze uniforme (ad esempio, la forza peso
+   e’ la stessa in ogni punto)
+
+Velocità angolare del pendolo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Osserviamo che il pendolo compie un moto circolare, dunque ha
+un’accelerazione normale :math:`a_n = \frac{v^2}{R}`. Questa forza viene
+esercitata dal filo ed e’ massima quando la velocità’ e’ massima e nulla
+quando la velocità’ e’ nulla (nel punto più’ alto).
+
+Vale:
+
+.. math::  a_t = \frac{d\vec{v}}{dt} = \frac{d^2(S)}{dt^2} = \frac{d^2(L\theta)}{dt^2} =L\frac{d^2\theta}{dt^2} 
+
+Notiamo che l’accelerazione dipende da :math:`\theta`. Considerando un
+sistema di riferimento centrato nella massa in movimento, con l’asse y
+positivo verso l’alto e l’asse x positivo verso la direzione di moto
+rispetto alla verticale (tutti i punti a destra della verticale sono
+positivi, gli altri sono negativi). Allora vale:
+
+.. math::  a_t = g_{//} = -g\sin(\theta) 
+
+Dunque, mettendoli a sistema:
+
+.. math:: L\frac{d^2 \theta}{dt^2} = -g \sin(\theta)
+
+.. math::  L\frac{d^2\theta}{dt^2} + g\sin(\theta) = 0 
+
+Anche scritta come:
+
+.. math:: \theta '' + \frac{g}{L}\sin(\theta) = 0
+
+Consideriamo ora una differenza di tempo infinitesimamente piccola
+(**ipotesi delle piccole oscillazioni**), possiamo applicare le serie di
+Taylor sul valore del seno, dunque:
+
+.. math::  L\frac{d\theta^2}{dt^2}+g\theta = 0 
+
+.. math::  \frac{d\theta^2}{dt^2}+\frac{g}{L} \theta = 0 
+
+Osserviamo che questa si riconduce all’equazione differenziale del moto
+armonico già vista in precedenza
+:math:`\theta '' + \omega ^2 \theta =0`. Allora, in senso fisico, per
+questo moto, definiamo:
+
+.. math::  \omega^2 =^{def} \frac{g}{L}
+
+Per :math:`\omega = \frac{2\pi}{T}`, vale:
+
+.. math:: T = 2\pi \sqrt{\frac{L}{g}}
+
+Notiamo che se gli angoli sono piccoli, *il periodo non dipende
+dall’ampiezza dell’oscillazione*.
+
+Inoltre, per piccole oscillazioni:
+
+.. math:: \theta (t)=\theta_0 \cos(\omega t)
+
+oppure
+
+.. math:: S(t)=S_0 \cos(\omega t)
+
+dove :math:`S` e’ lo spostamento lungo l’arco di circonferenza. Usiamo
+il coseno perché al tempo zero lo spazio e’ :math:`S_0` oppure e in modo
+equivalente l’angolo e’ :math:`\theta _0`, quindi li moltiplichiamo per
+:math:`\cos(0)=1`. Da questa si possono ricavare le leggi per la
+velocità e accelerazione istantanea.
+
+Forza elastica
+--------------
+
+Si consideri una molla, ancorata ad una parete stabile da un lato e con
+una massa dall’altro. Assumiamo non ci sia attrito, possiamo osservare
+che la massa e’ completamente irrilevante in assenza di attrito. Come
+nel moto del pendolo, possiamo arrivare all’equazione fondamentale del
+moto armonico in questo modo:
+
+.. math::  F= ma = m\frac{dv}{dt} = m\frac{dX^2}{dt^2} 
+
+E’ un sistema lineare, possiamo dire che la forza e’ proporzionale alla
+differenza di spostamento. Chiamiamo la costante di proporzionalità
+:math:`k`:
+
+.. math::  F_{richiamo\ all\ equilibrio} = -kX 
+
+Il meno viene dal sistema di riferimento, con lo 0 posto sulla massa
+attaccata alla molla. Mettendole a sistema otteniamo:
+
+.. math::  m\frac{dX^2}{dt} +  kX = 0 
+
+.. math::  \frac{dX^2}{dt} + \frac{k}{m}X = 0
+
+Questa si rifa all’equazione armonica, ossia:
+
+.. math:: X''+\omega ^2 X = 0
+
+Che nel caso della molla vale, in senso fisico vale:
+
+.. math::  \omega ^2 =^{def} \frac{k}{m} 
+
+Da :math:`\omega = \frac{2\pi}{T}` otteniamo:
+
+.. math::  T = 2 \pi \sqrt{\frac{m}{k}} 
+
+Attrito
+-------
+
+L’attrito e’ un fenomeno che dissipa energia in modo **irreversibile**.
+Tutti i macro oggetti hanno attrito (ecco perché non esistono macchine
+di movimento perpetuo).
+
+.. math::  \vec{F_A} = \mu |\vec{N}| \hat a 
+
+Dove N è la forza normale o reazione vincolare, a è il versore che da la
+direzione **tangente allo spostamento**. Dall’analisi dimensionale
+vediamo che :math:`\mu` e’ un numero puro.
+
+Caso statica
+~~~~~~~~~~~~
+
+.. math::  \vec{F_{as}} = -\vec{F_{applicata}} 
+
+.. math::  |\vec{F_{as}^{max}}| = \mu_{statico} |\vec{N}| 
+
+Caso dinamica
+~~~~~~~~~~~~~
+
+.. math::  |\vec{F_{ad}}| = -\mu_{dinamico}|\vec{N}|\hat{v} 
+
+Legge di gravitazione universale
+--------------------------------
+
+La forza gravitazionale tra due masse a distanza r vale:
+
+.. math::  \vec{F}_G = - G \frac{m_{G_1} m_{G_2}}{\vec{r}^2_{1-2}} \hat{r}_{1-2} 
+
+Dove :math:`\hat r` è il versore della **congiungente** tra le due
+masse. La natura della massa nel secondo principio della dinamica
+rispetto all forza gravitazionale è fondamentalmente diversa. Nella
+seconda, la massa è una certa carica, una certa disponibilità, una
+qualità del corpo nel partecipare alla forza di gravitazione. Ci
+accorgiamo che questa formula è una “template” della natura, infatti:
+
+.. math::  \vec{F}_{coulomb} = G_{elet} \frac{q_1 q_2}{\vec{r}_{1-2}^2}\hat{r}_{1-2}
+
+Forza di gravita’ sulla terra
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Torniamo sulla forza gravitazionale, usando le prime due equazioni nei
+corpi C (corpo) e T (terra):
+
+.. math::  m_{I_C}\vec{a} = -G\frac{m_{G_C} m_{G_T}}{\vec{r}_{ct}^2}\hat{r}_{ct} 
+
+semplificando togliendo il verso:
+
+.. math::  m_{I_C}a = G\frac{m_{G_C} m_{G_T}}{\vec{r}_{ct}^2} 
+
+Possiamo poi approssimare nel seguente modo:
+
+.. math::  r_{CT} = R_T + h = R(1+\frac{h}{R_T})
+
+.. math::  r_{CT}^2 \approx R_T^2(1+2\frac{h}{R_T}) 
+
+ho sviluppato il quadrato e ho trascurato l’ultimo termine perché è di
+un’ordine di grandezza molto piccolo:
+
+.. math::  \frac{1}{r_{CT}^2} = \frac{1}{R_{CT}^2}(1-2\frac{h}{R_T}) \approx \frac{1}{R^2_{CT}} 
+
+Allora:
+
+.. math::  a = \frac{m_{Gc}}{m_{Ic}}G\frac{m_{G_T}}{R_T^2} 
+
+Per noi che siamo ignoranti e non dei fisici veri, :math:`m_g = m_i`,
+dunque:
+
+.. math::  a = g = G\frac{m_{G_T}}{R_T^2} 
+
+-  :math:`G = 6.67 \cdot 10^{-11} \frac{Nm^2}{Kg^2}`
+-  :math:`R_T = 6.74\cdot 10^6 m`
+-  :math:`m_{G_T}=5,97\cdot 10^{24}`
+
+Interessante il discorso filosofico tra la massa gravitazionale e la
+massa inerziale, che non sono le stesse ma in esperimento lo sono. La
+forza di gravitazione è una delle quattro **forze fondamentali**, che
+non dipendono da altre e dunque sono leggi della natura. Qui il prof si
+masturba con idee filosofiche ed estetiche.
+
+Centro di massa
+---------------
+
+Definizione del **centro di massa** come media pesata dei punti nello
+spazio in base alla massa:
+
+.. math:: \vec{X}_{CM} = \sum_{i=1}^N \frac{m_i}{M_{TOT}}\vec{x}_i
+
+in modo simile, esiste la velocità nel centro di massa e
+l’accelerazione.
+
+Legge della conservazione della quantità di moto
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Teorema**: In un sistema isolato, la quantità di moto si conserva nel
+centro di massa.
+
+Dimostrazione: Sia :math:`\vec{R}` l’insieme di tutte le forze che
+agiscono nel sistema:
+
+.. math::  \vec{R}_i = m_i \vec{a}_i  
+
+.. math::  \vec{R} = \sum_{i = 1}^{N} \vec{R}_i 
+
+Dividiamo le forze del sistema in due famiglie:
+
+-  forze interne
+-  forze esterne
+
+.. math::  \vec{R}_i =  \vec{R}_i^{Esterne} + \vec{R}_i^{Interne} 
+
+.. math::  \vec{R}^{Esterne} = \sum_{k=1}^{M} \vec{R}_i^{Esterne} =^{def} \sum_{i=1}^{N} \sum_{k=1}^{M} \vec{F}_{k \rightarrow i}^{Esterne} 
+
+.. math::  \vec{R}^{Interne} = \sum_{j=1, i \ne j}^{N} \vec{R}_i^{Interne} =^{def} \sum_{i=1}^{N} \sum_{j=1, i \ne j}^{N} \vec{F}_{j \rightarrow i}^{Interne} = 0 
+
+Le forze interne, sommate, si annullano a vicenda (per la terza legge
+della dinamica). Dunque:
+
+.. math::  \vec{R} = \vec{R}^{Interne} + \vec{R}^{Esterne} = \sum_{i=1}^{N} \vec{R}_i^{Esterne} = \sum_{i=1}^{N} m_i \vec{a}_i 
+
+.. math::  = \sum_{i=1}^{N} m_i \frac{d^2 \vec{X}_i}{dt^2} = \frac{d^2}{dt^2}[\sum_{i=1}^{N}m_i \vec{x}_i] 
+
+Per ipotesi vale che la somma delle forze esterne è nulla (sistema
+isolato). Allora:
+
+.. math:: \frac{d^2}{dt^2}[\sum_{i=1}^Nm_i \vec{x_i}] = \sum_{i=1}^{N} m_i a_i = \sum_{i=1}^N \frac{dp_i}{dt} = \frac{dP}{dt} = 0
+
+Allora la quantità di moto totale del sistema è nulla. Ora dimostriamo
+che la differenza di quantità di moto nel centro di massa è nulla.
+
+Definiamo ora il **centro di massa** come:
+
+.. math::  \vec{X}_{C.M.} =^{def}  \frac{\sum_{i=1}^{N} m_i \vec{x}_i}{\sum_{i=1}^{N} m_i} = \sum_{i=1}^{N} \frac{m_i}{M}\vec{x}_i 
+
+-  :math:`M` è la massa del sistema (somma di tutte le masse)
+-  in altre parole, la somma di masse per la distanze, diviso la somma
+   delle masse
+-  sapendo la X del centro di massa, possiamo trovare la velocità e
+   l’accelerazione semplicemente derivando:
+
+   .. math::  \vec{R}^{Esterne} = M\frac{d^2 \vec{X}_{cm}}{dt^2} = M \vec{a}_{cm} 
+
+In un sistema isolato, le forze esterne sono nulle:
+
+.. math::  \vec{R}^{Esterne} = 0 
+
+Dunque l’accelerazione nel centro di massa è :math:`0`, e la velocità è
+costante. Questo significa che la quantità di moto nel centro di massa
+si conserva.
+
+.. math::  \vec{p}_{cm} = \vec{cost} 
+
+Il sistema di riferimento
+-------------------------
+
+Anzitutto, assumiamo:
+
+-  nessuna rotazione dell’oggetto, solo translazioni
+-  nessuna rotazione dei sistema di riferimento
+
+Un punto può essere rappresentato come un raggio-vettore che parte da un
+certo sistema di riferimento. Siano :math:`O` e :math:`O'` due sistemi
+di riferimento, possiamo descrivere il punto :math:`P` come il vettore
+:math:`r` e :math:`r'`. Ci interessano le equazioni per esprimere le
+leggi da un sistema all’altro. Se i due sistemi sono fermi tra loro,
+posso definirmi il vettore :math:`\vec{OO'}`. Allora vale (per la regola
+del parallelogramma):
+
+.. math::  \vec{r} = \vec{OO'} +\vec{r'} 
+
+Se derivo l’equazione assumendo la distanza tra :math:`O` e :math:`O'`
+costante:
+
+.. math::  \vec{v} = 0 + \vec{v'} 
+
+Chiamerò questa velocità come la **velocità di trascinamento**.
+Attenzione alla differenza tra le notazioni.
+
+.. math::  \vec{v}_A \ne \vec{v}_{A'} \ne \vec{v}_A' 
+
+Se invece la distanza tra i sistemi di riferimento è variabile:
+
+.. math::  \vec{v} = \vec{v}_{O'} + \vec{v'} 
+
+.. math::  \vec{a} = \vec{a}_{O'} + \vec{a'} 
+
+Consideriamo il sistema come isolato e centrato nel centro di massa:
+
+.. math::  \vec{r} = \vec{r}_{cm} + \vec{r}_{sistema\ cm} 
+
+.. math::  \vec{p}_{cm} = \vec{cons} 
+
+Dunque la quantità di moto si conserva, anche se non è un sistema
+inerziale. ## Principio di Relatività Galileiana
+
+Supponiamo di avere un sistema di riferimento *S* che viaggia in moto
+rettilineo uniforme con velocità v e un sistema S’ che si muove in m. r.
+u. e con velocità v’ Dalle formule precedenti, vale:
+
+.. math::  \vec{v}' = \vec{v} - \vec{v}_{o'} 
+
+Questi sono sistemi di riferimento inerziali collegati, detta **classe
+di sistemi di riferimento inerziali** dove vale:
+
+.. math::  \vec{x} = \vec{x}' + \vec{OO'} 
+
+.. math::  \vec{v} = \vec{v}' + \vec{v}_{o'} 
+
+.. math:: a = a' = 0
+
+Questo principio mostra che le leggi di Netwon funzionano in equal modo
+in un **sistema di riferimento inerziale**. Non esiste un sistema di
+riferimento giusto o sbagliato, sono tutti equivalenti.
+
+-  esempio del naviglio: non posso rendermi conto se dentro una nave
+   sono fermo o mi sto muovendo con una certa velocità costante
+
+Forze esterne ed apparenti
+--------------------------
+
+Se esco da un sistema di riferimento inerziale, cambiano le leggi della
+dinamica. Ad esempio, se io guardo un giubbotto e corro, o sono fermo,
+mi appare che il giubbotto abbia una certa accelerazione. Per
+un’accelerazione c’è bisogno di una forza ma il giubbotto è fermo.
+Dobbiamo distinguere due tipi di forze: quelle **esterne** e quelle
+**apparenti**
+
+.. math::  \vec{F} = m\vec{a} \rightarrow^{S\rightarrow S'} \vec{F} = m(\vec{a}' + \vec{a}_{o'}) 
+
+.. math::  \vec{F} = m\vec{a}' + m\vec{a}_{o'} 
+
+.. math::  \vec{F}_{ext} + \vec{F}_{app} = m\vec{a}' 
+
+Questa è la formula generale della seconda legge della dinamica, valida
+anche per i sistemi di riferimento non inerziali.
+
+   Esistono forze apparenti se esiste un’accelerazione tra i sistemi di
+   riferimento
+
+Ogni forza **esterna** si può ricondurre a una delle 4 forze della
+natura
+
+-  **Forza gravitazionale**: la meno intenza di tutte, la prima ad
+   essere stata scoperta
+-  **Forza elettromagnetica**
+-  **Forza debole:** responsabile del decadimento nucleare
+-  **Forza forte / nucleare**: tiene insieme la materia
+
+Invece le forze apparenti sono effetto dell’accelerazione
+dell’osservatore.
+
+Lavoro ed Energia
+=================
+
+Lavoro di una forza
+-------------------
+
+Definizione
+~~~~~~~~~~~
+
+Definiamo il lavoro come di una forza :math:`F` di un oggetto che si
+muove sulla curva :math:`\gamma`:
+
+.. math:: W_{F, \gamma} =^{def} \int_{\gamma} \vec{F}\cdot d\vec{l} \cdot = \int_{\gamma} |\vec{F}|\cdot |d\vec{l}|\cdot cos(\theta)
+
+-  :math:`d\vec{l}` e’ un piccolo spostamento sulla curva
+-  Il lavoro rappresenta quanto una forza contribuisce allo spostamento.
+   Per questa ragione proiettiamo il vettore della forza su quello dello
+   spostamento tramite il coseno.
+
+Parametrizzando nel tempo, con :math:`\gamma (t)` funzione dello spazio
+in funzione del tempo:
+
+.. math:: W(t) = \int_{t_A}^{t_B} F(\gamma (t)) * \gamma(t)' dt 
+
+-  :math:`F` e’ una funzione da :math:`R^3` a :math:`R^3` (campo
+   vettoriale)
+-  vale che :math:`\gamma (t)'dt` e’ :math:`ds`, ossia il vettore della
+   curva :math:`\gamma` nell’intervallo :math:`dt`. Infatti
+   :math:`ds = \frac{ds}{dt}dt = s(t)'ds`.
+-  :math:`*` e’ il prodotto scalare
+
+Tipi di lavoro
+~~~~~~~~~~~~~~
+
+Distinguiamo tre tipi di lavori:
+
+-  **lavoro Motore**: :math:`dW > 0`
+-  **lavoro resistente**: :math:`dW < 0`
+-  **lavoro nullo**: :math:`dW = 0`
+
+   -  Per esempio, la forza centripeta è sempre ortogonale allo
+      spostamento, dunque non contribuisce mai lo spostamento perciò il
+      suo lavoro e’ nullo.
+
+Analisi dimensionale
+~~~~~~~~~~~~~~~~~~~~
+
+Dimensionalmente abbiamo che:
+
+.. math::  [dW] = [Fdr] = [M\frac{L}{T^2}L] = [M(\frac{L}{T})^2] 
+
+-  nel sistema internazionale usiamo il joule per descrivere il lavoro:
+   :math:`1\ J = 1Nm = 1 Kg m^2 / s^2`
+
+Lavoro della forza peso
+-----------------------
+
+ll lavoro della forza peso è:
+
+.. math::  W_{A\rightarrow B} = mgh 
+
+Dimostriamo ora quanto sopra. Osservo che il lavoro totale è la somma do
+tutti i lavori nei vari momenti; con infiniti momenti sempre più piccoli
+posso utilizzare l’integrale.
+
+.. math::  W_{A->B} = \int_A^B dW 
+
+- A e B sono due punti. :math:`dW` e’ il lavoro in un microspostamento
+
+Si prenda come classico esempio una persona che va sul Bondone,
+concentrandoci sul :math:`dW` dato dalla forza peso:
+
+.. math::  dW = \vec{P} \cdot d\vec{r} = |\vec{P}| \cdot |d\vec{r}|\cdot \cos(\theta)
+
+Osservo che :math:`|dr|cos(\theta)` è la proiezione di :math:`dr` su
+:math:`P`, che è la forza peso. Dato che la forza peso e’ sempre
+verticale, l’unica componente dello spostamento che contribuisce al
+lavoro e’ la componente verticale. La somma ti tutti gli spostamenti
+verticali è lo spostamento verticale totale :math:`h`:
+
+.. math::  W_{A->B} = \int_{A}^{B}\vec{P} \cdot d\vec{r} = \int_{A}^{B}mg \cdot  dh = mgh 
+
+Teorema dell’energia cinetica o delle forze vive
+------------------------------------------------
+
+Definiamo l’energia cinetica :math:`E_k` come:
+
+.. math::  E_K =^{def} \frac{1}{2}mv^2 
+
+Vale:
+
+.. math::  dW^{TOT} = dE_K
+
+.. math::  W_{i\to f}^{TOT} = E_{Kf} - E_{ki} 
+
+-  Il lavoro totale è dato dalla risultante di tutte le forze.
+
+Dimostriamo ora quanto detto sopra. Sia nota la seconda legge della
+dinamica, che può essere riscritta come:
+
+.. math::  F=m\frac{d\vec{v}}{dt} 
+
+Moltiplico a destra e a sinistra per il prodotto scalare dello
+spostamento otteniamo:
+
+.. math::  F \cdot d\vec{s} = m \frac{d\vec{v}}{dt}\cdot d\vec{s}
+
+Sposto il :math:`dt` (non ditelo ai matematici che si arrabbiano):
+
+.. math::  dW = m d\vec{v}\cdot \frac{d\vec{s}}{dt} 
+
+La derivata dello spazio è la velocità, dunque:
+
+.. math::  dW = m\vec{v}\cdot d\vec{v} 
+
+Espandiamo il prodotto scalare abbiamo:
+
+.. math::  m \vec{v} \cdot d \vec{v} = m(\vec{v_x}d\vec{v_x} + \vec{v_y}d\vec{v_y} + ...) 
+
+Osservo che:
+
+.. math::  \int xdx = \int dy\ ,\ con\ y=\frac{x^2}{2} \longrightarrow \int d[\frac{x^2}{2}]
+
+.. math::  \vec{v_x}d\vec{v_x} = d[\frac{\vec{v_x}^2}{2}] 
+
+Dunque
+
+.. math::  dW = m(d[\frac{\vec{v_x^2}}{2}] + d[\frac{\vec{v_y^2}}{2}] + ...) = md[\frac{\vec{v^2}}{2}] 
+
+.. math::  dW = d[\frac{1}{2}mv^2] 
+
+Vale:
+
+.. math:: W_{F, i\rightarrow f}\vec{F} d\vec{s} = \int_i^f dW = \int_i^f \frac{1}{2} m d[v^2]
+
+Dunque:
+
+.. math:: W_{F, i\rightarrow f} = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2
+
+Definiamo:
+
+.. math::  E_K =^{def} \ \frac{1}{2}mv^2 
+
+Allora:
+
+.. math:: W_{F, i\rightarrow f} = \Delta E_k
+
+Forze conservative e non conservative
+-------------------------------------
+
+Una forza è conservativa se vale almeno una delle seguenti proposizioni:
+
+1. Qualunque sia il percorso, vale:
+
+   .. math::  W_{F, A\rightarrow A}^{Forze\ Cons.}= 0 
+
+   Anche scritto come:
+
+   .. math:: \oint \vec{F} d\vec{s} = 0
+2. Il lavoro della forza non di pende dal percorso, ma solo da i suoi
+   estremi.
+3. Esiste una primitiva U detta **energia potenziale** tale che
+
+   .. math::  W_{A\rightarrow B}^{F.C.} = -[U(\vec{x_B}) - U(\vec{x_A})] = - \Delta U_{A\rightarrow B}  
+
+Dimostriamo ora :math:`(1) \rightarrow (2), (3)`. Assumiamo vera
+:math:`(1)`, dunque vale:
+
+.. math::  W_{A\rightarrow A}[\vec{F}] = \int_{A}^{A}\vec{F}\cdot d\vec{s} = 0 
+
+Prendiamo ora un percorso chiuso, e due punti A e B in questo percorso.
+Vale:
+
+.. math::  \int_{A}^{A}\vec{F}\cdot d\vec{s} = \int_{A}^{B}\vec{F}\cdot \vec d{s} + \int_{B}^{A}\vec{F}\cdot d\vec{s} =^{hp} 0 
+
+Allora:
+
+.. math::  \int_{A}^{B}\vec{F}\cdot \vec d{s} = - \int_{B}^{A}\vec{F}\cdot d\vec{s} 
+
+Osserviamo che, i due percorsi :math:`A\rightarrow B` e
+:math:`B\rightarrow A` hanno lo stesso lavoro in valore assoluto:
+l’integrale nella curva è lo stesso, nonostante la scelta di andare
+verso destra o verso sinistra. Il lavoro totale che è dato dalla somma
+dei due sarà quindi indipendente dal percorso scelto :math:`(2)`
+Dimostriamo ora :math:`(3)` assumendo :math:`(1)` e :math:`(2)`. Si
+sappia che l’integrale è una funzione lineare, dunque per definizione è
+un polinomio generato trasformando le variabili della funzione. Andiamo
+ad analizzare le due trasformazioni possibili:
+
+.. math::  \int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA+c_bB 
+
+.. math::  \int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA-c_bB 
+
+Osserviamo che il lavoro necessario per andare da :math:`A` a :math:`B`
+è diverso dal lavoro necessario per andare da :math:`B` ad :math:`A`,
+dunque, se prendessimo il primo polinomio, verrebbe:
+
+.. math::  \int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA+c_bB 
+
+.. math::  \int_{B}^{A}\vec{F}\cdot d\vec{s} = f(B, A) = c_bB+c_AA 
+
+Osserviamo che:
+
+.. math::  c_AA+c_BB = c_BB+c_AA 
+
+Ma questo andrebbe contro quello che è stato detto in precedenza.
+Prendendo, invece, in considerazione il secondo caso, vale:
+
+.. math::  \int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA-c_bB 
+
+.. math::  \int_{B}^{A}\vec{F}\cdot d\vec{s} = f(B, A) = c_bB-c_AA 
+
+.. math::  c_AA-c_BB \ne c_BB-c_AA 
+
+Dunque il lavoro può essere scritto nella seguente forma, con le dovute
+sostituzioni di variabili:
+
+.. math::  W_{A->B} = c_AA-b_BB = -[ U(B) - U(A) ] 
+
+Banalmente si può dimostrare che vale anche :math:`(2) \rightarrow (1)`,
+:math:`(3) \rightarrow (2)` etc.
+
+Mostriamo ora una considerazione interessante. Dalla :math:`(3)` vale:
+
+.. math::  -W_{A->B}^{Forze\ Cons.} = U(B) - U(A) = \Delta U_{A->B} 
+
+.. math::   U(B) = U(A) + \Delta U_{A->B} 
+
+Notiamo che l’energia potenziale in un punto dipende (è in funzione di)
+un punto di riferimento A. Si prenda un punto di riferimento :math:`O`:
+
+.. math::  \Delta U_{O->A} = U(A)-U(O) 
+
+.. math::  \Delta U_{O->B} = U(B)-U(O) 
+
+.. math::  \Delta U_{O->B} - \Delta U_{O->A}= U(B) - U(O) - U(A) + U(O) = U(B) - U(A) 
+
+La :math:`\Delta U` non dipende dal punto di riferimento.
+
+Caso peso
+~~~~~~~~~
+
+Si consideri un oggetto con massa m che viene lanciato dalla base di un
+piano inclinato: l’oggetto salirà, si fermerà, e poi tornerà indietro.
+Il lavoro della forza peso è nullo, è infatti uguale al lavoro per
+salire più il lavoro per scendere. Se sviluppiamo i calcoli:
+
+.. math::  W = \int P_{//}\cdot d\vec{s} = \int_{salita} P_{//} \cdot d\vec{s} + \int_{discesa}P_{//}\cdot d\vec{s} = 
+
+.. math::  = P_{//}(\int_{s}d\vec{s}cos(\theta_1)+\int_{d}d\vec{s}cos(\theta_2)) = P_{//} (L-L) = 0
+
+Vale la :math:`(1)`, dunque questa è una forza conservativa.
+
+Caso attrito
+~~~~~~~~~~~~
+
+Si consideri poi il lavoro della forza di attrito:
+
+.. math::  W = \int P_{//}\cdot d\vec{s} = \int_{salita} P_{//}\cdot d\vec{s} + \int_{discesa}P_{//}\cdot d\vec{s} = 
+
+.. math::   = P_{//}(\int_{s}d\vec{s}\cos(\theta)+\int_{d}d\vec{s}\cos(\theta)) = P_{//} (L+L) 
+
+La :math:`(1)` non vale. Non è una forza conservativa.
+
+Caso molla
+~~~~~~~~~~
+
+Calcoliamo il lavoro della forza elastica:
+
+.. math:: W_{el}^{A\rightarrow B} = \int_{A}^{B}\vec{F_{el}}\cdot d\vec{s} = \int_{A}^{B}-K\vec{x}\cdot d\vec{x} = \int_{A}^{B} -Kxdx = -\frac{1}{2}K(x_B^2 -x_A^2)
+
+.. math:: W_{el} = -\frac{1}{2}K\Delta x^2
+
+La (1) vale. Dunque questa è un’altra forza conservativa.
+
+Teorema di conservazione dell’energia meccanica
+-----------------------------------------------
+
+Sia noto:
+
+.. math:: (1)\ W_{i->f}^{tot} = \Delta E_{k_{i->f}} = E_{k_f} - E_{k_i}  
+
+.. math::  (2)\ W_{i\rightarrow f}^{F.C.} = -\Delta U_{i\rightarrow f} = -(U_f - U_i) 
+
+-  :math:`(1)` dal teorema delle forze vive
+-  :math:`(2)` dalla definizione di forze conservative
+
+Inoltre vale che il lavoro totale in un sistema e’ la somma del lavoro
+delle forze conservative e il lavoro delle forze non conservative:
+
+.. math::  W_{i->f}^{Tot} = W_{i\rightarrow f}^{F.N.C.} + W_{i \rightarrow f}^{F.C.} 
+
+.. math::  W_{i\rightarrow f}^{F.N.C.} = W_{i->f}^{Tot} - W_{i \rightarrow f}^{F.C.} = E_{k_f}-E_{k_i} + (U_f - U_i) = \Delta E_k + \Delta U
+
+Definiamo l’energia meccanica come:
+
+.. math::  E =^{def} U + E_k
+
+Concludiamo:
+
+.. math::  W_{i\rightarrow f}^{F.N.C.} = E_f - E_i
+
+-  Nel caso di assenza di forze non conservative, **l’energia meccanica
+   si conserva**:
+
+.. math::  E_f = E_i 
+
+.. math::  \Delta E_k = -\Delta U 
+
+Potenza
+-------
+
+Definiamo potenza (media) come:
+
+.. math:: P=\frac{W}{\Delta t}
+
+Allora:
+
+.. math:: P_{istantanea}=\frac{dW}{dt} [\frac{J}{S}] = \frac{\vec{F}*d\vec{s}}{dt} = \vec{F}*\vec{v} 
+
+Misuriamo la potenza in **Watt** dove 1 Watt e’ 1 Joule in 1 secondo. A
+volte viene usata anche la caloria, che vale :math:`1 cal = 4,18 J`.
+
+Urti
+----
+
+Urto elastico
+~~~~~~~~~~~~~
+
+Nell’urto elastico vale la conservazione dell’energia cinetica:
+
+.. math:: E_{k,i} = E_{k, f}
+
+.. math::  m_1 \vec{v}_{1, i}^2 + m_2\vec{v}_{2, i}^2 = m_1 \vec{v}_{1, f}^2 + m_2\vec{v}_{2, f}^2 
+
+Assumiamo di avere due masse in posizione :math:`x_1` e :math:`x_2` con
+velocità e prendiamo come sistema di riferimento il centro di massa.
+
+-  :math:`x_{CM}=\frac{m_1x_{1i}+m_2x_{2i}}{m_1+m_2}`
+-  :math:`x_{1i}'=x_{1i}-x_{CM}=\frac{m_2(x_{1i}-x_{2i})}{m_1+m_2}`
+-  :math:`x_{2i}'=x_{2i}-x_{CM}=...`
+
+allo stesso modo vale per le velocità. Allora:
+
+.. math:: p_i' = m_1v_{1i}' + m_2v_{2i}' = \frac{m_1m_2}{m_1+m_2}(v_1-v_2) + \frac{m_1m_2}{m_1+m_2}(v_2-v_1) = 0
+
+vale che la quantità di moto nel centro di massa e’ nulla. Per quanto
+riguarda l’energia cinetica:
+
+.. math:: E_{k,i}' = \frac{1}{2}m_iv_{1i}'^2 + \frac{1}{2}m_2v_{2i}'^2 = ... = \frac{1}{2}\frac{m_1m_2}{m_1+m_2}(v_1-v_2)^2
+
+Urto Anelastico
+~~~~~~~~~~~~~~~
+
+L’energia cinetica non si conserva.
+
+.. math:: E_{k,i} \ne E_{k, f}
+
+Vale sempre la conservazione della quantità di moto:
+
+.. math::  \vec{p}_{1, i} + \vec{p}_{2,i} = \vec{p}_{1, f} + \vec{p}_{2, f} 
+
+Solo per gli urti **completamente anelastici**, vale inoltre che i due
+corpi rimangono attaccati:
+
+.. math::  m_1\vec{v}_i + m_2\vec{v}_2 = (m_1 + m_2)\vec{v}_f 
+
+Se impostiamo il sistema di riferimento nel punto del centro di massa,
+allora la sua velocità è zero e anche la sua quantità di moto è 0.
+Analizzando la situazione iniziale, vale:
+
+.. math::  E_{k,i} = E_{k1,i} + E_{k2,i} = \frac{1}{2}m_1\vec{v}_{1,i}^2 + \frac{1}{2}m_2\vec{v}_{2,i}^2
+
+Utilizzando un sistema di riferimento centrato sul centro di massa:
+
+.. math::  v_{1,i} = \vec{v}_{cm} + \vec{v}_{1, sismema\ cm} 
+
+.. math::  \frac{1}{2}m_1(\vec{v}_{cm} + \vec{v}_{1, i\ sistema\ cm})^2 + \frac{1}{2}m_2(\vec{v}_{cm} + \vec{v}_{2, i\ sistema\ cm})^2 
+
+.. math:: = \frac{1}{2}(m_1+m_2)\vec{v}_{cm}^2 + E_{k,i}' 
+
+Invece la situazione finale vale:
+
+.. math::  E_{k,f} = \frac{1}{2}m_3\vec{v}_{3, f}^2 = \frac{1}{2}(m_1 + m_2)\vec{v}_{cm}^2 
+
+Da notare che la velocità nel centro di massa iniziale è uguale a quella
+finale per la conservazione della quantità di moto. Dunque:
+
+.. math::  E_{k,i} > E_{k,f} 
+
+Termodinamica
+=============
+
+“La termodinamica e’ quella branca della fisica che tratta sistemi con
+molti componenti.”
+
+Quantità note
+-------------
+
+-  numero di Avogadro :math:`N_A = 6,022 * 10^{23}\ \frac{1}{mol}`,
+   definito come il numero di atomi di carbonio-12 presenti in 12 grammi
+   di tale sostanza (questa definizione e’ stata rimpiazzata, ora
+   :math:`N_A` e’ definito come un valore assoluto dalla definizione di
+   mole)
+-  mole :math:`n = \frac{N}{N_A}\ mol` , ossia il numero di molecole
+   (protoni e neutroni) diviso il numero di Avogardo. Rappresenta la
+   quantità di sostanza che contiene esattamente :math:`N_A` entità
+   elementari.
+-  l’unita’ di massa atomica :math:`uma` e’ un’unita’ di misura della
+   massa ed e’ definita come la dodicesima parte della massa dell’atomo
+   di carbonio-12. :math:`1\ uma=1,66\cdot 10^{-24}`. In pratica questa
+   rappresenta la massa di un singolo protone o neutrone (circa uguali).
+-  densità di massa
+   :math:`\delta = \frac{m}{V}\ [\frac{M}{L^3}] \frac{Kg}{m^3}`
+-  densità molare
+   :math:`\mu = \frac{n}{V} [\frac{mol}{L^3}] \frac{mol}{m^3}`
+
+Pressione
+---------
+
+Definiamo la **pressione** come:
+
+.. math:: p =^{def} \frac{|\vec{F_{\bot s}}|}{S}\ [F/L^2] \frac{N}{m^2} = 1Pa
+
+Inoltre:
+
+-  :math:`1\ bar = 10^5\ Pa`
+-  :math:`1\ atm = 1,013\ bar`
+
+Il fatto che c’e’ una forza implica che c’e’ una pressione.
+
+Teoria cinetica dei gas
+-----------------------
+
+Supponiamo di avere un parallelepipedo di dimensioni :math:`L_x`,
+:math:`L_y` e :math:`L_z` con una certa quantità di materia :math:`N` e
+:math:`m` particelle :math:`m_i`. Assumiamo che:
+
+-  le particelle non interagiscono tra di loro, ossia la forza percepita
+   di una particella da tutte le altre e’ nulla.
+-  gli urti nelle parete sono elastici con la massa delle pareti
+   infinitamente più grande di quella delle particelle.
+-  il raggio delle particelle sia trascurabile
+
+Applichiamo ora una velocità ad una particella. Dato che gli urti con le
+pareti sono elastici, l’angolo :math:`\theta` che formerà la particella
+con la parete si conserverà e la pallina continuerà a rimbalzare sulle
+pareti. Le varie palline spingono sulle pareti, allora calcolando la
+pressione su una certa dimensione:
+
+.. math:: P_x = \frac{F_x}{L_yL_z}
+
+.. math:: F_{ix}= -\frac{J}{\Delta t} = -\frac{(\vec{p_f} - \vec{p_i})\hat x}{\Delta t} = \frac{mv_{ix} - mv_{fy}}{\Delta t}= \frac{2mv_{ix}}{\Delta t}
+
+Ora, consideriamo il tragitto di una particella che percorre :math:`L_x`
+avanti e indietro, percorrendo esattamente una lunghezza pari a
+:math:`2L_x`. Usando :math:`\frac{d2Lx}{dt}=v_x`,
+:math:`dt=\frac{2L_x}{v_x}`:
+
+.. math:: F_{ix}=\frac{2mv_x}{\frac{2L_x}{v_x}} = \frac{mv_x^2}{L_x} = \sum_{i=1}^N \frac{m_iv_{xi}^2}{L_x} = \frac{m}{L_x}N\frac{\sum_{i=1}^N v_{xi}^2}{N} = \frac{Nm<v_x^2>}{L_x}
+
+“Un’impulso, moltiplicato per la frequenza dell’urto, mi da una forza.”
+“<>” significa media.
+
+.. math:: P_x = \frac{Nm<v_x^2>}{L_xL_yL_z} = \frac{Nm<v_x^2>}{V}
+
+Allo stesso modo vale la pressione lungo le altre dimensioni. Allora:
+
+.. math:: pV = Nm<v_{x, y, z}^2>
+
+Osserviamo che la media tra queste quantità non dipende da dove sono
+messi gli assi :math:`x`, :math:`y`, :math:`z`, Questo si può vedere
+graficamente, dove metto gli assi e’ una scelta arbitraria (non lo
+impone la natura). Allora la media e’ uguale su ogni dimensione, infatti
+**non posso distinguere tra una direzione dall’altra**:
+:math:`<v^2> = <v_x^2> + <v_y^2> + <v_z^2>` e
+:math:`<v_x^2> = <v_y^2> = <v_z^2>` allora :math:`<v^2> = 3 <v_x^2>`.
+Questo perché, dato che non esiste una direzione preferenziale, posso
+“swappare” le direzioni e ottenere lo stesso risultato, ne consegue
+quanto detto sopra. Dunque:
+
+.. math:: pV = Nm \frac{1}{3}<v^2>
+
+.. math:: pV = \frac{2}{3}N<E_k>
+
+Aumentare la pressione significa aumentare l’energia cinetica media
+delle particelle. Da questa formula, sapendo pressione, volume, moli e N
+possiamo calcolare l’energia cinetica media e la velocità quadratica
+media. Da notare che la velocità media sara’ la radice quadrata di
+quest’ultima.
+
+Allora, chiamando l’energia cinetica media come **energia interna**
+vale:
+
+.. math:: U=N <E_k>\  = \frac{3}{2}pV
+
+Utilizzando l’equazione di stato dei gas perfetti (che vedremo più
+avanti):
+
+.. math:: U = \frac{3}{2}nRT
+
+Il termometro
+-------------
+
+Un termometro è uno strumento che ad una variazione della temperatura
+corrisponde una variazione valutabile T(x). E’ importante che questa
+variazione sia lineare. La calibrazione dello strumento può essere
+trovata sperimentalmente, infatti
+
+.. math::  T_0 = \beta X_0 
+
+.. math::  \beta = \frac{T_0}{X_0} 
+
+dove :math:`T_0` e :math:`X_0` sono noti. Esistono diverse unità di
+misura per la temperatura:
+
+.. math::  t(°C) = T(K) - 273,16 °C 
+
+.. math::  t(°F) = \frac{9}{5}t(°C) + 32 °F 
+
+Esperimenti di Joule
+--------------------
+
+1. Si prenda un recipiente di pareti Adiabatiche, pieno d’acqua, con
+   dentro un mulinello. Il mulinello è attaccato ad un filo collegato ad
+   un peso fuori. Si mette un termometro per misurare l’acqua. Si fa
+   cadere il peso così da avere un lavoro. Si misura che la temperatura
+   dell’acqua è aumentata. Il lavoro della forza peso si trasferisce sul
+   mulinello e causa una differenza di temperatura.
+
+   .. math::  W=mgh \rightarrow \Delta T 
+2. Stesso contenitore ma con una resistenza. Quando viene fatta passare
+   una corrente elettrica, l’acqua si scalda.
+
+   .. math::  W=\frac{\Delta V^2}{R} \rightarrow \Delta T 
+3. Stesso contenitore, con due placche che fanno attrito.
+
+   .. math::  W_{attrito} = \mu N L n \rightarrow \Delta T 
+4. Si consideri un palloncino che viene gonfiato
+
+   .. math::  W = p\Delta V \rightarrow \Delta T 
+
+Osserviamo che in ogni caso un lavoro produce una differenza di
+temperatura. Dato che vi e’ lavoro vi e’ anche un’energia cinetica,
+questa energia va all’interno del sistema e la chiameremo energia
+interna :math:`U`.
+
+.. math::  W = -\Delta U 
+
+Una differenza di energia interna porta ad una differenza di
+temperatura.
+
+Il calore
+---------
+
+Osservo che a volume costante la variazione di temperatura e’
+proporzionale al combustibile utilizzato e dalla massa da scaldare:
+
+.. math:: \Delta T \propto m_{comb}
+
+.. math:: m_{H_2O} \propto m_{comb}
+
+Definisco il calore :math:`Q` come una quantità proporzionale alla massa
+del combustibile che utilizzo. In questo modo posso astrarre il concetto
+di combustibile con il concetto di calore. Ottengo che
+:math:`Q \propto m\Delta T` , definisco il **calore specifico** come il
+coefficiente di proporzionalità:
+
+.. math:: Q = mc\Delta T
+
+Definisco la capacita’ termica come la differenza di calore sulla
+differenza di temperatura.
+
+.. math::  C_\gamma = [\frac{dQ}{dT}]_\gamma 
+
+Dato che :math:`Q` e’ proporzionale alla differenza di temperatura,
+:math:`Q` comporterà’ anche una variazione di energia interna, in
+particolare:
+
+.. math::  Q = \Delta U_{int} = -W 
+
+Il calore e’ dunque energia.
+
+-  da notare che solo durante i cambi di fase, ad una differenza di
+   calore non corrisponde una differenza di temperatura
+
+Principio 0 della termodinamica
+-------------------------------
+
+Due corpi :math:`A` e :math:`B` si dicono in equilibrio termico quando
+hanno la medesima temperatura, misurata con l’aiuto di un terzo corpo,
+il termometro :math:`C`. Quando :math:`T_A = T_C` e :math:`T_C=T_B` per
+transitività si afferma che :math:`T_A = T_B` e quindi :math:`A` e
+:math:`B` sono in equilibrio termico.
+
+Primo principio della termodinamica
+-----------------------------------
+
+L’energia interna di un sistema termodinamico isolato e’ costante.
+
+Più in generale, in un sistema chiuso (non vi e’ scambio di sostanza),
+vale:
+
+.. math::  \Delta U_{int} = Q - W 
+
+Notiamo che, se vi è una **trasformazione ciclica**, ossia la
+temperatura iniziale è uguale a quella finale, e sapendo che la
+differenza di energia interna e’ una funzione di stato ossia dipende
+solo dallo stato iniziale e finale (questo verrà’ mostrato
+nell’esperimento dell’espansione libera dei gas più avanti), allora la
+differenza di energia interna e’ uguale a 0, dunque :math:`Q = W`. Da
+qui, “nulla si crea, nulla di distrugge, tutto si trasforma”.
+
+Analizziamo il differenziale:
+
+.. math::  dU_{int} = \delta Q - \delta W 
+
+**Nota**: :math:`dU_{int}` è un differenziale esatto, mentre i due
+:math:`\delta` sono differenziali inesatti. Infatti, osserviamo che
+:math:`d U_{int}` non dipende dal percorso (essendo una funzione di
+stato, lo vedremo più avanti), mentre :math:`\delta Q` e
+:math:`\delta W` si. La differenza di questi non dipende dal percorso,
+si potrebbe dire che la dipendenza dal percorso di :math:`Q` e :math:`W`
+si annulla a vicenda per trovare qualcosa che non dipende dal percorso.
+Dire “variazione di calore” o “di lavoro” non e’ esatto proprio perché
+e’ una variazione che dipende dalla trasformazione termodinamica
+eseguita.
+
+Convenzione dei segni
+---------------------
+
+-  Chiamo un lavoro negativo il lavoro che il sistema riceve, e un
+   lavoro positivo quello che esce.
+-  Chiamo calore positivo quello entrante e negativo quello uscente.
+
+Alcune Definizioni
+------------------
+
+Sistema termodinamico
+~~~~~~~~~~~~~~~~~~~~~
+
+Definiamo un **sistema termodinamico**, un sistema esteso di materia che
+si può trasformare ossia è soggetto a *trasformazioni termodinamiche*.
+Il sistema è immerso in un **ambiente**. Il sistema più l’ambiente è
+detto **universo**. L’unico sistema senza un’ambiente esterno è
+universo.
+
+Stato termodinamico e variabili termodinamiche
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Il sistema termodinamico si trova in un certo **stato termodinamico**
+che e’ dato da una serie di variabili, che nei gas perfetti sono
+:math:`p`, :math:`V`, :math:`n`, :math:`R`, :math:`T`. Queste solo ne
+variabili che definiscono lo stato, ovvero sono usate nell’\ **equazione
+di stato**:
+
+.. math:: f(p, V, n, R, T) = 0
+
+Equilibrio termodinamico
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un sistema si dice in **equilibrio termodinamico** quando soddisfa 3
+equilibri:
+
+-  **Equilibrio meccanico**: non ci devono essere forze tra i corpi, i
+   corpi sono indipendenti. La pressione e’ la stessa.
+-  **Equilibrio ionico**: prese due parti :math:`A` e :math:`B`
+   **qualsiasi**, non ci devono essere reazioni chimiche tra di loro.
+-  **Equilibrio termico**: presi :math:`A` e :math:`B` qualsiasi, la
+   temperatura in a deve essere uguale alla temperatura in B in media,
+
+Trasformazione termodinamica
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Il passaggio da uno stato termodinamico all’altro e’ detta
+**trasformazione termodinamica**.
+
+Tipologie di ambienti
+---------------------
+
+-  un sistema si dice **aperto** se consente un flusso con l’ambiente
+   esterno, sia di massa sia di energia.
+-  un sistema si dice **chiuso** se consente un flusso di energia con
+   l’ambiente esterno ma non di massa.
+-  un sistema si dice **adiabatico** quando non scambia calore con
+   l’ambiente; altrimenti il sistema e’ **diatermico** ossia il calore
+   si scambia fino a raggiungere una situazione di equilibrio.
+-  inoltre, un sistema si dice isolato se non permette un flusso né di
+   energia né di massa con l’ambiente esterno.
+
+Modi di trasmissione del calore
+-------------------------------
+
+Conduzione
+~~~~~~~~~~
+
+Ho un corpo (sorgente) e una barra di metallo. Il corpo è a contatto con
+l’estremità della barra ed ha capacità di fornire calore (potenzialmente
+infinita).
+
+-  non c’è spostamento, eppure il calore si trasferisce da un’atomo
+   all’altro
+
+Convezione
+~~~~~~~~~~
+
+La convezione si attua quando si spostano delle masse di materia
+all’interno del sistema (caratteristico di un fluido). Abbiamo una
+sorgente ideale a contatto con una scatola. Dentro la scatola c’è
+dell’acqua (un fluido). Osservando il sistema notiamo che la pressione
+tende a muoversi, muovendosi torna allo stato iniziale. Il processo
+continua finchè tutto il fluido avrà una temperatura finale.
+
+Irraggiamento e legge di Stefan-Boltzmann
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Il potere emissivo di un corpo (un’energia) è uguale alla **costante di
+Stefan Boltzmann** per **emissività** (un corpo con emissività 0 non
+dissipa mai, 1 dissipa sempre) per :math:`T^4`:
+
+.. math::  \epsilon = \sigma eT^4
+
+-  La costante di proporzionalità detta costante di Stefan-Boltzmann
+   vale:
+
+   .. math::  \sigma = 5,67 \cdot 10^{-8} \frac{J}{m^2sK^4} 
+-  :math:`e` rappresenta una sorta di efficienza
+
+Il contenitore perfetto dovrebbe essere con le pareti interne ed esterne
+riflettenti e un livello di aria per non permettere la conduzione (come
+le doppie finestre). Questo contenitore e’ detto **vaso di Dewar** o
+thermos.
+
+Cambiamenti di stato
+--------------------
+
+Una fase è uno stato di aggregazione della materia.
+
+Possiamo classificare 3 stati della materia in base al loro **volume** e
+**forma**:
+
+-  **solido**: il corpo ha un volume e forma propria
+-  **liquido**: il corpo ha un suo volume ed assume la forma del
+   contenitore
+-  **gassoso**: il corpo non ha un volume proprio e prende la forma del
+   contenitore
+
+Disegnando la temperatura sulla pressione otteniamo il grafico dei cambi
+di fase. Osserviamo che, per l’acqua, a 273.5K e 1 atm si trova un punto
+triplo dove convivono 3 stati della materia diversi. Osserviamo che vi
+e’ un’ulteriore punto interessante, detto punto critico, dove non vi e’
+più distinzione tra liquido o gas e chiamiamo questa fase fluido.
+
+-  Il passaggio da solido a liquido e’ detto **fusione**, l’opposto
+   **solidificazione**.
+-  Il passaggio da liquido a gas e’ detto **evaporazione**, l’opposto
+   **condensazione**.
+-  il passaggio da solido a gas e’ detto **sublimazione**, il contrario
+   e’ **brinamento**.
+
+Il processo di cambio di fase avviene a temperatura costante. La
+quantità di calore per effettuare un cambio di fase e’ proporzionale
+alla massa del corpo e la costante di proporzionalità e’ detta **calore
+latente** di cambiamento di fase, che e’ diverso per ogni fase.
+
+.. math:: Q=\lambda m
+
+Gas Ideali
+----------
+
+Nel 1700 i fisici hanno trovato 4 leggi sperimentali che definiscono dei
+gas detti “ideali”, questi sono gas rarefatti ossia poco densi o a bassa
+pressione. I loro costituenti sono poco interagenti fra loro, hanno
+volume trascurabile rispetto ai volumi in gioco del problema.
+
+Prima Legge di Gay Lussac (isocore)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Per le trasformazioni **isocore** dove il volume rimane costante, vale:
+
+.. math::  p = p_0(1+\beta t) 
+
+Seconda Legge di Gay Lussac (isobare)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Per le trasformazioni **isobare**, ossia a pressione costante, vale:
+
+.. math::  V = V_0(1+\alpha t) 
+
+Osserviamo che questa formula rappresenta l’equazione di una retta in un
+grafico temperatura-volume o temperatura-pressione in base a quale legge
+di Gay Lussac si studia. Sperimentalmente, si scopre che tutte le rette
+ruotano intorno allo stesso punto, sia per le isocore sia per le
+isobare. Inoltre, questo punto di convergenza tocca la pressione 0 ed il
+volume 0. Questo punto e’ interessante dato che non ha senso avere un
+volume o una pressione negativa, dunque questo punto rappresenta la
+temperatura minima assoluta, che è -273,16 gradi centigradi, dove non e’
+possibile scendere sotto. lo chiamo 0 assoluto e da qui inizia la scala
+kelvin.
+
+Legge di Boyle
+~~~~~~~~~~~~~~
+
+Se la temperatura non varia, allora il prodotto tra pressione e volume
+e’ costante:
+
+.. math::  p_i V_i = p_fV_f 
+
+Legge di Avogadro
+~~~~~~~~~~~~~~~~~
+
+Volumi uguali di gas diversi, aventi la stessa temperatura e la stessa
+pressione, contengono lo stesso numero di molecole.
+
+In altre parole, una mole di un gas, ad un certo valore di pressione e
+temperatura, occupa sempre lo stesso volume.
+
+Equazione di stato dei gas perfetti
+-----------------------------------
+
+Unendo le 4 leggi viste sopra, ottengo che:
+
+-  dalla legge di Gay Lussac, a volume costante vale :math:`p\propto T`
+-  dalla legge di Boyle a temperatura costante vale
+   :math:`p\propto \frac{1}{V}`
+-  dalla legge di Avogadro che a temperatura e pressione costante vale
+   :math:`V\propto N`
+
+allora :math:`pV\propto NT`. Chiamiamo la costante di proporzionalità
+**costante di Boysman** :math:`K_b`. Dunque:
+
+.. math:: pV = NK_b T
+
+Utilizzando :math:`n = \frac{N}{N_a}` e :math:`nR = N_aK_b` possiamo
+anche scrivere:
+
+.. math:: pV = nN_AK_bT = nRT
+
+-  costante di Boysman :math:`K_B = 1,38 * 10^{-23}`
+-  numero di moli :math:`n`
+-  numero di Avogadro :math:`N_A = 6,022 * 10^{23}\ \frac{1}{mol}`
+-  :math:`R = \frac{pV}{nT} = 8,314 \frac{J}{K mol}`
+
+Con una mole, ad una pressione e a 0 gradi:
+
+.. math::  V = 22,4 
+
+Da questi risultati, possiamo per esempio calcolare la densità di un
+gas:
+
+.. math:: d = \frac{m}{V}=\frac{m_{N_2}N}{V} = \frac{m_{N_2}P}{K_b T}
+
+Lavoro dei Gas (ideali)
+-----------------------
+
+Nei gas, vale:
+
+.. math:: dW = pdV
+
+Dimostrazione: Supponiamo di avere un sistema composto da un cilindro ed
+un pistone posto al di sopra che mantiene la tenuta. Assumiamo le pareti
+completamente adiabatiche, assumiamo che il pistone sia in grado di
+muoversi verso l’alto o verso il basso mantenendo la tenuta e senza
+attrito.
+
+Osserviamo che l’unico agente sul gas e’ il pistone, e che se non vi
+fosse nessun agente che lo opponga, lui arriverebbe fino in fondo.
+Tuttavia, questo non accade: esiste una forza del gas che respinge il
+pistone verso l’alto. Possiamo vedere la forza del gas come la somma
+delle molteplici molecole che compongono il gas (come abbiamo visto
+nella teoria cinetica dei gas).
+
+Dato che il gas fa contatto con la superficie del pistone :math:`S`, Il
+lavoro e’ :math:`dW = \vec{F}_{gas} \cdot dl`. Assumiamo che :math:`dl`
+sia verso l’alto, ossia e’ parallelo alla normale della superficie e
+perpendicolare alla superficie :math:`S`.
+
+Osserviamo che anche :math:`\vec{F}_{gas}` e’ perpendicolare a
+:math:`S`. Come abbiamo fatto per per calcolare il lavoro della forza
+peso, notiamo che l’unica componente che contribuisce al lavoro e’
+quella verticale dunque :math:`dW = \vec{F}_{gas\ \bot} dl`. Vale che
+:math:`p = \frac{\vec{F}_{gas\ \bot}}{S}` , allora
+:math:`\vec{F}_{gas\ \bot}= pS` e possiamo scrivere:
+
+.. math:: dW = pSdl
+
+inoltre osserviamo che la differenza di volume e’ la superficie per la
+differenza di altezza :math:`\Delta V = S\Delta l`, dunque:
+
+.. math:: dW = pdV
+
+vale anche:
+
+.. math:: W_{A\rightarrow B} \int_A^B p(V)dV
+
+abbiamo dimostrato una formula interessante. Possiamo osservare che
+:math:`p=\frac{nRT}{B}` e sostituirla nella formula di integrale,
+tuttavia questo non e’ corretto. Infatti l’equazione di stato descrive
+lo stato di un sistema termodinamico in un certo momento di statica,
+**non** il suo cambiamento nel tempo, dunque non e’ applicabile come
+differenziale.
+
+Per utilizzarla dobbiamo assumere che l’allontanamento dall’equilibrio
+e’ trascurabile e chiamiamo queste trasformazioni **quasistatiche**. Nel
+dettaglio, ogni punto della trasformazione può essere visto come in
+stato di equilibrio.
+
+.. math:: W=\int nRT\frac{dV}{V}
+
+Esperimento dell’espansione libera di un gas
+--------------------------------------------
+
+Supponiamo di avere un contenitore con pareti rigide ed adiabatiche.
+Divido a meta’ il contenitore, con gas in una meta’ e il vuoto
+dall’altra, e inserisco un termometro nella parte con il gas. Ora
+togliamo il divisore e aspettiamo, il sistema e’ **lasciato a se
+stesso**, libero di evolvere.
+
+**Osserviamo che la temperatura finale e’ identica alla temperatura
+iniziale**, il volume del gas raddoppia e la pressione dimezza. Possiamo
+vedere questo esperimento anche, per esempio, aprendo un contenitore
+nello spazio. Il gas si espanderebbe all’infinito, diminuendo la
+pressione e mantenendo la temperatura costante.
+
+Osserviamo che il volume del contenitore non cambia, dunque il lavoro
+:math:`pdV` e’ pari a :math:`0`. Inoltre non vi e’ scambio di calore con
+l’esterno dato che il contenitore e’ adiabatico, :math:`Q=0`. Allora
+dalla prima legge della termodinamica:
+
+.. math:: \Delta U_{int} = 0
+
+Nel nostro modello dei gas perfetti, vale che lo stato del gas dipende
+dalle variabili di stato ossia :math:`p, V, n, T`. Tenendo costante
+:math:`n`, osserviamo che qualsiasi cambiamento di :math:`p` e :math:`V`
+avremo sempre la stessa temperatura :math:`T`. Se :math:`U_{int}`
+dipendesse da :math:`p` o :math:`V`, cambiamenti di :math:`p` o
+:math:`V` dovrebbero cambiare :math:`U_{int}`, quindi :math:`U_{int}`
+non può dipendere da :math:`p` o :math:`V`.
+
+Allora :math:`U_{int}` e’ solo funzione di :math:`T`:
+
+.. math:: U_{int} = U_{int}(T)
+
+Questo e’ un risultato teorico importante. L’energia interna e la
+temperatura sono profondamente collegate.
+
+Trasformazioni notevoli
+-----------------------
+
+Discutiamo ora su alcune trasformazioni degne di nota, ognuna delle
+quali tiene un parametro costante. In particolare, abbiamo le seguenti
+trasformazioni:
+
+-  **isoterma**: :math:`T=cost`
+-  **isobara**: :math:`p=cost`
+-  **isocora**: :math:`V=cost`
+-  **adiabatica**: :math:`\delta Q=0`
+
+Isobara
+~~~~~~~
+
+Nelle trasformazioni isobare, vale:
+
+.. math:: p=cost
+
+Allora:
+
+.. math:: dU = \delta Q_p - \delta W_p
+
+.. math:: \delta W_p = pdV
+
+.. math:: \delta Q_p=mc_pdT
+
+Dove :math:`c_p` e’ il coefficiente a pressione costante. Passando al
+caso continuo. In questo caso possiamo propriamente scrivere :math:`dQ`
+in quanto il percorso e’ stato scelto.
+
+.. math:: W=\int_i^f pdV=p(V_f - V_i)
+
+.. math:: Q=\int_{(p)i}^f dQ = mc_p(T_f-T_i)
+
+Isocora
+~~~~~~~
+
+Nelle trasformazioni isocore vale:
+
+.. math:: V=cost
+
+.. math:: dU=\delta Q_V - \delta W_V
+
+.. math:: \delta Q_V = mc_VdT
+
+.. math:: dU=\delta Q_V
+
+Osserviamo che il calore e’ uguale alla differenza di energia interna
+che non dipende dal percorso, e vale:
+
+.. math:: dU=mc_VdT
+
+Possiamo usare sempre questa formula, notando che stiamo usando il
+calore specifico a volume costante. Questa e’ proprio l\ **a legge che
+collega la differenza di energia interna e la differenza di
+temperatura**.
+
+Isoterma
+~~~~~~~~
+
+Nelle trasformazioni isoterme, vale:
+
+.. math:: T=cost
+
+.. math:: dU=\delta Q_T - \delta W_T
+
+Dalla formula della differenza di energia trovata precedentemente, vale:
+
+.. math:: dU=0
+
+.. math:: W_T=\int_i^f pdV=\int_i^f nRT\frac{dV}{V}=nRTln[\frac{V_f}{V_i}]
+
+Allo stesso modo :math:`Q_T` dato che :math:`Q_T=W_T`. A livello
+grafico, e’ interessante sapere che per ogni punto passa una ed una sola
+isoterma.
+
+Adiabatica
+~~~~~~~~~~
+
+Vale:
+
+.. math:: Q=0,\ \delta Q=0,\ \delta W=pdV,\ dU=mc_VdT
+
+.. math:: dU=-\delta W
+
+Relazione di Mayer
+------------------
+
+Vale:
+
+.. math:: pV=nRT
+
+differenziando a sinistra e a destra otteniamo:
+
+.. math:: d[pV]=nRd[T]
+
+Dato che :math:`d(pV)=pdV+Vdp`:
+
+.. math:: pdV+Vdp = nRdT
+
+Dato che :math:`pdV=\delta W=\delta Q-dU=\delta Q-nc_VdT`, con
+:math:`c_V` calore specifico molare, vale:
+
+.. math:: \delta Q-nc_VdT+Vdp=nRdT
+
+Nel caso delle **isobare**, dove :math:`dp=0`:
+
+.. math:: \delta Q-nc_VdT=nRdT
+
+.. math:: nc_PdT-nc_VdT=nRdT
+
+Allora (relazione di Mayer):
+
+.. math:: c_p-c_V=R
+
+Espressioni Analitiche
+----------------------
+
+Le espressioni analitiche sono:
+
+-  isocora: :math:`V-cost=0`
+-  isobara: :math:`p-cost=0`
+-  isoterma: :math:`pV-cost=0`
+-  adiabatica: :math:`f(pV)=?0`
+
+Siamo interessati a studiare l’espressione analitica delle
+trasformazioni adiabatiche. Vale:
+
+.. math:: dU=-\delta W
+
+.. math:: nc_VdT=-pdV
+
+Dato che un’adiabatica e’ anche un’isoterma:
+
+.. math:: nc_VdT=-nRT\frac{dV}{V}
+
+.. math:: nc_V\frac{dT}{T}=-nR\frac{dV}{V}
+
+.. math:: c_V\frac{dT}{T}=-(c_p-c_V)\frac{dV}{V}
+
+.. math:: \frac{dT}{T}=-(\frac{c_p}{c_V}-1)\frac{dV}{V}
+
+.. math:: d[lnT]=(1-\gamma)d[lnV]
+
+Con :math:`\frac{c_p}{c_V}=\gamma > 1`. Ora integro, ottenendo:
+
+.. math:: ln[\frac{T_f}{T_i}]=(1-\gamma)ln[\frac{V_f}{V_i}]
+
+.. math:: ln[\frac{T_f}{T_i}]=ln[\frac{V_f}{V_i}^{1-\gamma}]
+
+.. math:: \frac{T_f}{T_i}=(\frac{V_f}{V_i}^{1-\gamma})
+
+.. math:: T_fV_f^{\gamma -1}=T_iV_i^{\gamma -1}
+
+.. math:: TV^{\gamma -1}=cost'
+
+.. math:: \frac{pV}{nRT}V^{\gamma-1}=cost'
+
+.. math:: pV^{\gamma}=nRcost'
+
+.. math:: pV^{\gamma}=cost
+
+Dato che, dalla teoria cinetica dei gas:
+
+.. math:: dU=\frac{3}{2}nRdT
+
+.. math:: dU=nc_VdT
+
+vale:
+
+.. math:: c_V=\frac{3}{2}R
+
+dove :math:`3` sono i gradi di libertà del gas. Più in generale:
+:math:`c_V=\frac{l}{2}R`. Usando la legge di Mayer possiamo computare
+:math:`c_P` da :math:`c_V`:
+
+-  gas monoatomici:
+   :math:`l=3,\ c_V=\frac{3}{2}R,\ c_p=\frac{5}{2}R, \gamma = \frac{5}{3}`
+-  gas biatomici:
+   :math:`l=5,\ c_V=\frac{5}{2}R,\ c_p=\frac{7}{2}R,\ \gamma = \frac{7}{5}`
+
+Ad esempio l’ossigeno e’ un gas biatomico perché ha una molecola formata
+da due atomi di idrogeno.
+
+Macchina Termica
+----------------
+
+Una macchina termica lavora tra due sorgenti di calore a due diverse
+temperature :math:`T_1` e :math:`T_2`. Assumiamo che il sistema sia
+costituito da un gas ideale. La macchina termica sottrae calore dalla
+sorgente più calda, usa parte di quell’energia per produrre lavoro e
+cede alla sorgente fredda una parte del calore.
+
+Vale:
+
+.. math:: W=Q_A - |Q_C|
+
+-  :math:`Q_A`: calore assorbito
+-  :math:`Q_C`: calore ceduto
+-  :math:`W`: lavoro prodotto dalla macchina
+
+Cicli termodinamici
+-------------------
+
+In un percorso termodinamico chiuso, la differenza di energia interna
+sara’ 0: :math:`\Delta U = U_f - U_i = U(T_f)-U(T_i)=0` . Disegnando il
+piano :math:`pV` si osserva che i cicli percorsi in senso orario hanno
+lavoro positivo (detti cicli termici o macchine termiche) e quelli
+percorsi in senso antiorario hanno lavoro negativo (detti cicli
+frigoriferi o macchine frigorifere).
+
+Per le macchine termiche, definiamo il **rendimento** come:
+
+.. math:: \eta =^{def} \frac{W}{Q_A}
+
+dove :math:`Q_A` e’ il calore assorbito dalla macchina e :math:`W` e’ il
+lavoro totale. Allora:
+
+.. math:: \eta = \frac{W}{Q_A}=\frac{Q_A-|Q_C|}{Q_A}=1-\frac{|Q_C|}{Q_A}
+
+dove :math:`Q_C` e’ il calore ceduto dalla macchina. Nelle macchine
+frigorifere chiamiamo il **coefficiente di prestazione** come:
+
+.. math:: C.P. = \frac{Q_A}{|W_{entrante}|}
+
+Ciclo di Carnot
+---------------
+
+Notiamo anzitutto che un ciclo e’ reversibile se tutte le sue parti sono
+reversibili. Il ciclo di Carnot e’ formato da due isoterme
+:math:`A\rightarrow B,\ C\rightarrow D` e due adiabatiche
+:math:`B\rightarrow C,\ D\rightarrow A`.
+
+.. math:: \Delta U_{TOT}=\Delta U_{AB}+\Delta U_{BC}=0
+
+.. math:: Q_{TOT}=nrT_2\ln[\frac{V_B}{V_A}]+nRT_1\ln [\frac{V_D}{V_C}]
+
+.. math:: W_{TOT}=W_{AB}+W_{CD}
+
+Possiamo calcolare il rendimento:
+
+.. math:: \eta = 1 -\frac{|Q_C|}{Q_A}=1-\frac{nrT_1\ln [\frac{V_D}{V_C}]}{nrT_2\ln [\frac{V_B}{V_A}]}
+
+Osserviamo che sapendo che :math:`p_DV_D^\gamma = p_AV_A^\gamma`,
+:math:`p_BV_V^\gamma`, :math:`p_AV_A=p_BV_B` e :math:`p_CV_C=p_DV_D`
+allora :math:`\frac{V_D}{V_C}=\frac{V_B}{V_A}`. Allora i logaritmi si
+semplificano ed otteniamo:
+
+.. math:: \eta = 1-\frac{T_1}{T_2}
+
+Ciclo di Otto
+-------------
+
+Il ciclo di otto e’ caratterizzato da una isobara, una adiabatica, una
+isocora, una adiabatica e un’altra isocora.
+
+.. math:: \eta = 1-\frac{|T_A-T_B|}{T_C-T_B}
+
+Sistema Reversibile Definizione
+-------------------------------
+
+Una trasformazione si dice **reversibile** quando e’ possibile riportare
+allo stato iniziale **sia il sistema, sia il sistema esterno**.
+
+Seconda legge della termodinamica
+---------------------------------
+
+Enunciato di Kelvin-Plank
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Non e’ possibile costruire una macchina il cui **unico** risultato sia
+prendere del calore da una sorgente e trasformarlo interamente in
+lavoro.
+
+Enunciato di Clausius
+---------------------
+
+Non esiste nessuna trasformazione termodinamica il cui **unico** effetto
+sia trasferire calore da una sorgente ad un’altra sorgente a temperatura
+più calda.
+
+Questi sono dei principi, dunque sono indimostrabili. Proviamo quindi a
+dimostrare l’equivalenza dei due enunciati.
+
+Assumiamo che esista una macchina che nega l’enunciato di Clausius,
+dunque la macchina e’ in grado di trasferire calore :math:`Q_1` da una
+sorgente :math:`T_1` and un’altra :math:`Q_2` più calda
+:math:`T_2 > T_1` come unico effetto. Costruisco ora una seconda
+macchina :math:`DISI` che prende del calore :math:`Q_2` da :math:`T_2` e
+trasferisce :math:`-|Q_{1_{DISI}}|` calore a :math:`T_1` producendo
+lavoro. Osserviamo che questa macchina e’ equivalente alla macchina che
+dalla sorgente :math:`T_1` trasferisce :math:`Q_1 - |Q_{1_{DISI}}|`
+calore producendo lavoro. Il calore che scambia a :math:`T_2` e’ pari a
+:math:`Q_2 - Q_2 = 0`. Dunque il suo unico risultato e’ produrre lavoro,
+che nega l’enunciato di Kelvin-Plank. Allora i due enunciati sono
+equivalenti.
+
+Dimostriamo ora l’inverso. Assumiamo di avere una macchina negante
+l’enunciato di Kelvin-Plank che da una temperatura :math:`T_2` trasforma
+:math:`Q_2>0` in lavoro :math:`W` come unico effetto. Costruisco ora una
+seconda macchina :math:`DISI` che prende :math:`Q_{1_{DISI}}` da una
+sorgente :math:`T_1 < T_2` e dal lavoro :math:`W` della prima macchina,
+producendo :math:`-|Q_{2_{DISI}}|=Q_2`. Queste due equivalgono ad una
+macchina che prende :math:`Q_{1_{DISI}}` calore da :math:`T_1` e
+trasferisce :math:`-|Q_{2_{DISI}}|+Q_2` a :math:`T_2>T_1` . Infatti
+:math:`(1)\ |W|+|Q_{1_{DISI}}|=-|Q_{2_{DISI}}|` dove il segno del lavoro
+e’ negativo in quanto entrante alla macchina :math:`DISI`. Dato che
+nella prima macchina, :math:`Q_2` si trasforma completamente in lavoro
+:math:`W`, vale :math:`(2)\ Q_2=W`. Allora:
+
+.. math:: -|Q_{2_{DISI}}|+Q_2=^{(2)}-|Q_{2_{DISI}}| + W =^{(1)} -|Q_{2_{DISI}}|-|Q_{1_{DISI}}|+|Q_{2_{DISI}}|
+
+.. math:: =-|Q_{1_{DISI}}|
+
+Questa macchina nega l’enunciato di Clausius.
+
+Teorema di Carnot
+-----------------
+
+Presa una macchina qualsiasi :math:`X` che lavora tra due temperature
+:math:`T_1` e :math:`T_2` e un’altra macchina **reversibile** :math:`R`
+che lavora sulle stesse temperature, allora vale che per le loro
+efficienze:
+
+.. math:: \eta_{X(T_1, T_2)}\le \eta_{R(T_1, T_2)}
+
+Dove:
+
+-  :math:`<` vale se :math:`X` e’ irreversibile
+-  :math:`=` vale se :math:`X` e’ reversibile
+
+Da notare che tramite passaggi algebrici possiamo ottenere la seguente
+formula:
+
+.. math:: 1-\frac{|Q_1|}{Q_2}\le 1-\frac{T_1}{T_2} \rightarrow \frac{|Q_1|}{Q_2}\ge \frac{T_1}{T_2}\rightarrow -\frac{Q_1}{Q_2} \ge \frac{T_1}{T_2} \rightarrow \frac{Q_1}{T_1} +\frac{Q_2}{T_2} \le 0 
+
+Dimostrazione: Procediamo per assurdo. Assumiamo di avere una macchina
+:math:`x` che trasferisce :math:`Q_1^x` calore a :math:`T_1` prendendo
+:math:`Q_2^x` calore da :math:`T_2 > T_1` e producendo lavoro :math:`W`.
+Costruisco una seconda macchina :math:`R` simile alla prima ma
+reversibile, dove prendo :math:`Q_2^R` da :math:`T_2 > T_1` e do
+:math:`Q_1^R` a :math:`T_1` producendo lo stesso lavoro :math:`W`. Vale:
+
+.. math:: Q_2^x - |Q_1^x| = W
+
+.. math:: Q_2^R - |Q_1^R|= W
+
+Uniamo ora la macchina :math:`x` alla versione reversa di :math:`R` in
+una nuova macchina :math:`ABS` tale che il lavoro :math:`|W|` di
+:math:`x` entra in :math:`R` come :math:`-|W|`. Questa macchina prenderà
+:math:`|Q^{ABS}|=|Q_1^R|-|Q_1^x|` da :math:`T_1` e cederà
+:math:`-|Q^{ABS}| = |Q_2^x| - |Q_2^R|` a :math:`T_2>T_1`, infatti vale:
+
+.. math:: |Q_2^x|-|Q_1^x|=|Q_2^R|-|Q_1^R|
+
+.. math:: |Q_2^x|-|Q_2^R|=|Q_1^x|-|Q_1^R|\ (1)
+
+Per assurdo, supponiamo che :math:`\eta_x > \eta_R`, allora:
+
+.. math:: \frac{W}{Q_2^x}>\frac{W}{Q_2^R}\rightarrow Q_2^x < Q_2^R \rightarrow Q_2^x - Q_2^R < 0\ (2)
+
+Tuttavia :math:`(2)` viola :math:`(1)`.
+
+Se assumiamo :math:`x` come reversibile, e per assurdo
+:math:`\eta_{x^R} < \eta_{R}` dimostriamo che questo e’ impossibile, ed
+e’ impossibile anche l’assurdo precedente. Dunque
+:math:`\eta_{x^R}=\eta_R`.
+
+Corollario
+~~~~~~~~~~
+
+-  Osserviamo che in natura esiste un’efficienza massima che e’ data
+   dalla temperatura iniziale e quella finale:
+
+.. math:: \eta_{X(T_1, T_2)}\le \eta_{MAX(T_1, T_2)}=1-\frac{T_1}{T_2}
+
+Teorema di Clausius
+-------------------
+
+Il **teorema di Clausius** estende il teorema di Carnot ad :math:`n`
+sorgenti:
+
+.. math:: \frac{Q_1}{T_1}+\frac{Q_2}{T_2}\le 0\rightarrow \sum_{i=1}^N \frac{Q_i}{T_i}\le 0 \rightarrow \oint \frac{dQ}{T}\le 0
+
+Si osserva che per le **reversibili** vale:
+
+.. math:: \oint \frac{dQ}{T}=0
+
+Questa e’ una primitiva importante, simile all’energia potenziale
+discussa in precedenza in riferimento al lavoro delle forze
+conservative. Infatti nel lavoro delle forze conservative vale che
+l’integrale in una linea chiusa vale zero, e che esiste una primitiva
+detta energia potenziale. Il teorema di Clausius per le **reversibili**
+riprende questo concetto. Infatti, presi due percorsi diversi, ossia
+trasformazioni differenti, vale che:
+
+.. math:: \oint \frac{dQ}{T}=\int_{(1)A}^B{\frac{dQ}{T}}+\int_{(2)B}^A{\frac{dQ}{T}}=0
+
+.. math:: \int_{(1)A}^B \frac{dQ}{T}=-\int_{(2)B}^A{\frac{dQ}{T}}
+
+.. math:: \int_{(1)A}^B\frac{dQ}{T}=\int_{(2)A}^B\frac{dQ}{T}
+
+Posso definire una primitiva :math:`F` tale che:
+
+.. math:: \int_A^B \frac{dQ}{T}=F(A)-F(B)
+
+osserviamo che questa e’ una funzione di stato, ossia dipende solo dai
+punti :math:`A` e :math:`B`.
+
+Entropia
+--------
+
+Da qui possiamo definire l’entropia delle **trasformazioni reversibili**
+come:
+
+.. math:: S\ |\ \Delta S_{A\rightarrow B}=S_B-S_A =^{def}\int_A^B \frac{dQ}{T}
+
+o usando il differenziale:
+
+.. math:: dS=^{def}\frac{dQ}{T}
+
+.. math:: udm\{ S \}=\frac{1J}{1K}
+
+Da notare che :math:`dQ` non e’ un differenziale esatto (dipende dal
+percorso), mentre :math:`dS` lo e’. Notiamo inoltre che l’entropia e’
+una grandezza *estensiva*, infatti aumentando la massa, l’entropia
+aumenta in proporzione.
+
+.. _corollario-1:
+
+Corollario
+~~~~~~~~~~
+
+Assumiamo di avere un sistema isolato ed una trasformazione ciclica
+irreversibile. Più precisamente, questa trasformazione e’ formata da una
+parte reversibile :math:`A\rightarrow B` ed una parte irreversibile
+:math:`B\rightarrow A`. Infatti vale :math:`\oint \frac{dQ}{T}<0`. Vale:
+
+.. math:: \int_{(rev)B}^A \frac{dQ}{T}+\int_{(irrev)A}^B \frac{dQ}{T}<0
+
+.. math:: \int_{(rev)B}^A \frac{dQ}{T}<-\int_{(irrev)A}^B \frac{dQ}{T}<0
+
+.. math:: \int_{(rev)A}^B \frac{dQ}{T}>\int_{(irrev)A}^B \frac{dQ}{T}
+
+.. math:: \Delta S_{A\rightarrow B}>\int_{(irrev)A}^B\frac{dQ}{T}
+
+Osserviamo che qualora il ciclo non fosse reversibile, siamo in grado di
+calcolare solo il limite superiore, che e’ sicuramente più piccolo
+dell’entropia della trasformazione reversibile.
+
+Teorema dell’Entropia
+---------------------
+
+Si assume che ci si trovi in un sistema isolato (ad esempio,
+l’universo), dunque non vi e’ scambio di materia ed energia. Allora, per
+quanto visto precedentemente
+:math:`\Delta S_{A\rightarrow B}\ge \int_A^B \frac{dQ}{T}`, vale:
+
+.. math:: \Delta S_{A\rightarrow B}\ge 0
+
+Dunque, in un sistema isolato, l’entropia non può diminuire. Nel sistema
+isolato per eccellenza, l’universo, vale:
+
+.. math:: \frac{dS_{universo}}{dt}\ge0
+
+Processi Irreversibili
+----------------------
+
+-  espansione libera di un gas: trasformazione isoterma non reversibile,
+   :math:`W=0,\ Q=0,\ \Delta U=0, \Delta S_u=nRln[\frac{V_f}{V_i}]`
+
+   -  Possiamo connettere questa trasformazione irreversibile con una
+      reversibile :math:`R`, allora vale
+      :math:`W_R=nRTln[\frac{V_f}{V_i}],\ Q_R=W_R`
+   -  Dunque :math:`W_R - W = T\Delta S_u`
+
+-  passaggio di calore da una sorgente calda ad una sorgente fredda
+
+   -  :math:`W=0,\ \Delta S_u = -\frac{Q}{T_2} + \frac{Q}{T_1}`
+   -  Usando una trasformazione reversibile invece:
+      :math:`W_R = \eta _R Q_R = Q(1-\frac{T_1}{T_2})`
+   -  Allora :math:`W_R-W=T_1\Delta S_u`
+
+-  Una macchina irreversibile che lavora tra due sorgenti :math:`Q_1` e
+   :math:`Q_2` con :math:`T_1 < T_2` e producendo :math:`W>0` lavoro
+   prendendo da :math:`Q_2` e cedendo a :math:`Q_1` (classica macchina
+   termica).
+
+   -  Per il teorema di Carnot: :math:`W_R > W`
+   -  Allora
+      :math:`W_R-W=Q_2(1-\frac{T_1}{T_2})-(Q_1+Q_2)= T_1(-\frac{Q_1}{T_1} - \frac{Q_2}{T_2})= T_1\Delta S_u`
+
+Notiamo che:
+
+.. math:: W_R - W = T_1\Delta S_u
+
+Osservando che :math:`W_R - W` e’ energia, e’ come se vi fosse una certa
+energia che viene “sprecata” dalla trasformazione irreversibile.
+Chiamiamo questa **energia inutilizzata**:
+
+.. math:: E_{in} = T_0 \Delta S_u
+
+Si potrebbe dire che l’universo e’ un grande spreco di energia.
+
+Diagrammi T S
+-------------
+
+E’ comodo rappresentare lo stato termodinamico di un sistema con il
+grafico temperatura-entropia. Il cambiamento di entropia disegnerà una
+curva, dove l’area sottesa rappresenta la quantità di calore scambiata.
+
+Definizione statistica di entropia
+----------------------------------
+
+Supponiamo di avere un sistema termodinamico composto da 6 componenti.
+Assumiamo che ogni componente abbia due stati energetici :math:`S_1` e
+:math:`S_2`. Definisco come variabile di stato :math:`S` il numero di
+componenti con stato :math:`S_2`. Contiamo il numero di combinazioni
+:math:`N` di ogni valore di :math:`S`, vale:
+
+::
+
+   S N
+   0 1
+   1 6
+   2 15
+   3 30
+   4 15
+   5 6
+   6 1
+
+La definizione statistica dell’entropia vale:
+
+.. math:: S=^{def}K_b ln(N)
+
+-  :math:`N`: numero di stati del macrostato che stiamo considerando
+
+L’entropia e’ dunque la quantificazione di raggiungere uno stato con
+maggiore probabilità. Infatti:
+
+.. math:: \Delta S_u \ge 0
+
+.. math:: K_B \ln [N_f] - K_b \ln[N_i] \ge 0
+
+.. math:: K_B \ln[\frac{N_f}{N_i}]\ge 0
+
+.. math:: \frac{N_f}{N_i}\ge1
+
+.. math:: N_f \ge N_i
+
+Equazioni
+=========
+
+Importanti risultati teorici
+----------------------------
+
+-  3 leggi della dinamica: principio di inerzia e i sistemi inerziali,
+   legge di Netwon, legge di azione-reazione.
+-  Forza nei sistemi di riferimento non inerziale
+   :math:`\vec{F}=m(\vec{a}+\vec{a}_T)`
+-  Teorema delle forze vive: :math:`\Delta E_k = W`
+-  Conservazione dell’energia meccanica
+   :math:`\Delta E_m = W_{F.\ Non\ Conservative}`
+-  Teorema del centro di massa: :math:`\vec{F}_{cm}=M\vec{a}_{cm}`
+-  Conservazione della quantità’ di moto per gli urti
+-  Forza di Gravitazione:
+   :math:`\vec{F}_G\frac{m_{1G}m_{2G}}{r^2}\hat{r}`
+-  Prima legge della termodinamica: :math:`\Delta U=Q-W`,
+   :math:`dU=\delta Q-\delta W`
+-  Convenzione dei segni nella termodinamica
+-  Due enunciati della seconda legge della termodinamica e la
+   dimostrazione dell’equivalenza
+-  Teorema di Carnot
+-  Teorema di Kalusius
+-  teorema dell’entropia
+-  Equazione di stato dei gas :math:`pV=NK_BT`
+-  Relazione di Mayer :math:`c_p - c_v = R`
+-  Teoria cinetica dei gas: :math:`U=\frac{l}{2}K_B T`
+
+.. _definizioni-importanti-1:
+
+Definizioni importanti
+----------------------
+
+-  Definizione di lavoro: :math:`dW=\vec{F} * d{l}`
+-  Potenza: :math:`P=\frac{dW}{dt}`
+-  Per le forze conservative, :math:`\Delta U = -W`
+-  Energia cinetica: :math:`E_k = \frac{1}{2}mv^2`
+-  Energia meccanica: :math:`E_m = E_k + U`
+-  :math:`\vec{x}_{CM}=\frac{\sum_{i=1}^N m_ix_i}{\sum_{i=1}^N m_i}`
+-  Definizione Urti elastici
+-  Espansione libera dei gas: :math:`U=U(T)`
+-  Temperatura assoluta
+-  Stato termodinamico, funzione di stato
+-  Definizione di entropia
+   :math:`\Delta S_u=\int_{a\ (dev)}^b \frac{dQ}{T}`
+-  legge di Avogadro
+-  Rappresentazione delle macchine termiche
+
+Utili negli esercizi
+--------------------
+
+-  nel caso degli urti elastici:
+
+   -  :math:`v_{1f}=\frac{m_1-m_2}{m_1+m_2}v_{1i}+\frac{2m_2}{m_1+m_2}v_{2i}`
+   -  :math:`v_{2f}=\frac{m_2-m_1}{m_1+m_2}v_{2i}+\frac{2m_1}{m_1+m_2}v_{1i}`
+      Tutto il resto

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Probability Theory &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Probability distributions" href="probability-distributions.html" />
+    <link rel="prev" title="Linear Algebra" href="linear-algebra.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="probability-theory">
+<h1>Probability Theory<a class="headerlink" href="#probability-theory" title="Link to this heading">¶</a></h1>
+<p>In this section I will summarize the core ideas of probability theory.</p>
+<section id="basic-definitions">
+<h2>Basic Definitions<a class="headerlink" href="#basic-definitions" title="Link to this heading">¶</a></h2>
+<p>There are two main interpretations of what probability is. The first one
+is to think of a probability as the frequency of a certain event
+occurring. If a coin has 0.5 probability of landing heads, then we
+expect the coin to land heads about half of the time. The other
+interpretation views probability as a quantity of uncertainty or
+ignorance about something, this is more related to information rather
+than repeated trials and is more general. In the coin example, it can be
+interpreted so that the coin is equally likely to land heads or tails on
+the next toss. This interpretation is usually referred to as the
+Bayesian view.</p>
+<p>Generally, we say that <em>probability</em> is the study of likelihood of
+events at priori, while <em>statistic</em> is the study of their likelihood at
+posteriori. Probability gives us a principled language for uncertainty
+in both data and model parameters.</p>
+<section id="sample-space">
+<h3>Sample space<a class="headerlink" href="#sample-space" title="Link to this heading">¶</a></h3>
+<p>We define the <em>sample space</em> <span class="math notranslate nohighlight">\(\Omega\)</span> as the set of all possible
+outcomes of an experiment.</p>
+</section>
+<section id="sigma-algebra">
+<h3>Sigma algebra<a class="headerlink" href="#sigma-algebra" title="Link to this heading">¶</a></h3>
+<p>A <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra <span class="math notranslate nohighlight">\(\Sigma \subseteq 2^{\Omega}\)</span> is a subset
+of the sample space such that:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\Sigma\)</span> contains the sample space: <span class="math notranslate nohighlight">\(\Omega \in \Sigma\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Sigma\)</span> is closed under <em>complement</em>: if <span class="math notranslate nohighlight">\(A \in \Sigma\)</span>
+then <span class="math notranslate nohighlight">\((\Omega
+\setminus A) \in \Sigma\)</span>. It follows that the empty set is in the
+sigma algebra.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Sigma\)</span> is closed under <em>countable unions</em>: if
+<span class="math notranslate nohighlight">\(A_1, A_2, ... \in \Sigma\)</span> then
+<span class="math notranslate nohighlight">\(\bigcup_i A_i \in \Sigma\)</span></p></li>
+</ol>
+<p>Suppose we want to toss a coin. On <span class="math notranslate nohighlight">\(\Omega_C = \{H, T\}\)</span> the
+<span class="math notranslate nohighlight">\(\sigma\)</span>-algebra <span class="math notranslate nohighlight">\(\Sigma_C\)</span> contains: <span class="math notranslate nohighlight">\(\emptyset\)</span>
+(neither head nor tail), <span class="math notranslate nohighlight">\(\{H\}, \{T\}, \{H,
+T\}\)</span>.</p>
+</section>
+<section id="probability-measure">
+<h3>Probability measure<a class="headerlink" href="#probability-measure" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(\Sigma \subseteq 2^{\Omega}\)</span> be a <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra. A
+<em>probability measure</em> is a function
+<span class="math notranslate nohighlight">\(P_r: \Sigma \rightarrow [0, 1]\)</span> such that:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P\)</span> is non negative: <span class="math notranslate nohighlight">\(P_r(A)\ge 0\ \forall A\in \Omega\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(P\)</span> is normalized: <span class="math notranslate nohighlight">\(P_r(\Omega)=1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(P\)</span> is <span class="math notranslate nohighlight">\(\sigma\)</span> -additive: if
+<span class="math notranslate nohighlight">\(A_i \cap A_j = \emptyset,\ A\in \Omega\)</span> then
+<span class="math notranslate nohighlight">\(P_r(\cup_i A_i)=\sum_i P_r(A_i)\)</span></p></li>
+</ul>
+</section>
+<section id="probability-space">
+<h3>Probability space<a class="headerlink" href="#probability-space" title="Link to this heading">¶</a></h3>
+<p>A <em>probability space</em> is a tripe <span class="math notranslate nohighlight">\((\Omega, \Sigma, P_r)\)</span> where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\Omega\)</span> is a smaple space</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Sigma\)</span> is a <span class="math notranslate nohighlight">\(\sigma\)</span>-algebra</p></li>
+<li><p><span class="math notranslate nohighlight">\(P_r\)</span> is a probability function on <span class="math notranslate nohighlight">\(\Sigma\)</span></p></li>
+</ul>
+<p>Let <span class="math notranslate nohighlight">\((\Omega, \Sigma, P_r)\)</span> be a probability space. The following
+properties hold:</p>
+<ul class="simple">
+<li><p>For any <span class="math notranslate nohighlight">\(A \in \Sigma\)</span>,
+<span class="math notranslate nohighlight">\(P_r(\Omega \setminus A) = 1 - P_r(A)\)</span></p></li>
+<li><p>From set theory, you can demonstrate that the following holds:
+<span class="math notranslate nohighlight">\(A, B \in
+\Sigma\)</span>, <span class="math notranslate nohighlight">\(P_r(A \cup B) = P_r(A) + P_r(B) - P_r(A \cap B)\)</span></p></li>
+<li><p>In particular,
+<span class="math notranslate nohighlight">\(P_r(\emptyset ) = 0 \land A \subseteq B \Rightarrow P_r(A) \le
+P_r(B)\)</span></p></li>
+</ul>
+<p>Let <span class="math notranslate nohighlight">\(A, B \in \Sigma\)</span> with <span class="math notranslate nohighlight">\(P_r(B) &gt; 0\)</span>. The conditional
+probability of <span class="math notranslate nohighlight">\(A\)</span> occurring, given that <span class="math notranslate nohighlight">\(B\)</span> has occurred,
+is:</p>
+<div class="math notranslate nohighlight">
+\[P_r(A|B) = \frac{P_r(A \cap B)}{P_r(B)}\]</div>
+<p>It follows that:</p>
+<ul>
+<li><p>if <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are <em>mutually exclusive</em>
+<span class="math notranslate nohighlight">\((A \cap B = \emptyset)\)</span>, then <span class="math notranslate nohighlight">\(P_r(A|B) = 0\)</span></p></li>
+<li><p>if <span class="math notranslate nohighlight">\(B\)</span> is a <em>precondition</em> for <span class="math notranslate nohighlight">\(A\)</span>, meaning
+<span class="math notranslate nohighlight">\((A \subseteq B)\)</span>, then <span class="math notranslate nohighlight">\(P_r(A
+\cap B) = P_r(A)\)</span>, so <span class="math notranslate nohighlight">\(P_r(A|B) = P_r(A) / P_r(B)\)</span></p></li>
+<li><p>Two events are <em>independent</em> if knowing that one occurred tells us
+nothing about hte probability of the other,
+i.e. <span class="math notranslate nohighlight">\(P_r(A|B) = P_r(A)\)</span>, or equivalently:</p>
+<div class="math notranslate nohighlight">
+\[P_r(A \cap B) = P_r(A) \times P_r(B)\]</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="the-two-rules-of-probability">
+<h2>The two rules of probability<a class="headerlink" href="#the-two-rules-of-probability" title="Link to this heading">¶</a></h2>
+<p>There are two very important rules in probability:</p>
+<section id="the-sum-rule">
+<h3>The sum rule<a class="headerlink" href="#the-sum-rule" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[p(X) = \sum_Y p(X, Y)\]</div>
+</section>
+<section id="the-product-rule">
+<h3>The product rule<a class="headerlink" href="#the-product-rule" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[p(X,Y) = p(Y|X)p(X)\]</div>
+<p>Where <span class="math notranslate nohighlight">\(p(X, Y)\)</span> is a joint probability, meaning that it is the
+probability of <span class="math notranslate nohighlight">\(X\)</span> <em>and</em> <span class="math notranslate nohighlight">\(Y\)</span>. <span class="math notranslate nohighlight">\(p(X|Y)\)</span>, instead, is a
+conditional probability, meaning the probability of <span class="math notranslate nohighlight">\(X\)</span> given
+<span class="math notranslate nohighlight">\(Y\)</span>.They are not hard to demonstrate, if you are curious an
+explanation is provided in chapter 1.2 of Bishop’s “Pattern Recognition
+and Machine Learning” book (2006).</p>
+</section>
+</section>
+<section id="bayes-theorem">
+<h2>Bayes Theorem<a class="headerlink" href="#bayes-theorem" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(P(A|H)\)</span> be the probability of A given H, then, from the
+product rule, it follows that:</p>
+<div class="math notranslate nohighlight">
+\[P(A|H)=\frac{P(A\cap H)}{P(H)},\ P(H)&gt;0\]</div>
+<p>The <em>Bayes theorem</em> states:</p>
+<div class="math notranslate nohighlight">
+\[P(A_i|B)=\frac{P(B|A_i)P(A_i)}{\sum_j P(B|A_j)P(A_j)}=\frac{P(B|A_i)P(A_i)}{P(B)}\]</div>
+<p>In the Bayesian interpretation of probability, we could state this
+theorem as: a <em>posterior</em> observation is directly proportional to the
+<em>likelihood</em> times the <em>prior</em> observation, where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(p(A_i)\)</span> is the <em>prior</em>: the belief of <span class="math notranslate nohighlight">\(A_i\)</span>, before
+seeing B</p></li>
+<li><p><span class="math notranslate nohighlight">\(p(B|A_i)\)</span> is the <em>likelihood</em>: how probably the B is, given
+<span class="math notranslate nohighlight">\(A_i\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(p(A_i|B)\)</span> is the <em>posterior</em>: updated belief after seeing B</p></li>
+<li><p><span class="math notranslate nohighlight">\(p(B)\)</span> is a normalizing constant (evidence)</p></li>
+</ul>
+<p>The denominator is computed with the <em>law of total probability</em>:
+<span class="math notranslate nohighlight">\(P(B) = \sum_i
+P(B|A_i) P(A_i)\)</span>.</p>
+</section>
+<section id="stochastic-independence">
+<h2>Stochastic Independence<a class="headerlink" href="#stochastic-independence" title="Link to this heading">¶</a></h2>
+<p>Events <span class="math notranslate nohighlight">\(A\in \Omega\)</span> are said to be <em>independent</em> if:</p>
+<div class="math notranslate nohighlight">
+\[P_r(A_{i1} \cap A_{i2} \cap ... \cap A_{ik}) = \prod_{j=1}^k P_r(A_{ij}) = P_r(A_{i1})\cdot P_r(A_{i2})\cdot ...\cdot P_r(A_{ik})\]</div>
+<p>The same applies to bivaraite functions:</p>
+<div class="math notranslate nohighlight">
+\[P_{X, Y}(x, y) = P_X(x)\cdot P_Y(y),\ \forall (x, y)\in R_x \times R_y\]</div>
+<p>moreover:</p>
+<div class="math notranslate nohighlight">
+\[P_{X|Y}(x|y) = P_X(x)\]</div>
+<div class="math notranslate nohighlight">
+\[P_{Y|X}(y|x) = P_Y(y)\]</div>
+</section>
+<section id="random-variable">
+<h2>Random Variable<a class="headerlink" href="#random-variable" title="Link to this heading">¶</a></h2>
+<p>Random variables are a mathematical formalization used to model
+quantities which depend on random events, it lets us quantify random
+events so that we can make probability calculations.</p>
+<p>More formally, a random variable is a function that maps an event in a
+sample space <span class="math notranslate nohighlight">\(\Omega\)</span> to a set of outcomes in measurable space
+<span class="math notranslate nohighlight">\(E\)</span>, which is often <span class="math notranslate nohighlight">\(\mathbb{R}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[X:\Omega \to E\]</div>
+<section id="probability-of-a-random-variable">
+<h3>Probability of a random variable<a class="headerlink" href="#probability-of-a-random-variable" title="Link to this heading">¶</a></h3>
+<p>The probability that <span class="math notranslate nohighlight">\(X\)</span> takes on a value in a measurable set
+<span class="math notranslate nohighlight">\(S\subseteq E\)</span> is written as</p>
+<div class="math notranslate nohighlight">
+\[P_r(X\in S) = P_r(\{ \omega \in \Omega \ |\ X(\omega)\in S \})\]</div>
+</section>
+</section>
+<section id="distribution-function">
+<h2>Distribution Function<a class="headerlink" href="#distribution-function" title="Link to this heading">¶</a></h2>
+<section id="cdf">
+<h3>CDF<a class="headerlink" href="#cdf" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a random variable on the probability space
+<span class="math notranslate nohighlight">\((\Omega, \Sigma, P_r)\)</span>. A function
+<span class="math notranslate nohighlight">\(F: \mathbb{R}\to [0, 1]\)</span> is a <em>cumulative distribution function</em>
+(CDF) if:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(F\)</span> never decreases</p></li>
+<li><p><span class="math notranslate nohighlight">\(F\)</span> is right-continuous</p></li>
+<li><p><span class="math notranslate nohighlight">\(F\)</span> always has a left-limit</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{x\to - \infty} F(x)=0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\lim_{x\to\infty} F(x)=1\)</span></p></li>
+</ul>
+<p>For a random variable <span class="math notranslate nohighlight">\(X\)</span>, its CDF is defined by:</p>
+<div class="math notranslate nohighlight">
+\[F_x(x) = P_r(X \le x) = P_r(\{\omega | X(\omega) \le x \})\]</div>
+<p>The distribution function describes the probability that <span class="math notranslate nohighlight">\(X\)</span> takes
+a value less than or equal to <span class="math notranslate nohighlight">\(x\)</span>. It is defined for every
+real-values random variable, whether discrete or continuous.</p>
+<p>For every <span class="math notranslate nohighlight">\(x \in \mathbb{R}\)</span>, we can consider the probability that
+<span class="math notranslate nohighlight">\(X\)</span> takes exactly the value <span class="math notranslate nohighlight">\(x\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[p_x(x) = P_r(X = x) = P_r(\{\omega | X(\omega ) = x\})\]</div>
+<p>This is the <em>point probability</em> of <span class="math notranslate nohighlight">\(X = x\)</span>. Its interpretation
+depends on the type of random variable.</p>
+</section>
+</section>
+<section id="continuous-and-discrete-random-variables">
+<h2>Continuous and Discrete Random Variables<a class="headerlink" href="#continuous-and-discrete-random-variables" title="Link to this heading">¶</a></h2>
+<p>Now we need to discriminate two different cases of random variables,
+since they behave differently in the continuous and in the discrete
+case. A random variable <span class="math notranslate nohighlight">\(X\)</span> is <em>continuous</em> if <span class="math notranslate nohighlight">\(p_x(x) = 0\)</span>
+for all real <span class="math notranslate nohighlight">\(x\)</span>, in other words: it does not have point masses. A
+random variable is <em>discrete</em> if it takes values in a finite or
+countable set <span class="math notranslate nohighlight">\(S \subseteq \mathbb{R}\)</span>.</p>
+<section id="discrete-case-pmf">
+<h3>Discrete case (PMF)<a class="headerlink" href="#discrete-case-pmf" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a discrete random variable, then the <em>probability mass
+function</em> (PMF) <span class="math notranslate nohighlight">\(p_X: \mathbb{R} \rightarrow [0, 1]\)</span> such that
+<span class="math notranslate nohighlight">\(p_X(x) = P_r(X=x), x\in
+\mathbb{R}\)</span> satisfies the following two conditions:</p>
+<div class="math notranslate nohighlight">
+\[p_X(x) \ge 0\]</div>
+<div class="math notranslate nohighlight">
+\[\sum_x p_X(x) = 1\]</div>
+<p>The probability of an event involving a set
+<span class="math notranslate nohighlight">\(A \subseteq \mathbb{R}\)</span> can be calculated by summing the masses
+of the values in that set:</p>
+<div class="math notranslate nohighlight">
+\[P_r(X\in A) = \sum_{x\in A} p_X(x)\]</div>
+</section>
+<section id="continuous-case-pdf">
+<h3>Continuous Case (PDF)<a class="headerlink" href="#continuous-case-pdf" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a continuous random variable, the <em>probability density
+function</em> <span class="math notranslate nohighlight">\(f_X: \mathbb{R} \rightarrow [0, \infty]\)</span> such that
+<span class="math notranslate nohighlight">\(f_X(x) =
+\frac{dF_X(x)}{dx}\)</span> (PDF) which satisfies:</p>
+<div class="math notranslate nohighlight">
+\[f_X(x) \ge 0\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{-\infty}^{\infty} f(x) dx = 1\]</div>
+<div class="math notranslate nohighlight">
+\[P_r(a\le X \le b) = \int_a^b f(x) dx\]</div>
+<p>A continuous random variable can assume infinitely (uncountably) many
+values, so it is reasonable that the probability of it assuming any
+specific value chosen is zero:</p>
+<div class="math notranslate nohighlight">
+\[P_r(X = x) = 0, \qquad \forall x\in \mathbb{R}\]</div>
+<p>Consequently, including or excluding the endpoints of an interval does
+not change its probability. Note that the density <span class="math notranslate nohighlight">\(f_X(x)\)</span> is not
+the probability <span class="math notranslate nohighlight">\(P_r(X=x)\)</span>: it describes how probability is
+distributed over the real line, and probabilities are obtained by
+integration.</p>
+<p>Random variables allow us use standard operations on functions to model
+the randomness of a system. In practice we work directly with the
+distribution (pmf or density) of a random variable.</p>
+</section>
+</section>
+<section id="notable-random-variables">
+<h2>Notable Random Variables<a class="headerlink" href="#notable-random-variables" title="Link to this heading">¶</a></h2>
+<p>Some random variables appear more than others, so a few of them are
+worthy of their name. You will see those everywhere in nature,
+economics, populations, and more.</p>
+<ul class="simple">
+<li><p>Bernoulli <span class="math notranslate nohighlight">\(X \sim Ber(p)\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[X(\omega)=\{0, 1\}\]</div>
+<ul class="simple">
+<li><p>Rademacher:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[Y(\omega)=\{ -1, 1 \}\]</div>
+<ul class="simple">
+<li><p>Binomial <span class="math notranslate nohighlight">\(X\sim Bin(n, p)\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[P_x(J)=\{ \binom{n}{k}p^J(1-p)^{n-J},\ j=1...n\ |\ 0\ otherwise \}\]</div>
+<ul class="simple">
+<li><p>Poissont <span class="math notranslate nohighlight">\(X\sim Pois(\lambda)\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[P_x\{\frac{\lambda^xe^{-\lambda}}{x!}, n\in \mathbb{N}\cup \{ 0 \}\ |\ 0\ otherwise\}\]</div>
+<ul class="simple">
+<li><p>Geometric:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[P(y)=\{ p(1-p)^{y-1},\ y\in \mathbb{N}\ |\ 0\ otherwise \}\]</div>
+<ul class="simple">
+<li><p>Uniform <span class="math notranslate nohighlight">\(X\sim Unif[a, b]\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[f_x(x)=\{ \frac{1}{b-a},\ x\in [a, b]\ |\ 0\ otherwise \}\]</div>
+<ul class="simple">
+<li><p>Normal (Gaussian) <span class="math notranslate nohighlight">\(X\sim N(\mu , \sigma^2)\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[f_x(x) = \frac{1}{\sqrt{2\pi \sigma^2}}e^{-\frac{1}{2}\frac{(x-\mu)^2}{\sigma^2}}\]</div>
+<ul class="simple">
+<li><p>Exponential <span class="math notranslate nohighlight">\(X\sim Exp(\lambda)\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[f_x(x)=\lambda e^{\lambda x}\mathbb{1}(x&gt;0)\]</div>
+</section>
+<section id="expected-value">
+<h2>Expected Value<a class="headerlink" href="#expected-value" title="Link to this heading">¶</a></h2>
+<section id="discrete-case">
+<h3>Discrete case<a class="headerlink" href="#discrete-case" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a discrete random variable taking values in <span class="math notranslate nohighlight">\(S\)</span>,
+with probability mass function <span class="math notranslate nohighlight">\(p(\cdot)\)</span>. The <em>mean</em> or <em>expected
+value</em> is defined as:</p>
+<div class="math notranslate nohighlight">
+\[\mu = \mathbb{E}[x] = \sum_{x\in S} x\cdot p_X(x)\]</div>
+</section>
+<section id="continuous-case">
+<h3>Continuous case<a class="headerlink" href="#continuous-case" title="Link to this heading">¶</a></h3>
+<p>If <span class="math notranslate nohighlight">\(X\)</span> is a continuous random variable with density function
+<span class="math notranslate nohighlight">\(f_X(x) =
+\frac{dF(x)}{dx}\)</span>, the expected value of <span class="math notranslate nohighlight">\(X\)</span> is:</p>
+<div class="math notranslate nohighlight">
+\[\mu = \mathbb{E}[X] = \int_{-\infty}^{\infty} x\cdot f_x(x) dx\]</div>
+<p>The expectation only gives us an idea of the average value assumed by a
+random variable, not of how much individual values may differ from this
+average.</p>
+</section>
+<section id="properties">
+<span id="properties-1"></span><h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">¶</a></h3>
+<p>The expected value is a linear function:</p>
+<div class="math notranslate nohighlight">
+\[E[aX+b] = a\mathbb{E}[x]+b\]</div>
+<div class="math notranslate nohighlight">
+\[E[g(x)]=\sum_{x\in R_x} g(x)p_x(x)\]</div>
+</section>
+<section id="notable-formulas">
+<h3>Notable formulas<a class="headerlink" href="#notable-formulas" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Bernoulli: <span class="math notranslate nohighlight">\(\mathbb{E}[x]=p\)</span></p></li>
+<li><p>Binomial: <span class="math notranslate nohighlight">\(\mathbb{E}[x]=np\)</span></p></li>
+<li><p>Geometric: <span class="math notranslate nohighlight">\(\mathbb{E}[x]= \frac{1}{p}-1\)</span></p></li>
+<li><p>Normal: <span class="math notranslate nohighlight">\(\mathbb{E}[x]=\mu\)</span></p></li>
+<li><p>Exponential: <span class="math notranslate nohighlight">\(\mathbb{E}[x]=\frac{1}{\lambda}\)</span></p></li>
+<li><p>Poisson: <span class="math notranslate nohighlight">\(\mathbb{E}[x]=\lambda\)</span></p></li>
+</ul>
+</section>
+</section>
+<section id="variance">
+<h2>Variance<a class="headerlink" href="#variance" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a random variable on a probability space. We define the
+<em>variance</em> <span class="math notranslate nohighlight">\(\mathbb{V}ar[X]\)</span> as:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{V}ar[X]=\mathbb{E}[X^2]-\mathbb{E}[X]^2 = \mathbb{E}[(X-\mathbb{E}[X])^2]\]</div>
+<p>This indicates the “spread” of values. Moreover:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{V}ar[X]=\mathbb{E}(\mathbb{V}ar[X|Y]) + \mathbb{V}ar(\mathbb{E}[X|Y])\]</div>
+<p>The <em>standard deviation</em> is <span class="math notranslate nohighlight">\(\sigma = \sqrt{\mathbb{V}ar[X]}\)</span>, and
+has the same units as <span class="math notranslate nohighlight">\(X\)</span>.</p>
+</section>
+<section id="covariance">
+<h2>Covariance<a class="headerlink" href="#covariance" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> and <span class="math notranslate nohighlight">\(Y\)</span> be two random variables on a probability
+space. We define the covariance as:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{C}ov[X, Y]=\mathbb{E}[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])]=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]\]</div>
+</section>
+<section id="standardization">
+<h2>Standardization<a class="headerlink" href="#standardization" title="Link to this heading">¶</a></h2>
+<p>Given a random variable <span class="math notranslate nohighlight">\(X\)</span>, we can standardize it with this
+formula:</p>
+<div class="math notranslate nohighlight">
+\[Z=g(Z)=\frac{X-\mathbb{E}[X]}{\sqrt{\mathbb{V}ar[X]}}\]</div>
+<p>After this transformation:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbb{E}[Z]=0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbb{V}ar[Z]=1\)</span></p></li>
+</ul>
+<p>The inverse operation can be computed too:</p>
+<div class="math notranslate nohighlight">
+\[X=\sigma Z + \mu\]</div>
+</section>
+<section id="markov-inequality">
+<h2>Markov Inequality<a class="headerlink" href="#markov-inequality" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(Y\)</span> be a random variable non negative, then
+<span class="math notranslate nohighlight">\(\forall a&gt;0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P(Y\ge a)\le \frac{\mathbb{E}[y]}{a}\]</div>
+</section>
+<section id="chebyshev-inequality">
+<h2>Chebyshev Inequality<a class="headerlink" href="#chebyshev-inequality" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(Y\)</span> be a random variable, <span class="math notranslate nohighlight">\(\mu = \mathbb{E}[y]\)</span>,
+<span class="math notranslate nohighlight">\(\sigma^2=\mathbb{V}ar[y]\)</span>, then <span class="math notranslate nohighlight">\(\forall \epsilon &gt; 0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P(|Y-\mu| \ge \epsilon)\le \frac{\sigma^2}{\epsilon^2}\]</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="linear-algebra.html" title="previous chapter">Linear Algebra</a></li>
+      <li>Next: <a href="probability-distributions.html" title="next chapter">Probability distributions</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/probability-theory.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

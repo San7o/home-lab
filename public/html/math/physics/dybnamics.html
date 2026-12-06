@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Dinamica &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="dinamica">
+<h1>Dinamica<a class="headerlink" href="#dinamica" title="Link to this heading">¶</a></h1>
+<p>La dinamica si occupa dello studio delle forze.</p>
+<section id="statica">
+<h2>Statica<a class="headerlink" href="#statica" title="Link to this heading">¶</a></h2>
+<p>In statica, la risultante delle forze <span class="math notranslate nohighlight">\(\vec{R}\)</span> e’ pari a
+<span class="math notranslate nohighlight">\(0\)</span>. Si immagini un’oggetto su un piano in assenza di movimento.
+Il corpo e’ soggetto all forza peso, che deve essere annullata da
+un’altra forza <span class="math notranslate nohighlight">\(N\)</span> detta <strong>reazione vincolare</strong>.</p>
+<div class="math notranslate nohighlight">
+\[\vec{R} = \vec{F}_p + \vec{N} = 0\]</div>
+<p>Quando ci si sposta da una condizione di equilibrio, si può
+generalizzare una certa <strong>forza di richiamo</strong>, anche detta <strong>forza
+elastica</strong> (legge di Hooke):</p>
+<div class="math notranslate nohighlight">
+\[F_{richiamo} = -k \Delta S\]</div>
+<ul class="simple">
+<li><p>viene direttamente dalla terza legge della dinamica, esprimendo
+l’accelerazione come la doppia derivata dello spazio.</p></li>
+</ul>
+</section>
+<section id="leggi-della-dinamica">
+<h2>Leggi della dinamica<a class="headerlink" href="#leggi-della-dinamica" title="Link to this heading">¶</a></h2>
+<section id="prima-legge-della-dinamica-legge-di-inerzia">
+<h3>Prima legge della dinamica - Legge di inerzia<a class="headerlink" href="#prima-legge-della-dinamica-legge-di-inerzia" title="Link to this heading">¶</a></h3>
+<p>Un corpo permane nel suo stato di quiete e moto rettilineo uniforme
+finché non intervenga un agente esterno. Similmente, lo stato di moto di
+un corpo non varia se non per l’azione di un agente esterno.</p>
+<ul class="simple">
+<li><p>un sistema in cui questo principio vale e’ detto sistema inerziale</p></li>
+</ul>
+</section>
+<section id="seconda-legge-della-dinamica-legge-di-newton">
+<h3>Seconda legge della dinamica - Legge di Newton<a class="headerlink" href="#seconda-legge-della-dinamica-legge-di-newton" title="Link to this heading">¶</a></h3>
+<p>Ricordando che, per definizione:</p>
+<div class="math notranslate nohighlight">
+\[a =^{def} \lim_{\Delta t \to 0 } \frac{\Delta v}{\Delta t}\]</div>
+<p><strong>In un sistema inerziale</strong>, vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F} = m_{inerziale} \cdot \vec{a}\]</div>
+<p>Più precisamente, per il principio di sovrapposizione, vale che la forza
+risultante e’:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}_c = \sum_{i = 0}^{N} \vec{F}_{i \rightarrow c} = m \sum_{i = 0}^{N} \vec{a}_i = m \vec{a}_{tot}\]</div>
+<p>attenzione: questi principi non si dimostrano, sono verità’ della natura
+(a differenza dei teoremi).</p>
+<ul class="simple">
+<li><p>Questa forza e’ l’agente esterno di cui parla il primo principio.</p></li>
+<li><p>La sua unita’ di misura e’ <span class="math notranslate nohighlight">\(kgm/s^2\)</span> o <span class="math notranslate nohighlight">\(N\)</span> (Newton).</p></li>
+</ul>
+<section id="excursus-sulla-massa">
+<h4>Excursus sulla massa<a class="headerlink" href="#excursus-sulla-massa" title="Link to this heading">¶</a></h4>
+<p>La massa della legge di newton e’ detta massa inerziale. La massa serve
+per bilanciare il rapporto tra la forza e l’accelerazione, rappresenta
+la capacita’ di un corpo di partecipare al moto. Questa e’ la sua ragion
+d’esistere. In un corpo in caduta, vale che
+<span class="math notranslate nohighlight">\(\vec{F} = m_{gravitazionale} \vec{a}\)</span>, da notare che qui si parla
+di massa gravitazionale. In altri contesti questa variabile viene
+chiamata in modo diverso (da vedere la sezione sulla legge di
+gravitazione universale). Solo sperimentalmente vale che il valore e’
+uguale alla massa inerziale, ma da un punto di vista puramente teorico e
+concettuale questa uguaglianza non e’ ovvia.</p>
+</section>
+</section>
+<section id="terza-legge-della-dinamica-principio-di-azione-reazione">
+<h3>Terza legge della dinamica - Principio di Azione Reazione<a class="headerlink" href="#terza-legge-della-dinamica-principio-di-azione-reazione" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[\vec{F}_{1-&gt;2} = - \vec{F}_{2-&gt;1}\]</div>
+<p>Nota: non è vero che allora le accelerazioni sono opposte (lo sarebbero
+solo con masse uguali).</p>
+<ul class="simple">
+<li><p><strong>Esempio</strong>: Rinculo. Ad una forza al proiettile corrisponde la
+stessa forza sull’uomo che spara. Ma le accelerazioni sono diverse:
+il proiettile accelera molto mentre l’uomo meno.</p></li>
+</ul>
+</section>
+</section>
+<section id="quantita-di-moto-e-impulso">
+<h2>Quantità di moto e impulso<a class="headerlink" href="#quantita-di-moto-e-impulso" title="Link to this heading">¶</a></h2>
+<p>Definiamo la quantità’ di moto <span class="math notranslate nohighlight">\(\vec{p}\)</span> come:</p>
+<div class="math notranslate nohighlight">
+\[\vec{p}=m\vec{v}\]</div>
+<p>Definiamo impulso <span class="math notranslate nohighlight">\(\vec{J}\)</span> come:</p>
+<div class="math notranslate nohighlight">
+\[\vec{J} = \vec{p}_f - \vec{p}_i = \Delta \vec{p} = m \Delta \vec{v}\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F} = \frac{d\vec{p}}{dt}\]</div>
+<p>questa ultima formula e’ la forma più generale della legge di Newton.</p>
+</section>
+<section id="moto-del-pendolo">
+<h2>Moto del pendolo<a class="headerlink" href="#moto-del-pendolo" title="Link to this heading">¶</a></h2>
+<p>Supponiamo di avere un filo sospeso da un soffitto con una massa
+attaccata all’altra estremità’. Si assuma che valgano i seguenti punti:</p>
+<ul class="simple">
+<li><p>il vincolo tra il filo e il soffitto non presenta attrito</p></li>
+<li><p>il filo e’ inestensibile, puntiforme (non ha fattori geometrici che
+oppongono resistenza all’aria) e senza massa</p></li>
+<li><p>la massa si trova nel vuoto (assenza di aria)</p></li>
+<li><p>ci troviamo in un campo di forze uniforme (ad esempio, la forza peso
+e’ la stessa in ogni punto)</p></li>
+</ul>
+<section id="velocita-angolare-del-pendolo">
+<h3>Velocità angolare del pendolo<a class="headerlink" href="#velocita-angolare-del-pendolo" title="Link to this heading">¶</a></h3>
+<p>Osserviamo che il pendolo compie un moto circolare, dunque ha
+un’accelerazione normale <span class="math notranslate nohighlight">\(a_n = \frac{v^2}{R}\)</span>. Questa forza viene
+esercitata dal filo ed e’ massima quando la velocità’ e’ massima e nulla
+quando la velocità’ e’ nulla (nel punto più’ alto).</p>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[a_t = \frac{d\vec{v}}{dt} = \frac{d^2(S)}{dt^2} = \frac{d^2(L\theta)}{dt^2} =L\frac{d^2\theta}{dt^2}\]</div>
+<p>Notiamo che l’accelerazione dipende da <span class="math notranslate nohighlight">\(\theta\)</span>. Considerando un
+sistema di riferimento centrato nella massa in movimento, con l’asse y
+positivo verso l’alto e l’asse x positivo verso la direzione di moto
+rispetto alla verticale (tutti i punti a destra della verticale sono
+positivi, gli altri sono negativi). Allora vale:</p>
+<div class="math notranslate nohighlight">
+\[a_t = g_{//} = -g\sin(\theta)\]</div>
+<p>Dunque, mettendoli a sistema:</p>
+<div class="math notranslate nohighlight">
+\[L\frac{d^2 \theta}{dt^2} = -g \sin(\theta)\]</div>
+<div class="math notranslate nohighlight">
+\[L\frac{d^2\theta}{dt^2} + g\sin(\theta) = 0\]</div>
+<p>Anche scritta come:</p>
+<div class="math notranslate nohighlight">
+\[\theta '' + \frac{g}{L}\sin(\theta) = 0\]</div>
+<p>Consideriamo ora una differenza di tempo infinitesimamente piccola
+(<strong>ipotesi delle piccole oscillazioni</strong>), possiamo applicare le serie di
+Taylor sul valore del seno, dunque:</p>
+<div class="math notranslate nohighlight">
+\[L\frac{d\theta^2}{dt^2}+g\theta = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{d\theta^2}{dt^2}+\frac{g}{L} \theta = 0\]</div>
+<p>Osserviamo che questa si riconduce all’equazione differenziale del moto
+armonico già vista in precedenza
+<span class="math notranslate nohighlight">\(\theta '' + \omega ^2 \theta =0\)</span>. Allora, in senso fisico, per
+questo moto, definiamo:</p>
+<div class="math notranslate nohighlight">
+\[\omega^2 =^{def} \frac{g}{L}\]</div>
+<p>Per <span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{T}\)</span>, vale:</p>
+<div class="math notranslate nohighlight">
+\[T = 2\pi \sqrt{\frac{L}{g}}\]</div>
+<p>Notiamo che se gli angoli sono piccoli, <em>il periodo non dipende
+dall’ampiezza dell’oscillazione</em>.</p>
+<p>Inoltre, per piccole oscillazioni:</p>
+<div class="math notranslate nohighlight">
+\[\theta (t)=\theta_0 \cos(\omega t)\]</div>
+<p>oppure</p>
+<div class="math notranslate nohighlight">
+\[S(t)=S_0 \cos(\omega t)\]</div>
+<p>dove <span class="math notranslate nohighlight">\(S\)</span> e’ lo spostamento lungo l’arco di circonferenza. Usiamo
+il coseno perché al tempo zero lo spazio e’ <span class="math notranslate nohighlight">\(S_0\)</span> oppure e in modo
+equivalente l’angolo e’ <span class="math notranslate nohighlight">\(\theta _0\)</span>, quindi li moltiplichiamo per
+<span class="math notranslate nohighlight">\(\cos(0)=1\)</span>. Da questa si possono ricavare le leggi per la
+velocità e accelerazione istantanea.</p>
+</section>
+</section>
+<section id="forza-elastica">
+<h2>Forza elastica<a class="headerlink" href="#forza-elastica" title="Link to this heading">¶</a></h2>
+<p>Si consideri una molla, ancorata ad una parete stabile da un lato e con
+una massa dall’altro. Assumiamo non ci sia attrito, possiamo osservare
+che la massa e’ completamente irrilevante in assenza di attrito. Come
+nel moto del pendolo, possiamo arrivare all’equazione fondamentale del
+moto armonico in questo modo:</p>
+<div class="math notranslate nohighlight">
+\[F= ma = m\frac{dv}{dt} = m\frac{dX^2}{dt^2}\]</div>
+<p>E’ un sistema lineare, possiamo dire che la forza e’ proporzionale alla
+differenza di spostamento. Chiamiamo la costante di proporzionalità
+<span class="math notranslate nohighlight">\(k\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[F_{richiamo\ all\ equilibrio} = -kX\]</div>
+<p>Il meno viene dal sistema di riferimento, con lo 0 posto sulla massa
+attaccata alla molla. Mettendole a sistema otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[m\frac{dX^2}{dt} +  kX = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{dX^2}{dt} + \frac{k}{m}X = 0\]</div>
+<p>Questa si rifa all’equazione armonica, ossia:</p>
+<div class="math notranslate nohighlight">
+\[X''+\omega ^2 X = 0\]</div>
+<p>Che nel caso della molla vale, in senso fisico vale:</p>
+<div class="math notranslate nohighlight">
+\[\omega ^2 =^{def} \frac{k}{m}\]</div>
+<p>Da <span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{T}\)</span> otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[T = 2 \pi \sqrt{\frac{m}{k}}\]</div>
+</section>
+<section id="attrito">
+<h2>Attrito<a class="headerlink" href="#attrito" title="Link to this heading">¶</a></h2>
+<p>L’attrito e’ un fenomeno che dissipa energia in modo <strong>irreversibile</strong>.
+Tutti i macro oggetti hanno attrito (ecco perché non esistono macchine
+di movimento perpetuo).</p>
+<div class="math notranslate nohighlight">
+\[\vec{F_A} = \mu |\vec{N}| \hat a\]</div>
+<p>Dove N è la forza normale o reazione vincolare, a è il versore che da la
+direzione <strong>tangente allo spostamento</strong>. Dall’analisi dimensionale
+vediamo che <span class="math notranslate nohighlight">\(\mu\)</span> e’ un numero puro.</p>
+<section id="caso-statica">
+<h3>Caso statica<a class="headerlink" href="#caso-statica" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[\vec{F_{as}} = -\vec{F_{applicata}}\]</div>
+<div class="math notranslate nohighlight">
+\[|\vec{F_{as}^{max}}| = \mu_{statico} |\vec{N}|\]</div>
+</section>
+<section id="caso-dinamica">
+<h3>Caso dinamica<a class="headerlink" href="#caso-dinamica" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[|\vec{F_{ad}}| = -\mu_{dinamico}|\vec{N}|\hat{v}\]</div>
+</section>
+</section>
+<section id="legge-di-gravitazione-universale">
+<h2>Legge di gravitazione universale<a class="headerlink" href="#legge-di-gravitazione-universale" title="Link to this heading">¶</a></h2>
+<p>La forza gravitazionale tra due masse a distanza r vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F}_G = - G \frac{m_{G_1} m_{G_2}}{\vec{r}^2_{1-2}} \hat{r}_{1-2}\]</div>
+<p>Dove <span class="math notranslate nohighlight">\(\hat r\)</span> è il versore della <strong>congiungente</strong> tra le due
+masse. La natura della massa nel secondo principio della dinamica
+rispetto all forza gravitazionale è fondamentalmente diversa. Nella
+seconda, la massa è una certa carica, una certa disponibilità, una
+qualità del corpo nel partecipare alla forza di gravitazione. Ci
+accorgiamo che questa formula è una “template” della natura, infatti:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F}_{coulomb} = G_{elet} \frac{q_1 q_2}{\vec{r}_{1-2}^2}\hat{r}_{1-2}\]</div>
+<section id="forza-di-gravita-sulla-terra">
+<h3>Forza di gravita’ sulla terra<a class="headerlink" href="#forza-di-gravita-sulla-terra" title="Link to this heading">¶</a></h3>
+<p>Torniamo sulla forza gravitazionale, usando le prime due equazioni nei
+corpi C (corpo) e T (terra):</p>
+<div class="math notranslate nohighlight">
+\[m_{I_C}\vec{a} = -G\frac{m_{G_C} m_{G_T}}{\vec{r}_{ct}^2}\hat{r}_{ct}\]</div>
+<p>semplificando togliendo il verso:</p>
+<div class="math notranslate nohighlight">
+\[m_{I_C}a = G\frac{m_{G_C} m_{G_T}}{\vec{r}_{ct}^2}\]</div>
+<p>Possiamo poi approssimare nel seguente modo:</p>
+<div class="math notranslate nohighlight">
+\[r_{CT} = R_T + h = R(1+\frac{h}{R_T})\]</div>
+<div class="math notranslate nohighlight">
+\[r_{CT}^2 \approx R_T^2(1+2\frac{h}{R_T})\]</div>
+<p>ho sviluppato il quadrato e ho trascurato l’ultimo termine perché è di
+un’ordine di grandezza molto piccolo:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{r_{CT}^2} = \frac{1}{R_{CT}^2}(1-2\frac{h}{R_T}) \approx \frac{1}{R^2_{CT}}\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[a = \frac{m_{Gc}}{m_{Ic}}G\frac{m_{G_T}}{R_T^2}\]</div>
+<p>Per noi che siamo ignoranti e non dei fisici veri, <span class="math notranslate nohighlight">\(m_g = m_i\)</span>,
+dunque:</p>
+<div class="math notranslate nohighlight">
+\[a = g = G\frac{m_{G_T}}{R_T^2}\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(G = 6.67 \cdot 10^{-11} \frac{Nm^2}{Kg^2}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(R_T = 6.74\cdot 10^6 m\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(m_{G_T}=5,97\cdot 10^{24}\)</span></p></li>
+</ul>
+<p>Interessante il discorso filosofico tra la massa gravitazionale e la
+massa inerziale, che non sono le stesse ma in esperimento lo sono. La
+forza di gravitazione è una delle quattro <strong>forze fondamentali</strong>, che
+non dipendono da altre e dunque sono leggi della natura. Qui il prof si
+masturba con idee filosofiche ed estetiche.</p>
+</section>
+</section>
+<section id="centro-di-massa">
+<h2>Centro di massa<a class="headerlink" href="#centro-di-massa" title="Link to this heading">¶</a></h2>
+<p>Definizione del <strong>centro di massa</strong> come media pesata dei punti nello
+spazio in base alla massa:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}_{CM} = \sum_{i=1}^N \frac{m_i}{M_{TOT}}\vec{x}_i\]</div>
+<p>in modo simile, esiste la velocità nel centro di massa e
+l’accelerazione.</p>
+<section id="legge-della-conservazione-della-quantita-di-moto">
+<h3>Legge della conservazione della quantità di moto<a class="headerlink" href="#legge-della-conservazione-della-quantita-di-moto" title="Link to this heading">¶</a></h3>
+<p><strong>Teorema</strong>: In un sistema isolato, la quantità di moto si conserva nel
+centro di massa.</p>
+<p>Dimostrazione: Sia <span class="math notranslate nohighlight">\(\vec{R}\)</span> l’insieme di tutte le forze che
+agiscono nel sistema:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}_i = m_i \vec{a}_i\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{R} = \sum_{i = 1}^{N} \vec{R}_i\]</div>
+<p>Dividiamo le forze del sistema in due famiglie:</p>
+<ul class="simple">
+<li><p>forze interne</p></li>
+<li><p>forze esterne</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\vec{R}_i =  \vec{R}_i^{Esterne} + \vec{R}_i^{Interne}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Esterne} = \sum_{k=1}^{M} \vec{R}_i^{Esterne} =^{def} \sum_{i=1}^{N} \sum_{k=1}^{M} \vec{F}_{k \rightarrow i}^{Esterne}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Interne} = \sum_{j=1, i \ne j}^{N} \vec{R}_i^{Interne} =^{def} \sum_{i=1}^{N} \sum_{j=1, i \ne j}^{N} \vec{F}_{j \rightarrow i}^{Interne} = 0\]</div>
+<p>Le forze interne, sommate, si annullano a vicenda (per la terza legge
+della dinamica). Dunque:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R} = \vec{R}^{Interne} + \vec{R}^{Esterne} = \sum_{i=1}^{N} \vec{R}_i^{Esterne} = \sum_{i=1}^{N} m_i \vec{a}_i\]</div>
+<div class="math notranslate nohighlight">
+\[= \sum_{i=1}^{N} m_i \frac{d^2 \vec{X}_i}{dt^2} = \frac{d^2}{dt^2}[\sum_{i=1}^{N}m_i \vec{x}_i]\]</div>
+<p>Per ipotesi vale che la somma delle forze esterne è nulla (sistema
+isolato). Allora:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d^2}{dt^2}[\sum_{i=1}^Nm_i \vec{x_i}] = \sum_{i=1}^{N} m_i a_i = \sum_{i=1}^N \frac{dp_i}{dt} = \frac{dP}{dt} = 0\]</div>
+<p>Allora la quantità di moto totale del sistema è nulla. Ora dimostriamo
+che la differenza di quantità di moto nel centro di massa è nulla.</p>
+<p>Definiamo ora il <strong>centro di massa</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}_{C.M.} =^{def}  \frac{\sum_{i=1}^{N} m_i \vec{x}_i}{\sum_{i=1}^{N} m_i} = \sum_{i=1}^{N} \frac{m_i}{M}\vec{x}_i\]</div>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(M\)</span> è la massa del sistema (somma di tutte le masse)</p></li>
+<li><p>in altre parole, la somma di masse per la distanze, diviso la somma
+delle masse</p></li>
+<li><p>sapendo la X del centro di massa, possiamo trovare la velocità e
+l’accelerazione semplicemente derivando:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Esterne} = M\frac{d^2 \vec{X}_{cm}}{dt^2} = M \vec{a}_{cm}\]</div>
+</li>
+</ul>
+<p>In un sistema isolato, le forze esterne sono nulle:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Esterne} = 0\]</div>
+<p>Dunque l’accelerazione nel centro di massa è <span class="math notranslate nohighlight">\(0\)</span>, e la velocità è
+costante. Questo significa che la quantità di moto nel centro di massa
+si conserva.</p>
+<div class="math notranslate nohighlight">
+\[\vec{p}_{cm} = \vec{cost}\]</div>
+</section>
+</section>
+<section id="il-sistema-di-riferimento">
+<h2>Il sistema di riferimento<a class="headerlink" href="#il-sistema-di-riferimento" title="Link to this heading">¶</a></h2>
+<p>Anzitutto, assumiamo:</p>
+<ul class="simple">
+<li><p>nessuna rotazione dell’oggetto, solo translazioni</p></li>
+<li><p>nessuna rotazione dei sistema di riferimento</p></li>
+</ul>
+<p>Un punto può essere rappresentato come un raggio-vettore che parte da un
+certo sistema di riferimento. Siano <span class="math notranslate nohighlight">\(O\)</span> e <span class="math notranslate nohighlight">\(O'\)</span> due sistemi
+di riferimento, possiamo descrivere il punto <span class="math notranslate nohighlight">\(P\)</span> come il vettore
+<span class="math notranslate nohighlight">\(r\)</span> e <span class="math notranslate nohighlight">\(r'\)</span>. Ci interessano le equazioni per esprimere le
+leggi da un sistema all’altro. Se i due sistemi sono fermi tra loro,
+posso definirmi il vettore <span class="math notranslate nohighlight">\(\vec{OO'}\)</span>. Allora vale (per la regola
+del parallelogramma):</p>
+<div class="math notranslate nohighlight">
+\[\vec{r} = \vec{OO'} +\vec{r'}\]</div>
+<p>Se derivo l’equazione assumendo la distanza tra <span class="math notranslate nohighlight">\(O\)</span> e <span class="math notranslate nohighlight">\(O'\)</span>
+costante:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = 0 + \vec{v'}\]</div>
+<p>Chiamerò questa velocità come la <strong>velocità di trascinamento</strong>.
+Attenzione alla differenza tra le notazioni.</p>
+<div class="math notranslate nohighlight">
+\[\vec{v}_A \ne \vec{v}_{A'} \ne \vec{v}_A'\]</div>
+<p>Se invece la distanza tra i sistemi di riferimento è variabile:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = \vec{v}_{O'} + \vec{v'}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{a} = \vec{a}_{O'} + \vec{a'}\]</div>
+<p>Consideriamo il sistema come isolato e centrato nel centro di massa:</p>
+<div class="math notranslate nohighlight">
+\[\vec{r} = \vec{r}_{cm} + \vec{r}_{sistema\ cm}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{p}_{cm} = \vec{cons}\]</div>
+<p>Dunque la quantità di moto si conserva, anche se non è un sistema
+inerziale. ## Principio di Relatività Galileiana</p>
+<p>Supponiamo di avere un sistema di riferimento <em>S</em> che viaggia in moto
+rettilineo uniforme con velocità v e un sistema S’ che si muove in m. r.
+u. e con velocità v’ Dalle formule precedenti, vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v}' = \vec{v} - \vec{v}_{o'}\]</div>
+<p>Questi sono sistemi di riferimento inerziali collegati, detta <strong>classe
+di sistemi di riferimento inerziali</strong> dove vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{x} = \vec{x}' + \vec{OO'}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{v} = \vec{v}' + \vec{v}_{o'}\]</div>
+<div class="math notranslate nohighlight">
+\[a = a' = 0\]</div>
+<p>Questo principio mostra che le leggi di Netwon funzionano in equal modo
+in un <strong>sistema di riferimento inerziale</strong>. Non esiste un sistema di
+riferimento giusto o sbagliato, sono tutti equivalenti.</p>
+<ul class="simple">
+<li><p>esempio del naviglio: non posso rendermi conto se dentro una nave
+sono fermo o mi sto muovendo con una certa velocità costante</p></li>
+</ul>
+</section>
+<section id="forze-esterne-ed-apparenti">
+<h2>Forze esterne ed apparenti<a class="headerlink" href="#forze-esterne-ed-apparenti" title="Link to this heading">¶</a></h2>
+<p>Se esco da un sistema di riferimento inerziale, cambiano le leggi della
+dinamica. Ad esempio, se io guardo un giubbotto e corro, o sono fermo,
+mi appare che il giubbotto abbia una certa accelerazione. Per
+un’accelerazione c’è bisogno di una forza ma il giubbotto è fermo.
+Dobbiamo distinguere due tipi di forze: quelle <strong>esterne</strong> e quelle
+<strong>apparenti</strong></p>
+<div class="math notranslate nohighlight">
+\[\vec{F} = m\vec{a} \rightarrow^{S\rightarrow S'} \vec{F} = m(\vec{a}' + \vec{a}_{o'})\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{F} = m\vec{a}' + m\vec{a}_{o'}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{F}_{ext} + \vec{F}_{app} = m\vec{a}'\]</div>
+<p>Questa è la formula generale della seconda legge della dinamica, valida
+anche per i sistemi di riferimento non inerziali.</p>
+<blockquote>
+<div><p>Esistono forze apparenti se esiste un’accelerazione tra i sistemi di
+riferimento</p>
+</div></blockquote>
+<p>Ogni forza <strong>esterna</strong> si può ricondurre a una delle 4 forze della
+natura</p>
+<ul class="simple">
+<li><p><strong>Forza gravitazionale</strong>: la meno intenza di tutte, la prima ad
+essere stata scoperta</p></li>
+<li><p><strong>Forza elettromagnetica</strong></p></li>
+<li><p><strong>Forza debole:</strong> responsabile del decadimento nucleare</p></li>
+<li><p><strong>Forza forte / nucleare</strong>: tiene insieme la materia</p></li>
+</ul>
+<p>Invece le forze apparenti sono effetto dell’accelerazione
+dell’osservatore.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Mathematics and Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/math/physics/dybnamics.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

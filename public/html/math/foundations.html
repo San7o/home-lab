@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Foundations of mathematics &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Beautiful Proofs" href="beautiful-proofs.html" />
+    <link rel="prev" title="The map of Mathematics and Physics" href="maps.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="foundations-of-mathematics">
+<h1>Foundations of mathematics<a class="headerlink" href="#foundations-of-mathematics" title="Link to this heading">¶</a></h1>
+<section id="set-theory">
+<h2>Set theory<a class="headerlink" href="#set-theory" title="Link to this heading">¶</a></h2>
+<p>Let’s start from the very foundation of math (the standard one according
+to the ZFC framework): set theory. A <em>set</em> is a primitive notion, that
+is: it can only described in terms of its properties. We can define a
+set with three approaches:</p>
+<ul class="simple">
+<li><p>by listing its elements (extensional): <span class="math notranslate nohighlight">\(A = \{2, 4, 6, 8\}\)</span></p></li>
+<li><p>by stating a defining property (intensional):
+<span class="math notranslate nohighlight">\(A = \{x : P(x)\}\)</span></p></li>
+<li><p>by enumeration: a rule generating elements one by one,
+e.g. <span class="math notranslate nohighlight">\(A=\{1, 2, 3,
+...\}\)</span></p></li>
+</ul>
+<p>Some basic terminology now. We call the <em>empty set</em> <span class="math notranslate nohighlight">\(\emptyset\)</span> as
+the set such that for any <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(x \notin \emptyset\)</span>. A
+<em>singleton</em> is a set with a single value. A <em>subset</em> is defined in terms
+of <span class="math notranslate nohighlight">\(\in\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[A \subseteq B \iff  x, (x \in A \Rightarrow x \in B)\]</div>
+<p>Some notable sets that you will find often:</p>
+<ul class="simple">
+<li><p><em>Natural numbers</em> <span class="math notranslate nohighlight">\(\mathbb{N}\)</span>: defined inductively (Peano)</p></li>
+<li><p><em>Integers</em> <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span></p></li>
+<li><p><em>Rational numbers</em> <span class="math notranslate nohighlight">\(\mathbb{Q}\)</span></p></li>
+<li><p><em>Real numbers</em> <span class="math notranslate nohighlight">\(\mathbb{R}\)</span> (informal description): all numbers
+expressible as a (possibly infinite, non-repeating) decimal
+expansion; <span class="math notranslate nohighlight">\(\mathbb{R}\)</span> also contains the irrationals which
+cannot be written as <span class="math notranslate nohighlight">\(p/q\)</span></p></li>
+</ul>
+<p>Note that:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{N} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}
+\subseteq{C}\]</div>
+<p>There are several operations on sets. The membership operator
+<span class="math notranslate nohighlight">\(\in\)</span> as in <span class="math notranslate nohighlight">\(x \in
+A\)</span> means “x is an element of A”, while <span class="math notranslate nohighlight">\(x \notin A\)</span> is its
+negation. We can define basic pointwise operations in terms of
+membership:</p>
+<ul class="simple">
+<li><p>union: <span class="math notranslate nohighlight">\(A \cup B = \{ x: x\in A \lor x\in B \}\)</span></p></li>
+<li><p>intersection: <span class="math notranslate nohighlight">\(A \cap B = \{ x: x\in A \land x\in B \}\)</span></p></li>
+<li><p>difference: <span class="math notranslate nohighlight">\(A \backslash B = \{ x: x\in A \land x\notin B \}\)</span></p></li>
+<li><p>complement: <span class="math notranslate nohighlight">\(A^C = \{x\in A: x\notin A \}\)</span></p></li>
+<li><p>cartesian prodict:
+<span class="math notranslate nohighlight">\(A \times B = \{(a, b): a\in A \land b\in B\}\)</span></p></li>
+</ul>
+</section>
+<section id="relations">
+<h2>Relations<a class="headerlink" href="#relations" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> be sets. A <em>binary relation</em> <span class="math notranslate nohighlight">\(R\)</span> from
+<span class="math notranslate nohighlight">\(A\)</span> ro <span class="math notranslate nohighlight">\(B\)</span> is any subset of the Cartesian product
+<span class="math notranslate nohighlight">\(A \times B\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[R \subseteq A \times B\]</div>
+<ul class="simple">
+<li><p>if <span class="math notranslate nohighlight">\((a, b)\in R\)</span>, we say that <span class="math notranslate nohighlight">\(a\)</span> is related to <span class="math notranslate nohighlight">\(b\)</span>
+by <span class="math notranslate nohighlight">\(R\)</span>, often written as <span class="math notranslate nohighlight">\(aRb\)</span></p></li>
+<li><p>if <span class="math notranslate nohighlight">\((a, b)\notin R\)</span>, they are not related</p></li>
+</ul>
+<p>A relation <span class="math notranslate nohighlight">\(R\)</span> on <span class="math notranslate nohighlight">\(A\)</span> is an equivalence relation if it
+satisfies, for all <span class="math notranslate nohighlight">\(a, b,
+c\in A\)</span> the following conditions:</p>
+<ul class="simple">
+<li><p><em>reflective</em>: <span class="math notranslate nohighlight">\(a\ R\ a\)</span></p></li>
+<li><p><em>symmetric</em>: <span class="math notranslate nohighlight">\(a\ R\ b \Rightarrow b\ R\ a\)</span></p></li>
+<li><p><em>transitive</em>: <span class="math notranslate nohighlight">\(a\ R\ b \land b\ R\ c \Rightarrow a\ R\ c\)</span></p></li>
+</ul>
+<p>The <em>equivalence classes</em> of a R partition A is defined as:</p>
+<div class="math notranslate nohighlight">
+\[A / R = \{[x]: x\in A\}\]</div>
+<p>A relation <span class="math notranslate nohighlight">\(R\)</span> on <span class="math notranslate nohighlight">\(A\)</span> is a <em>partial order</em> if it satisfies,
+for all <span class="math notranslate nohighlight">\(a, b, c\in
+A\)</span>:</p>
+<ul class="simple">
+<li><p>reflective: <span class="math notranslate nohighlight">\(a\ R\ a\)</span></p></li>
+<li><p>antisymmetric: <span class="math notranslate nohighlight">\(a\ R\ b \land b\ R\ a \Rightarrow a = b\)</span></p></li>
+<li><p>transitive: <span class="math notranslate nohighlight">\(a\ R\ b \land b\ R\ c \Rightarrow a\ R\ c\)</span></p></li>
+</ul>
+<p>A set <span class="math notranslate nohighlight">\(A\)</span> equipped with a partial order is a <em>partially ordered
+set</em> (poset), usually written <span class="math notranslate nohighlight">\((A, \le )\)</span>.</p>
+<p><em>Total</em> (linear) order is a partial order where every pair is
+comparable.</p>
+<div class="math notranslate nohighlight">
+\[\forall a, b\in A,\ a\ R\ b \lor \ b\ R\ a\]</div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<p>A <em>function</em> <span class="math notranslate nohighlight">\(f\)</span> from <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span>, written
+<span class="math notranslate nohighlight">\(f: A\rightarrow B\)</span>, is a relation <span class="math notranslate nohighlight">\(f\subseteq A\times B\)</span>
+such that:</p>
+<div class="math notranslate nohighlight">
+\[\forall a\in A, \exists !\ b\in B\ such\ that\ (a, b)\in f\]</div>
+<p>Where <span class="math notranslate nohighlight">\(A\)</span> is the <em>domain</em>, <span class="math notranslate nohighlight">\(B\)</span> is the <em>codomain</em>. The
+<em>image</em> (or range) is <span class="math notranslate nohighlight">\(f(A) = \{f(a): a\in A\} \subseteq B\)</span>. In
+other words, a function is a particular relation mapping an element in a
+domain to another element in a codomain: every <span class="math notranslate nohighlight">\(a\in A\)</span> must have
+the same <span class="math notranslate nohighlight">\(b\in B\)</span>.</p>
+<p>Now the three famous characterization of functions which I always
+forget:</p>
+<ul class="simple">
+<li><p>A function <span class="math notranslate nohighlight">\(f\)</span> is called <em>injective</em> if
+<span class="math notranslate nohighlight">\(\forall a_1, a_2 \in A, f(a_1) =
+f(a_2) \Rightarrow a_1 = a_2\)</span></p></li>
+<li><p>A function is <em>surjective</em> if <span class="math notranslate nohighlight">\(\forall b \in B, \exists a\in A\)</span>
+such that <span class="math notranslate nohighlight">\(f(a)=b\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(f\)</span> is both injective and <em>surjective</em>, the relation is a
+bijection and has a well-defined <em>inverse</em> <span class="math notranslate nohighlight">\(f^{-1}\)</span>.</p></li>
+</ul>
+</section>
+<section id="cardinality">
+<h2>Cardinality<a class="headerlink" href="#cardinality" title="Link to this heading">¶</a></h2>
+<p>The sets <span class="math notranslate nohighlight">\(A, B\)</span> have the same <em>cardinality</em>, written
+<span class="math notranslate nohighlight">\(|A| = |B|\)</span>, if there exists a bijection
+<span class="math notranslate nohighlight">\(f: A\rightarrow B\)</span>. <span class="math notranslate nohighlight">\(A\)</span> is <em>finite</em> with <span class="math notranslate nohighlight">\(|A| = n\)</span> if
+there is a bijection <span class="math notranslate nohighlight">\(f:\{1, ..., n\}\rightarrow A\)</span>;
+<span class="math notranslate nohighlight">\(|\emptyset|=0\)</span>. <span class="math notranslate nohighlight">\(A\)</span> is <em>infinite</em> if it is not finite.</p>
+<p>A set <span class="math notranslate nohighlight">\(A\)</span> is <em>countable</em> if it is finite, or if there exists a
+bijection <span class="math notranslate nohighlight">\(f:
+\mathbb{N} \rightarrow A\)</span> (in which case <span class="math notranslate nohighlight">\(A\)</span> is countably
+infinite).</p>
+<p>A set is <em>uncountable</em> if it is infinite and not countable: no bijection
+with <span class="math notranslate nohighlight">\(\mathbb{N}\)</span> exists. Because of Cantor’s diagonal argument,
+<span class="math notranslate nohighlight">\(|\mathbb{N}| \neq
+|\mathbb{R}|\)</span>.</p>
+<p>Looking at our beloved sets:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbb{N}\)</span> is countable: this can be trivially demonstrated
+(the identity map), hence <span class="math notranslate nohighlight">\(|\mathbb{N}| = |\mathbb{N}|\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbb{Z}\)</span> is countable: list +1, -1, +2, -1… with the
+bijection <span class="math notranslate nohighlight">\(f(x) =
+x\)</span> if x is even or <span class="math notranslate nohighlight">\(-x\)</span> if it is odd. Hence
+<span class="math notranslate nohighlight">\(|\mathbb{N}| = |\mathbb{Q}|\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbb{Q}\)</span> is countable: proof using a space filling curve.
+<span class="math notranslate nohighlight">\(|\mathbb{N}| =
+|\mathbb{Q}|\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbb{R}\)</span> is not countable: because of Cantor’s
+diagonalization, <span class="math notranslate nohighlight">\(|\mathbb{N}| \neq |\mathbb{R}|\)</span>.</p></li>
+</ul>
+</section>
+<section id="distance-functions">
+<h2>Distance functions<a class="headerlink" href="#distance-functions" title="Link to this heading">¶</a></h2>
+<p>A <em>distance function</em> (or <em>metric</em>) on a set <span class="math notranslate nohighlight">\(X\)</span> is a function:</p>
+<div class="math notranslate nohighlight">
+\[d: X \times X \rightarrow \mathbb{R}\]</div>
+<p>such that, for all <span class="math notranslate nohighlight">\(x, y, z\in X\)</span> the following conditions hold:</p>
+<ol class="arabic simple">
+<li><p>Identity of indiscernibles: <span class="math notranslate nohighlight">\(d(x, y) = 0 \iff x = y\)</span></p></li>
+<li><p>Symmetry: <span class="math notranslate nohighlight">\(d(x, y) = d(y, x)\)</span></p></li>
+<li><p>Triangle inequality: <span class="math notranslate nohighlight">\(d(x, z) \le d(x, y) + d(y, z)\)</span></p></li>
+<li><p>Non-negativity: this is not a separate axiom, it follows form the
+three above: <span class="math notranslate nohighlight">\(0 = d(x, x) \le d(x, y) + d(y, x) = 2 d(x, y)\)</span>,
+so <span class="math notranslate nohighlight">\(d(x, y \ge 0)\)</span> always.</p></li>
+</ol>
+<p>A set <span class="math notranslate nohighlight">\(X\)</span> together with a metric <span class="math notranslate nohighlight">\(d\)</span> is called a <em>metric
+space</em>, written <span class="math notranslate nohighlight">\((X,
+d)\)</span>.</p>
+<p>We can define <span class="math notranslate nohighlight">\(d\)</span> in many ways:</p>
+<ul class="simple">
+<li><p>Euclidean: <span class="math notranslate nohighlight">\(d(x, y) = (\sum_i (x_i - y_i)^2)^{1/2}\)</span>,
+“<span class="math notranslate nohighlight">\(L2\)</span>”</p></li>
+<li><p>Manhattan: <span class="math notranslate nohighlight">\(d(x, y) = \sum_i |x_i - y_i|\)</span>, “<span class="math notranslate nohighlight">\(L1\)</span>”</p></li>
+<li><p>Chebyshev: <span class="math notranslate nohighlight">\(d(x, y) = max_i |x_i - y_i|\)</span>, “<span class="math notranslate nohighlight">\(L_{\infty}\)</span>”</p></li>
+<li><p>Minkowsky: <span class="math notranslate nohighlight">\(d(x, y) = (\sum_i |x_i - y_i|^p)^{1/p}\)</span></p></li>
+<li><p>Discrete: <span class="math notranslate nohighlight">\(d(x, y)  = 0\)</span> if <span class="math notranslate nohighlight">\(x=y\)</span>, else 1</p></li>
+<li><p>Hamming: number of positions where two equal-length strings differ</p></li>
+<li><p>Haccard / Tanimoto: <span class="math notranslate nohighlight">\(d(A, B)=1-\frac{|A \cup B|}{A \cap B}\)</span></p></li>
+</ul>
+<p>Note the the <span class="math notranslate nohighlight">\(LX\)</span> notation is used as a special case of <span class="math notranslate nohighlight">\(p\)</span>
+in the Minkowsky distance function.</p>
+</section>
+<section id="continuous-functions">
+<h2>Continuous functions<a class="headerlink" href="#continuous-functions" title="Link to this heading">¶</a></h2>
+<p>Now that we have formalized distance, we can properly define a
+continuous function.</p>
+<p>Let <span class="math notranslate nohighlight">\((X, d_x)\)</span> and <span class="math notranslate nohighlight">\((Y, d_y)\)</span> be metric spaces. A function
+<span class="math notranslate nohighlight">\(f: X \rightarrow Y\)</span> is <em>continuous</em> at <span class="math notranslate nohighlight">\(x_o\)</span> if the
+following holds:</p>
+<div class="math notranslate nohighlight">
+\[\forall \epsilon &gt; 0, \exists \delta &gt; 0\ such\ that\ d_x(x, x_o) &lt; \delta
+\Rightarrow d_y(f(x), f(x_0)) &lt; \epsilon\]</div>
+<p>Gradient-based optimisation requires the loss function to be
+countinuous, ideally differentiable, in the parameters <span class="math notranslate nohighlight">\(w\)</span>.</p>
+</section>
+<section id="basic-combinatorics">
+<h2>Basic Combinatorics<a class="headerlink" href="#basic-combinatorics" title="Link to this heading">¶</a></h2>
+<p>Combinatorics is the branch of mathematics concerned with counting the
+number of possible outcomes of a finite process. In probability,
+counting techniques are particularly useful when outcomes are equally
+likely.</p>
+<section id="fundamental-counting-principle">
+<h3>Fundamental Counting Principle<a class="headerlink" href="#fundamental-counting-principle" title="Link to this heading">¶</a></h3>
+<p>If a procedure consists of <span class="math notranslate nohighlight">\(k\)</span> successive steps, and step
+<span class="math notranslate nohighlight">\(i\)</span> can be performed in <span class="math notranslate nohighlight">\(n_i\)</span> ways, then the total number of
+possible outcomes is</p>
+<div class="math notranslate nohighlight">
+\[N = \prod_{i=1}^{k} n_i\]</div>
+<p>In particular, if <span class="math notranslate nohighlight">\(n\)</span> distinct objects are arranged in a sequence,
+there are <span class="math notranslate nohighlight">\(n!\)</span> possible arrangements, where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}n! = n(n-1)\cdots 2\cdot 1, \\ \qquad 0! = 1\end{split}\]</div>
+</section>
+<section id="permutations">
+<h3>Permutations<a class="headerlink" href="#permutations" title="Link to this heading">¶</a></h3>
+<p>A permutation is an ordered arrangement of objects. The order in which
+the objects appear matters.</p>
+<p>Considering the permutations of <span class="math notranslate nohighlight">\(n\)</span> distinct objects, the number
+of ways to arrange all <span class="math notranslate nohighlight">\(n\)</span> objects is</p>
+<div class="math notranslate nohighlight">
+\[P_n = n!\]</div>
+<p>Considering now the permutations of <span class="math notranslate nohighlight">\(n\)</span> distinct objects taken
+<span class="math notranslate nohighlight">\(r\)</span> at a time. If we select and arrange <span class="math notranslate nohighlight">\(r\)</span> objects from
+<span class="math notranslate nohighlight">\(n\)</span> distinct objects, without repetition, the number of possible
+arrangements is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P(n,r) = \frac{n!}{(n-r)!}, \\
+\qquad 0 \leq r \leq n.\end{split}\]</div>
+<p>The first position has <span class="math notranslate nohighlight">\(n\)</span> choices, the second has <span class="math notranslate nohighlight">\(n-1\)</span>,
+and so on, giving</p>
+<div class="math notranslate nohighlight">
+\[P(n,r) = n(n-1)\cdots(n-r+1)\]</div>
+</section>
+<section id="combinations">
+<h3>Combinations<a class="headerlink" href="#combinations" title="Link to this heading">¶</a></h3>
+<p>A combination is a selection of objects in which order does not matter.
+We are interested only in which objects are selected, not in how they
+are arranged.</p>
+<p>The number of ways to select <span class="math notranslate nohighlight">\(r\)</span> objects from <span class="math notranslate nohighlight">\(n\)</span> distinct
+objects, without repetition, is the binomial coefficient</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\binom{n}{r} = \frac{n!}{r!(n-r)!}, \\
+\qquad 0 \leq r \leq n.\end{split}\]</div>
+<p>To derive this formula, first arrange the <span class="math notranslate nohighlight">\(r\)</span> selected objects:
+there are <span class="math notranslate nohighlight">\(P(n,r)\)</span> arrangements. Since each selection corresponds
+to exactly <span class="math notranslate nohighlight">\(r!\)</span> arrangements, we divide by <span class="math notranslate nohighlight">\(r!\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\binom{n}{r} \\
+= \frac{P(n,r)}{r!} \\
+= \frac{n!}{r!(n-r)!}.\end{split}\]</div>
+<p>Useful identities include:</p>
+<div class="math notranslate nohighlight">
+\[\binom{n}{0} = \binom{n}{n} = 1,
+\qquad
+\binom{n}{r} = \binom{n}{n-r},\]</div>
+<p>and Pascal’s identity:</p>
+<div class="math notranslate nohighlight">
+\[\binom{n}{r}
+= \binom{n-1}{r-1} + \binom{n-1}{r}.\]</div>
+</section>
+<section id="selections-with-repetition">
+<h3>Selections with Repetition<a class="headerlink" href="#selections-with-repetition" title="Link to this heading">¶</a></h3>
+<p>The counting formula depends on whether repetition is allowed and
+whether order matters.</p>
+<p>If each of <span class="math notranslate nohighlight">\(r\)</span> positions can be filled by any of <span class="math notranslate nohighlight">\(n\)</span>
+objects, with repetition allowed, then</p>
+<div class="math notranslate nohighlight">
+\[n^r\]</div>
+<p>The number of ways to select <span class="math notranslate nohighlight">\(r\)</span> objects from <span class="math notranslate nohighlight">\(n\)</span> types,
+where each type may be selected multiple times, is</p>
+<div class="math notranslate nohighlight">
+\[\binom{n+r-1}{r}\]</div>
+<p>for <span class="math notranslate nohighlight">\(n \geq 1\)</span> and <span class="math notranslate nohighlight">\(r \geq 0\)</span>.</p>
+<p>This is the classical <em>stars and bars</em> result.</p>
+</section>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Foundations of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="maps.html" title="previous chapter">The map of Mathematics and Physics</a></li>
+      <li>Next: <a href="beautiful-proofs.html" title="next chapter">Beautiful Proofs</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/foundations.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

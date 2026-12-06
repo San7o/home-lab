@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Probability distributions &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Bayesian curve fitting" href="bayesian-curve-fitting.html" />
+    <link rel="prev" title="Probability Theory" href="probability-theory.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="probability-distributions">
+<h1>Probability distributions<a class="headerlink" href="#probability-distributions" title="Link to this heading">¶</a></h1>
+<section id="bernoulli-distribution">
+<h2>Bernoulli Distribution<a class="headerlink" href="#bernoulli-distribution" title="Link to this heading">¶</a></h2>
+<p>Let us consider a random variable <span class="math notranslate nohighlight">\(X\)</span> with image
+<span class="math notranslate nohighlight">\(im(X) = \{0, 1\}\)</span> and <span class="math notranslate nohighlight">\(x \in
+im(X)\)</span>. The probability that <span class="math notranslate nohighlight">\(X=1\)</span> is denoted by a parameter
+<span class="math notranslate nohighlight">\(\mu \in [0,1]\)</span>, so that <span class="math notranslate nohighlight">\(P_X(X=1|\mu ) = \mu\)</span>.</p>
+<p>The PMF of the <em>Bernoulli distribution</em> over <span class="math notranslate nohighlight">\(x\)</span> can be written in
+the form:</p>
+<div class="math notranslate nohighlight">
+\[Bern(x | \mu ) = \mu^x (1 - \mu)^{1-x}\]</div>
+<p>If <span class="math notranslate nohighlight">\(X \sim Bern(\mu)\)</span>, then:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[X] = \mu\]</div>
+<div class="math notranslate nohighlight">
+\[\mathbb{V}ar[X] = \mu (1-\mu)\]</div>
+<section id="likelihood">
+<h3>Likelihood<a class="headerlink" href="#likelihood" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(X_1, ..., X_N \sim^{i.i.d.} Bern(\mu)\)</span> with unknown parameter
+<span class="math notranslate nohighlight">\(\mu \in [0,
+1]\)</span>, and let <span class="math notranslate nohighlight">\(x_i \in \{0, 1\}\)</span> denote the observed realization of
+<span class="math notranslate nohighlight">\(X_i\)</span> for <span class="math notranslate nohighlight">\(i
+= 0, .., N\)</span>. For the dataset <span class="math notranslate nohighlight">\(D=\{x_1, ..., x_N\}\)</span>, the joint PMF
+(viewed as a likelihood function of <span class="math notranslate nohighlight">\(\mu\)</span>) is:</p>
+<div class="math notranslate nohighlight">
+\[L(\mu) = p_X(x_1,...,x_N|\mu ) = \prod_{i=1}^N p(x_i | \mu) = \prod_{i=1}^N \mu^{x_i}(1-\mu)^{1-x_i} = \mu^{m} (1-\mu)^{N-m}\]</div>
+<p>where <span class="math notranslate nohighlight">\(m = \sum_{i=1}^N \mathbb{I}(x_i = 1)\)</span> is the number of
+observations <span class="math notranslate nohighlight">\(x_i\)</span> equal to 1.</p>
+<p>Given <span class="math notranslate nohighlight">\(D\)</span>, how can we estimate the parameter <span class="math notranslate nohighlight">\(\mu\)</span>?</p>
+<p>To do this, we maximise the likelihood function <span class="math notranslate nohighlight">\(L(\mu)\)</span>, or,
+equivalently (!!), its logarithm:</p>
+<div class="math notranslate nohighlight">
+\[\ln p_X(D|\mu) = \sum_{i=1}^N \ln p_X(x_i|\mu )\]</div>
+<div class="math notranslate nohighlight">
+\[\ln p_X(D|\mu) = (\ln \mu) \sum_{i=1}^N x_i + \ln (1-\mu )\sum_{i=1}^N (1-x_i)\]</div>
+<p>We derive this and set it equal to 0, note that
+<span class="math notranslate nohighlight">\(\frac{d \ln(f(x))}{dx} =
+\frac{\frac{d f(x)}{dx}}{f(x)}\)</span>. We obtain the <em>maximum likelihood
+estimator</em>:</p>
+<div class="math notranslate nohighlight">
+\[\mu_{ML}=\frac{1}{N}\sum_{n=1}^N x_n\]</div>
+<p>which is also known as the <em>sample mean</em>. If we denote the number of
+observations of <span class="math notranslate nohighlight">\(x=1\)</span> with <span class="math notranslate nohighlight">\(m\)</span>, since
+<span class="math notranslate nohighlight">\(x \in \{0, 1\}\)</span>, we can write this in the form:</p>
+<div class="math notranslate nohighlight">
+\[\mu = \frac{m}{N}\]</div>
+<p>Note that this only works for a high value of <span class="math notranslate nohighlight">\(N\)</span>.</p>
+</section>
+</section>
+<section id="binomial-distribution">
+<h2>Binomial distribution<a class="headerlink" href="#binomial-distribution" title="Link to this heading">¶</a></h2>
+<p>Suppose <span class="math notranslate nohighlight">\(X_1, ..., X_N \sim^{i.i.d.} Bern(\mu)\)</span> with
+<span class="math notranslate nohighlight">\(\mu \in [0, 1]\)</span>, and define the random variable
+<span class="math notranslate nohighlight">\(M = \sum_{i=1}^N X_i\)</span> (the number of observations equal to 1 in a
+sample of size <span class="math notranslate nohighlight">\(N\)</span>), with realization
+<span class="math notranslate nohighlight">\(m \in \{0, 1, ... N\}\)</span>. The PMF of <span class="math notranslate nohighlight">\(M\)</span> follows the
+<em>binomial distribution</em>:</p>
+<div class="math notranslate nohighlight">
+\[Bin(m|N, \mu) = \binom{N}{m} \mu^m(1-\mu)^{N-m} \qquad \binom{N}{m} \equiv
+\frac{N!}{(N-m)!m!}\]</div>
+<p>Using the binomial theorem:</p>
+<div class="math notranslate nohighlight">
+\[(x+y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} y^k = \sum_{k=0}^n \binom{n}{k}
+x^k y^{n-k}\]</div>
+<p>and by using <span class="math notranslate nohighlight">\(m! = m (m-1)!\)</span> and <span class="math notranslate nohighlight">\(m^2 = m(m - 1) + m\)</span>, we
+obtain:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[M] = N \mu \qquad \mathbb{V}ar[M] = N \mu (1-\mu )\]</div>
+</section>
+<section id="beta-distributions">
+<h2>Beta distributions<a class="headerlink" href="#beta-distributions" title="Link to this heading">¶</a></h2>
+<p>Now we develop a Bayesian treatment of parameter estimation for a
+Bernoulli distribution (the same technique can be used for other
+distributions, such as binomial and geometric), meaning that we
+introduce a prior distribution <span class="math notranslate nohighlight">\(p(\mu)\)</span> over <span class="math notranslate nohighlight">\(\mu\)</span>.</p>
+<p>Let the <em>gamma function</em> <span class="math notranslate nohighlight">\(\Gamma\)</span> be:</p>
+<div class="math notranslate nohighlight">
+\[\Gamma (x) = \int_0^{\infty} u^{x-1}e^{-u}du\]</div>
+<p>With the following properties:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\Gamma (1) = 1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Gamma (x+1) = x \Gamma (x)\)</span></p></li>
+</ul>
+<p>The gamma function generalizes the factorial function from the positive
+integers to <span class="math notranslate nohighlight">\(\mathbb{C} \backslash \{0, -1, -2, ...\}\)</span>, it can be
+thought as the continuous version of the factorial in the complex
+numbers.</p>
+<p>Let <span class="math notranslate nohighlight">\(U\)</span> be a continuous random variable taking values
+<span class="math notranslate nohighlight">\(\mu \in (0, 1)\)</span>, and let <span class="math notranslate nohighlight">\(a, b &gt;0\)</span> be shape parameters. We
+say <span class="math notranslate nohighlight">\(U \sim Beta(a, b)\)</span> if its PDF is given by:</p>
+<div class="math notranslate nohighlight">
+\[Beta(\mu | a, b) = \frac{\Gamma (a+b)}{\Gamma(a) \Gamma(b)}\mu^{a-1}(1-\mu)^{b-1} \qquad \mu \in (0, 1)\]</div>
+<p>and 0 otherwise, satisfying the normalization condition:</p>
+<div class="math notranslate nohighlight">
+\[\int_0^1 Beta(\mu | a, b) d\mu = 1\]</div>
+<p>For <span class="math notranslate nohighlight">\(U \sim Beta(a, b)\)</span>, the expectation and variance are:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[U] = \frac{a}{a+b}\]</div>
+<div class="math notranslate nohighlight">
+\[\mathbb{V}ar[U] = \frac{ab}{(a+b)^2 (a+b+1)}\]</div>
+<p>The parameters <span class="math notranslate nohighlight">\(a &gt; 0\)</span> and <span class="math notranslate nohighlight">\(b &gt; 0\)</span> are often called
+<em>hyperparameters</em> because they control the distribution of the parameter
+<span class="math notranslate nohighlight">\(\mu\)</span>. In some sense, they represent our assumptions or our prior
+knowledge.</p>
+<p>We assume <span class="math notranslate nohighlight">\(U\)</span> to be Beta-distributed, with given hyperparameters
+<span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(\mu \in im(U)\)</span>:
+<span class="math notranslate nohighlight">\(p(\mu) = Beta(\mu | a, b)\)</span>. Let <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(l\)</span> be the
+numbers of positive and negative results, respectively
+<span class="math notranslate nohighlight">\((N = m + l)\)</span>. Then:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu | m, l) \propto p(m, l | \mu ) p(\mu) \propto \mu^{m + a - 1} (1-\mu)^{l+b-1}\]</div>
+<p>The posterior has the same form as the prior: it is again a Beta
+distribution (key fact about the beta distribution):</p>
+<div class="math notranslate nohighlight">
+\[p(\mu | m, l, a, b) = \frac{\Gamma (m+a+l+b)}{\Gamma (m+a) \Gamma (l+b)}\mu^{m+a-1} (1-\mu)^{l+b-1}\]</div>
+<p>Our goal is to predict the outcome of the next trial, given the observed
+data set <span class="math notranslate nohighlight">\(D\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P(X_{N+1}=1 | D) = \int_0^1 P(X_{N+1}=1 | \mu) p(\mu | D) d\mu = \int_0^1 \mu p(\mu | D)
+d\mu = \mathbb{E}[U | D]\]</div>
+<div class="math notranslate nohighlight">
+\[P(X_{N+1}=1 | D) = \frac{m + a}{m + a + l + b}\]</div>
+<p>When <span class="math notranslate nohighlight">\(m, l \rightarrow \infty,\ P(X_{N+1}=1 | D)\)</span> reduces to the
+maximum likelihood estimate <span class="math notranslate nohighlight">\(m/N\)</span> (the sample mean)!</p>
+</section>
+<section id="multinomial-distribution">
+<h2>Multinomial distribution<a class="headerlink" href="#multinomial-distribution" title="Link to this heading">¶</a></h2>
+<p>Binary variables describe quantities that can take one of two possible
+values. Often, however, we encounter discrete variables that can take
+one of <span class="math notranslate nohighlight">\(K\)</span> possible mutually exlusive states. A particularly
+convenient representation is the <em>1-of-K</em> scheme: the random vector
+<span class="math notranslate nohighlight">\(X = (X_1, ..., X_K)^T\)</span> takes values <span class="math notranslate nohighlight">\(x =
+(x_1, ..., x_K)^T \in \{0, 1\}^K\)</span> in which exactly one component
+<span class="math notranslate nohighlight">\(x_k = 1\)</span> and all others equal <span class="math notranslate nohighlight">\(0\)</span>, satisfying
+<span class="math notranslate nohighlight">\(\sum_{k=1}^K x_k = 1\)</span>. So, for instance, if we have a variable
+that can take <span class="math notranslate nohighlight">\(K=6\)</span> states and a particular observation of the
+variable happens to correspond to the state where <span class="math notranslate nohighlight">\(x_3 = 1\)</span>, then
+<span class="math notranslate nohighlight">\(x\)</span> will be represented by:</p>
+<div class="math notranslate nohighlight">
+\[x=(0, 0, 1, 0, 0, 0)^T\]</div>
+<p>If we denote the probability that <span class="math notranslate nohighlight">\(x_k = 1\)</span> by the parameter
+<span class="math notranslate nohighlight">\(\mu_k\)</span> for <span class="math notranslate nohighlight">\(k = 1,
+..., K\)</span>, then the PMF of <span class="math notranslate nohighlight">\(X\)</span> is:</p>
+<div class="math notranslate nohighlight">
+\[p_X(x|\mu) = \prod_{k=1}^K \mu_k^{x_k}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu = (\mu_1, ..., \mu_k)^T\)</span> satisfied <span class="math notranslate nohighlight">\(\mu_k \ge 0\)</span>
+for all <span class="math notranslate nohighlight">\(K\)</span>, and <span class="math notranslate nohighlight">\(\sum_k \mu_{k=1}^K = 1\)</span>.</p>
+<p>This is a generalization of the Bernoulli distribution to more than two
+outcomes. Let <span class="math notranslate nohighlight">\(X = (X_1, ..., X_K)^T\)</span> be the random vector taking
+values <span class="math notranslate nohighlight">\(x =
+(x_1, ..., x_K)^T \in \{0, 1\}\)</span> with <span class="math notranslate nohighlight">\(\sum_{k=1}^K x_k = 1\)</span>, then:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[X|\ \mu] = \sum_x p_X(x|\ \mu) x = (\mu_1, ..., \mu_k)^T = \mu\]</div>
+<p>Let <span class="math notranslate nohighlight">\(D\)</span> be a data set of <span class="math notranslate nohighlight">\(N\)</span> independent observations
+<span class="math notranslate nohighlight">\(x_1, ..., x_n\)</span>. The corresponding likelihood function takes the
+form:</p>
+<div class="math notranslate nohighlight">
+\[p_X(D|\ \mu) = \prod_{i=1}^N \prod_{k=1}^K \mu_k^{x_{nk}} = \prod_{k=1}^K
+\mu_k^{\sum_{i=1}^N x_{ik}} = \prod_{k=1}^K \mu_k^{m_k}\]</div>
+<p>we see that the likelihood function depends on the <span class="math notranslate nohighlight">\(N\)</span> data point
+only through the <span class="math notranslate nohighlight">\(K\)</span> quantities:</p>
+<div class="math notranslate nohighlight">
+\[m_k = \sum_n x_{nk}\]</div>
+<p>which represent the number of observations of <span class="math notranslate nohighlight">\(x_k = 1\)</span>. These are
+called the <em>sufficient statistics</em> for this distribution.</p>
+<section id="log-likelihood">
+<h3>Log likelihood<a class="headerlink" href="#log-likelihood" title="Link to this heading">¶</a></h3>
+<p>To find the maximum likelihood solution for <span class="math notranslate nohighlight">\(\mu\)</span>, we maximize
+<span class="math notranslate nohighlight">\(\ln p_X(D|\mu)\)</span> with respect to the components <span class="math notranslate nohighlight">\(\mu_k\)</span> of
+<span class="math notranslate nohighlight">\(\mu\)</span>, subject to the constraint <span class="math notranslate nohighlight">\(\sum_{k=1}^K \mu_k = 1\)</span>.</p>
+<p>This can be achieved using a Lagrange multiplier <span class="math notranslate nohighlight">\(\lambda\)</span>,
+maximizing:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{k=1}^K m_k \ln \mu_k + \lambda (\sum_{k=1}^K \mu_k - 1)\]</div>
+<p>Setting the derivative with respect to <span class="math notranslate nohighlight">\(\mu_k\)</span> to zero, we obtain:</p>
+<div class="math notranslate nohighlight">
+\[\mu_k = -m_k / \lambda\]</div>
+<p>We can solve for the Lagrange multiplier <span class="math notranslate nohighlight">\(\lambda\)</span> by substituting
+this into the constraint <span class="math notranslate nohighlight">\(\sum_k \mu_k = 1\)</span> to give
+<span class="math notranslate nohighlight">\(\lambda = - N\)</span>. Thus we obtain the maximum likelihood solution in
+the form:</p>
+<div class="math notranslate nohighlight">
+\[\mu_k^{ML} = \frac{m_k}{N}\]</div>
+<p>which is the fraction of the <span class="math notranslate nohighlight">\(N\)</span> observations for which
+<span class="math notranslate nohighlight">\(x_k = 1\)</span>.</p>
+<p>We can consider the joint distribution of the quantities
+<span class="math notranslate nohighlight">\(m_1, ..., m_K\)</span>, conditioned on the parameters <span class="math notranslate nohighlight">\(\mu\)</span> and on
+the total number <span class="math notranslate nohighlight">\(N\)</span> of observations. So we have this PMF:</p>
+<div class="math notranslate nohighlight">
+\[Mult(m_1, m_2, ..., m_K | \mu, N) = \binom{N}{m_1 m_2 ... m_k} \prod_{k=1}^K
+\mu_k^{m_k}\]</div>
+<p>which is known as the <em>multinomial</em> distribution. The coefficient is
+called the <em>multinomial coefficient</em> which is the generalization of a
+binomial coefficient from 2 outcomes up to <span class="math notranslate nohighlight">\(K\)</span> outcomes: is the
+number of ways of partitioning <span class="math notranslate nohighlight">\(N\)</span> objects into <span class="math notranslate nohighlight">\(K\)</span> groups,
+each one of size <span class="math notranslate nohighlight">\(m_i\)</span> and is given by:</p>
+<div class="math notranslate nohighlight">
+\[\binom{N}{m_1 m_2 ... m_K} = \frac{N!}{m_1! m_2! ... m_K!}\]</div>
+<p>Note that the variables <span class="math notranslate nohighlight">\(m_k\)</span> are subject to the constraint:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{k=1}^K m_k = N\]</div>
+<p>An example event that can be modeled in this way is the face of a dice.</p>
+</section>
+</section>
+<section id="dirichlet-distribution">
+<h2>Dirichlet Distribution<a class="headerlink" href="#dirichlet-distribution" title="Link to this heading">¶</a></h2>
+<p>We now introduce a family of prior distributions of the parameters
+<span class="math notranslate nohighlight">\(\{ \mu_k \}\)</span> of the multinomial distribution. By inspection of
+the likelihood, the <em>conjugate prior</em> has the form:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu| \alpha) \propto \prod_{k=1}^K \mu_k^{\alpha_k - 1}\]</div>
+<p>where <span class="math notranslate nohighlight">\(0 \le \mu_k \le 1\)</span> and <span class="math notranslate nohighlight">\(\sum_k \mu_k = 1\)</span>. Here
+<span class="math notranslate nohighlight">\(\alpha_1, ..., \alpha_K\)</span> are the parameters of the distribution,
+and <span class="math notranslate nohighlight">\(\alpha\)</span> denotes <span class="math notranslate nohighlight">\((\alpha_1, ...,
+\alpha_K)^T\)</span>.</p>
+<p>Because of the constraints, the distribution over the space of the
+<span class="math notranslate nohighlight">\(\{\mu_k\}\)</span> is confined to a simplex of dimensionality
+<span class="math notranslate nohighlight">\(K-1\)</span>. The normalized form of the distribution is:</p>
+<div class="math notranslate nohighlight">
+\[Dir(\mu| \alpha) = \frac{\Gamma (\alpha_0)}{\Gamma (\alpha_1) \cdot \cdot
+\cdot \Gamma (\alpha_K)} \prod_{k=1}^K \mu_k^{a_k - 1}\]</div>
+<p>which is called the <em>Dirichlet</em> distribution. Where
+<span class="math notranslate nohighlight">\(\alpha_0 = \sum_{k=1}^K
+\alpha_k\)</span></p>
+<p>Multiplying the prior by the likelihood function, we obtain the
+posterior distribution for the parameters <span class="math notranslate nohighlight">\(\{\mu_k \}\)</span> in the
+form:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu| D, \alpha) \propto p(D|\mu) p(\mu | \alpha) \propto \prod_{k=1}^K
+\mu_k^{a_k + m_k - 1}\]</div>
+<p>The posterior preserved the form of a Dirichlet: the Diricklet is a
+conjugate prior of the multinomial. This allows us to determine the
+normalization coefficient so that:</p>
+<div class="math notranslate nohighlight">
+\[p (\mu | D, \alpha) = Dir(\mu | \alpha + m) = \frac{\Gamma (\alpha_0 +
+N)}{\Gamma (\alpha_1 + m_1) \cdot \cdot \cdot \Gamma(\alpha_K + m_K)} \prod_{k=1}^K \mu_k^{a_k + m_k - 1}\]</div>
+<p>where we have denoted <span class="math notranslate nohighlight">\(m = (m_1, ..., m_K)^T\)</span>. As for the case of
+the binomial distribution with its beta prior, we can interpret the
+parameters <span class="math notranslate nohighlight">\(\alpha_k\)</span> of the Dirichlet prior as an effective
+number of observations of <span class="math notranslate nohighlight">\(x_k = 1\)</span>.</p>
+<p>The predictive probability of the next observation begin in state
+<span class="math notranslate nohighlight">\(k\)</span> is:</p>
+<div class="math notranslate nohighlight">
+\[p(x_k = 1 | D) = \frac{a_k + m_k}{a_0 + N}\]</div>
+<p>When <span class="math notranslate nohighlight">\(K=2\)</span>, the Dirichlet distribution reduces to the Beta
+Distribution!</p>
+<section id="key-discovery">
+<h3>Key discovery<a class="headerlink" href="#key-discovery" title="Link to this heading">¶</a></h3>
+<p>You can see that the Bernoulli likelihood is a special case of a
+Bernoulli for <span class="math notranslate nohighlight">\(N\)</span> events, with <span class="math notranslate nohighlight">\(N=1\)</span>. The Binomial
+likelihood is the N-Bernoulli but for any order of events, and the
+Bernoulli likelihood is a special case of the Binomial likelihood with
+<span class="math notranslate nohighlight">\(N=1, m=1\)</span>. The Binomial likelihood is a special case of the
+Multinomial likelihood with <span class="math notranslate nohighlight">\(K=2\)</span>. Similarly, the Beta
+distribution is a special case of the Dirichlet distribution with
+<span class="math notranslate nohighlight">\(K=2\)</span>. Fundamentally, the most general formula is the Multinomial
+with Dirichlet prior; all the others are just special cases.</p>
+</section>
+</section>
+<section id="gaussian-distribution">
+<h2>Gaussian Distribution<a class="headerlink" href="#gaussian-distribution" title="Link to this heading">¶</a></h2>
+<p>The Gaussian or <em>normal</em> distribution is a popular PDF for continuous
+values. It is defined with the following formula.</p>
+<div class="math notranslate nohighlight">
+\[N(x| \mu, \sigma^2) = \frac{1}{\sqrt{2\pi \sigma^2}} exp(-\frac{(x-\mu)^2}{2\sigma^2})\]</div>
+<p>Fully described by mean <span class="math notranslate nohighlight">\(\mu\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2\)</span></p>
+<p>The <em>central limit theorem</em> states that sums of many independent effects
+tend to a Gaussian. For example, we assume Gaussian-distributed noise in
+linear regression:
+<span class="math notranslate nohighlight">\(t = y(x, w) + \epsilon,\ \epsilon \sim N(0, \sigma^2)\)</span>.
+Graphically, this looks like a bell curve, which is symmetric about
+<span class="math notranslate nohighlight">\(\mu\)</span> and its peak is <span class="math notranslate nohighlight">\(\frac{1}{\sqrt{2\pi}}\)</span> at
+<span class="math notranslate nohighlight">\(x=0\)</span>.</p>
+<section id="properties">
+<span id="properties-2"></span><h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">¶</a></h3>
+<p>We have a lot of interesting properties, they are not hard to prove. Let
+<span class="math notranslate nohighlight">\(X\sim
+N(\mu, \sigma^2)\)</span>, consider the following properties:</p>
+<ul class="simple">
+<li><p>Normalisation: X is normalized; this property is derived from the
+Gaussian integral
+<span class="math notranslate nohighlight">\(\int_{-\infty}^\infty e^{-y^2/2}dy = \sqrt{2\pi}\)</span></p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\int_{-\infty}^{\infty } N(x | \mu, \sigma^2 ) dx = 1\]</div>
+<ul>
+<li><p>Mean: with <span class="math notranslate nohighlight">\(y=x - \mu\)</span>, the term <span class="math notranslate nohighlight">\(y N(y | 0, \sigma^2 )\)</span>
+is an odd function, so its integral is 0, and we can calculate the
+expected value:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[X] = \int_{-\infty}^{\infty} (y + \mu ) N(y|0, \sigma^2 ) dy = 0
++ \mu = \mu\]</div>
+</li>
+<li><p>Variance:
+<span class="math notranslate nohighlight">\(\mathbb{V}ar[X] = \mathbb{E}[(X - \mu)^2] = \sigma^2\)</span>, and the
+<em>precision</em> is <span class="math notranslate nohighlight">\(\beta = 1 / \sigma^2\)</span> (to derive this, use
+Feynman’s trick:
+<span class="math notranslate nohighlight">\(\frac{d[\int_{-\infty}^{\infty} e^{-ay^2} dy]}{da} = \frac{d[\sqrt{\frac{\pi}{a}}]}{da}\)</span>)</p></li>
+<li><p>Mean = median = mode = <span class="math notranslate nohighlight">\(\mu\)</span> by symmetry</p></li>
+<li><p>Linear transformations: if <span class="math notranslate nohighlight">\(X\sim N(\mu, \sigma^2)\)</span> and
+<span class="math notranslate nohighlight">\(a\ne 0\)</span>, then:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[aX + b \sim N(a\mu + b, a^2 \sigma^2)\]</div>
+<ul class="simple">
+<li><p>Standardisation: as a special case, the <em>standard normal</em>
+distribution is:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[Z = \frac{X - \mu}{\sigma} \sim N(0, 1)\]</div>
+<ul class="simple">
+<li><p>Sums: if <span class="math notranslate nohighlight">\(X_1 \sim N(\mu_1, \sigma_1^2)\)</span> and
+<span class="math notranslate nohighlight">\(X_2 \sim N(\mu_2, \sigma_2^2)\)</span> are independent, then:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[X_1 + X_2 \sim N(\mu_1 + \mu_2, \sigma^2_1 + \sigma_2^2)\]</div>
+<ul class="simple">
+<li><p>Averages: the mean of <span class="math notranslate nohighlight">\(N\)</span> independent copies of <span class="math notranslate nohighlight">\(X\)</span>
+satisfied <span class="math notranslate nohighlight">\(\bar{X} \sim
+N(\mu , \sigma^2 / N)\)</span>: averaging reduces the spread by a factor of
+<span class="math notranslate nohighlight">\(\sqrt{N}\)</span></p></li>
+</ul>
+<p>For a continuous variable, probabilities are <em>areas under the density</em>.
+With the distribution function <span class="math notranslate nohighlight">\(F(x) = Pr(X\le x)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[Pr(a\le X \le b) = \int_a^b N(x|\mu, \sigma^2) dx = F(b) - F(a)\]</div>
+</section>
+<section id="the-standard-normal-distribution-function">
+<h3>The standard normal distribution function<a class="headerlink" href="#the-standard-normal-distribution-function" title="Link to this heading">¶</a></h3>
+<p><span class="math notranslate nohighlight">\(e^{-y^2}\)</span> has no closed form so we cannot calculate it
+analytically; we use table values instead. To do this practically, we
+only need the distribution function of <span class="math notranslate nohighlight">\(Z\sim N(0, 1)\)</span>, computed
+once and for all:</p>
+<div class="math notranslate nohighlight">
+\[\Phi = Pr(Z\le z) = \int_{-\infty}^z \frac{1}{\sqrt{2\pi}} e^{-t^2 / 2} dt\]</div>
+<p>Since <span class="math notranslate nohighlight">\(X \le x\)</span> if and only if
+<span class="math notranslate nohighlight">\(Z = \frac{X - \mu }{\sigma } \le \frac{x - \mu}{\sigma}\)</span>, for any
+<span class="math notranslate nohighlight">\(X \sim N(\mu, \sigma^2)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[F(x) = \Phi (\frac{x- \mu}{\sigma}) \Rightarrow Pr(a \le X \le b) =
+\Phi(\frac{b - \mu}{\sigma}) - \Phi (\frac{a - \mu}{\sigma})\]</div>
+<p>There are some useful identities of <span class="math notranslate nohighlight">\(\Phi\)</span>:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\Phi (0) = 0.5\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Phi (-z) = 1 - \Phi(z)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(P_r(X &gt; x) = 1 - \Phi(z)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(P_r(|X - \mu| \le k \sigma) = 2\Phi (x) - 1\)</span></p></li>
+</ul>
+<p>The inverse <span class="math notranslate nohighlight">\(\Phi^{-1}\)</span> gives <em>quantiles</em>: the value <span class="math notranslate nohighlight">\(x\)</span>
+such that <span class="math notranslate nohighlight">\(P_r(X\le x) =
+q\)</span> is:</p>
+<div class="math notranslate nohighlight">
+\[x = \mu + \sigma \Phi^{-1} (q)\]</div>
+<p>You can remember quantiles with the <span class="math notranslate nohighlight">\(68-95-99.7\)</span> rule:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P_r(|X - \mu| \le \sigma) \approx 0.683\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(Pr(|X-\mu | \le 2 \sigma ) \approx 0.954\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(Pr(|X-\mu | \le 3 \sigma ) \approx 0.997\)</span></p></li>
+</ul>
+</section>
+<section id="the-multivariate-gaussian-distribution">
+<h3>The Multivariate Gaussian Distribution<a class="headerlink" href="#the-multivariate-gaussian-distribution" title="Link to this heading">¶</a></h3>
+<p>For a D-dimensional vector <span class="math notranslate nohighlight">\(x\)</span>, the multivariate Gaussian
+distribution takes the form:</p>
+<div class="math notranslate nohighlight">
+\[N(x|\mu, \Sigma) = \frac{1}{(2\pi)^{D/2}}
+\frac{1}{|\Sigma|^{1/2}}exp(-\frac{1}{2}(x - \mu)^T \Sigma^{-1} (x - \mu))\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu\)</span> is the D-dimensional mean vector, <span class="math notranslate nohighlight">\(\Sigma\)</span> is
+the <span class="math notranslate nohighlight">\(D \times D\)</span> convariance matrix and <span class="math notranslate nohighlight">\(|\Sigma|\)</span> is its
+determinant.</p>
+<p>Let <span class="math notranslate nohighlight">\(\Delta\)</span> be:</p>
+<div class="math notranslate nohighlight">
+\[\Delta^2 = (x - \mu)^T \Sigma^{-1} (x - \mu)\]</div>
+<p>The quantity <span class="math notranslate nohighlight">\(\Delta\)</span> is called the <em>Mahalanobis distance</em> form
+<span class="math notranslate nohighlight">\(\mu\)</span> to <span class="math notranslate nohighlight">\(x\)</span>. It reduces to the Euclidean distance when
+<span class="math notranslate nohighlight">\(\Sigma\)</span> is the identity matrix.</p>
+<p>Moments:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[X] = \mu \qquad \mathbb{V}ar[XX^T] = \mu \mu^T + \Sigma \qquad
+\mathbb{C}ov[X] = \Sigma\]</div>
+</section>
+<section id="the-covariance-matrix">
+<h3>The covariance Matrix<a class="headerlink" href="#the-covariance-matrix" title="Link to this heading">¶</a></h3>
+<p>The covariance matrix <span class="math notranslate nohighlight">\(\Sigma\)</span> is <em>symmetric</em>, since
+<span class="math notranslate nohighlight">\(\mathbb{C}ov[x_i, x_j] = \mathbb{C}ov[x_j,
+x_i]\)</span>, and is assumed to be <em>positive definite</em> (all eigenvalues are
+positive, it is invertible and the determinant is greater than 0). The
+eigenvectors of <span class="math notranslate nohighlight">\(\Sigma\)</span> are real and can be chosen to form an
+<em>orthonormal</em> set:</p>
+<div class="math notranslate nohighlight">
+\[\Sigma u_i = \lambda_i u_i\]</div>
+<div class="math notranslate nohighlight">
+\[u_i^T u_j = I_{ij} = 1\ if\ i=j,\ 0\ otherwise\]</div>
+<p>Moreover:</p>
+<div class="math notranslate nohighlight">
+\[\Sigma = \sum_{i=1}^D \lambda_i u_i u_i^T \qquad \Sigma^{-1} = \sum_{i=1}^D
+\frac{1}{\lambda_i} u_i u_i^T\]</div>
+<p>We have that:</p>
+<div class="math notranslate nohighlight">
+\[\Delta^2 = \sum_{i=1}^D \frac{y_i^2}{\lambda_i}\]</div>
+<p>where <span class="math notranslate nohighlight">\(y_u = u_i^T (x - \mu )\)</span>. We can interpret
+<span class="math notranslate nohighlight">\(y = (y_1, ..., y_d)^T\)</span> as a new coordinate system:</p>
+<div class="math notranslate nohighlight">
+\[y = U (x - \mu)\]</div>
+<p>where <span class="math notranslate nohighlight">\(U\)</span> is the orthogonal matrix whose rows are the
+<span class="math notranslate nohighlight">\(u_i^T\)</span>, so that <span class="math notranslate nohighlight">\(UU^T =
+U^T U = I\)</span>, meaning that it only rotates the space.</p>
+<p>The idea of this is to center each vectors by shifting it by
+<span class="math notranslate nohighlight">\(\mu\)</span>, then we rotate them with <span class="math notranslate nohighlight">\(U\)</span> to get the new
+coordinate system by projecting each vector to its eigenvalue without
+scaling! Therefore, <span class="math notranslate nohighlight">\(y\)</span> is the coordinate vector of
+<span class="math notranslate nohighlight">\((x - \mu)\)</span> expressed in the orthonormal eigenvector basis of
+<span class="math notranslate nohighlight">\(\Sigma\)</span>.</p>
+</section>
+<section id="conditional-gaussian-distributions">
+<h3>Conditional Gaussian Distributions<a class="headerlink" href="#conditional-gaussian-distributions" title="Link to this heading">¶</a></h3>
+<p>Suppose <span class="math notranslate nohighlight">\(x\)</span> is a D-dimensional vector with Gaussian distribution
+<span class="math notranslate nohighlight">\(N(x|\mu,
+\Sigma)\)</span>, and that we partition <span class="math notranslate nohighlight">\(x\)</span> into two disjoint subsets
+<span class="math notranslate nohighlight">\(x_a\)</span> and <span class="math notranslate nohighlight">\(x_b\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\bm{x} = \begin{pmatrix} \bm{x}_a \\ \bm{x}_b \end{pmatrix}
+\qquad\qquad
+\bm{\mu} = \begin{pmatrix} \bm{\mu}_a \\ \bm{\mu}_b \end{pmatrix}
+\qquad\qquad
+\bm{\Sigma} = \begin{pmatrix} \bm{\Sigma}_{aa} &amp; \bm{\Sigma}_{ab} \\ \bm{\Sigma}_{ba} &amp; \bm{\Sigma}_{bb} \end{pmatrix}\end{split}\]</div>
+<p>It is convenient to work with the <em>precision matrix</em>
+<span class="math notranslate nohighlight">\(\Lambda = \Sigma^{-1}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\bm{\Lambda} = \begin{pmatrix} \bm{\Lambda}_{aa} &amp; \bm{\Lambda}_{ab} \\ \bm{\Lambda}_{ba} &amp; \bm{\Lambda}_{bb} \end{pmatrix}\end{split}\]</div>
+<p>Our goal is to find the distribution of <span class="math notranslate nohighlight">\(x_a\)</span> given
+<span class="math notranslate nohighlight">\(x_b,\ p(x_a | x_b)\)</span>. This can be obtained by fixing <span class="math notranslate nohighlight">\(x_b\)</span>
+in <span class="math notranslate nohighlight">\(p(x)\)</span> and renormalising. The result is again a Gaussian:</p>
+<div class="math notranslate nohighlight">
+\[p(x_a | x_b) = N(x_a | \mu_{a|b}, \Sigma_{a|b})\]</div>
+<p>where:</p>
+<div class="math notranslate nohighlight">
+\[\mu_{a|b} = \mu_a + \Sigma_{ab} \Sigma_{bb}^{-1} (x_b - \mu_b)\]</div>
+<div class="math notranslate nohighlight">
+\[\Sigma_{a|b} = \Lambda_{aa}^{-1} = \Sigma_{aa} - \Sigma_{ab} \Sigma_{bb}^{-1}
+\Sigma_{ba}\]</div>
+<p>The <em>marginal</em> distribution is Gaussian too:</p>
+<div class="math notranslate nohighlight">
+\[p(x_a) = \int p(x_a, x_b) dx_b = N(x_a | \mu_a, \Sigma_{aa})\]</div>
+</section>
+<section id="bayes-theorem-for-gaussian-variables">
+<h3>Bayes theorem for Gaussian Variables<a class="headerlink" href="#bayes-theorem-for-gaussian-variables" title="Link to this heading">¶</a></h3>
+<p>Given a Gaussian distribution for <span class="math notranslate nohighlight">\(x\)</span> and a conditional Gaussian
+distribution for <span class="math notranslate nohighlight">\(y\)</span> given <span class="math notranslate nohighlight">\(x\)</span>, of the form</p>
+<div class="math notranslate nohighlight">
+\[p(x) = N(x|\mu, \Lambda^{-1}) \qquad \qquad p(y|x) = N(y | Ax + b, L^{-1})\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu, A\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are parameters governing the means,
+and <span class="math notranslate nohighlight">\(\Lambda\)</span> and <span class="math notranslate nohighlight">\(L\)</span> are precision matrices. The marginal
+distribution of <span class="math notranslate nohighlight">\(y\)</span> and the conditional distribution of <span class="math notranslate nohighlight">\(x\)</span>
+given <span class="math notranslate nohighlight">\(y\)</span> are:</p>
+<div class="math notranslate nohighlight">
+\[p(x) = N(y | A\mu + b, L^{-1} + A \Lambda^{-1} A^T)\]</div>
+<div class="math notranslate nohighlight">
+\[p(x | y) = N(x | \Sigma\{A^T L(y = b) + \Lambda \mu \}, \Sigma )\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Sigma = (\Lambda + A^T L A)^{-1}\)</span></p>
+</section>
+</section>
+<section id="learning-the-parameters-of-a-gaussian">
+<h2>Learning the Parameters of a Gaussian<a class="headerlink" href="#learning-the-parameters-of-a-gaussian" title="Link to this heading">¶</a></h2>
+<section id="log-likelihood-1">
+<span id="id1"></span><h3>Log likelihood<a class="headerlink" href="#log-likelihood-1" title="Link to this heading">¶</a></h3>
+<p>Given i.i.d observations
+<span class="math notranslate nohighlight">\(X = (x_1, ..., x_N)^T, x_i\in \mathbb{R}^D\)</span>, the log likelihood
+function of a Normal distribution is:</p>
+<div class="math notranslate nohighlight">
+\[L(\mu, \Sigma) = \ln p(X|\mu, \Sigma) = \ln \prod_{i=1}^N \frac{1}{(2\pi)^{D/2}}\frac{1}{|\Sigma|^{1/2}} e^{-\frac{1}{2} (x_i - \mu)^T\Sigma^{-1}(x_i - \mu)} =\]</div>
+<div class="math notranslate nohighlight">
+\[= \ln p(X| \mu, \Sigma) = - \frac{ND}{2} \ln (2\pi) - \frac{N}{2} \ln |\Sigma| -
+\frac{1}{2} \sum_{i=1}^N (x_i - \mu)^T \Sigma^{-1} (x_i - \mu)\]</div>
+<p>Knowing that <span class="math notranslate nohighlight">\((x-\mu)^T = x^T - \mu^T\)</span>, and the following
+sufficient statistics:</p>
+<div class="math notranslate nohighlight">
+\[\sum_i x_i \qquad \sum_i x_i x_i^T\]</div>
+<p>we can calculate the gradient and set it to 0 to find the maximum
+likelihood parameters:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial L(\mu, \Sigma)}{\partial \mu} = 0 \qquad \frac{\partial L(\mu,
+\Sigma)}{\partial \Sigma} = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\mu_{ML} = \frac{1}{N} \sum_i x_i \qquad \Sigma_{ML} = \frac{1}{N} \sum_i (x_i - \mu_{ML})(x_i - \mu_{ML})^T\]</div>
+<p>If we are estimating <span class="math notranslate nohighlight">\(\mu_{ML} = \frac{1}{N}\sum_{i=1}^N x_i\)</span>,
+then <span class="math notranslate nohighlight">\(\Sigma_{ML}\)</span> is biased:
+<span class="math notranslate nohighlight">\(\mathbb{E}[\Sigma_{ML}] = \frac{N-1}{N}\Sigma\)</span>. Dividing by
+<span class="math notranslate nohighlight">\(N-1\)</span> instead of <span class="math notranslate nohighlight">\(N\)</span> removes the bias.</p>
+</section>
+<section id="sequential-estimation">
+<h3>Sequential Estimation<a class="headerlink" href="#sequential-estimation" title="Link to this heading">¶</a></h3>
+<p>We can update the mean as new experiments are gathered (sequential
+estimation):</p>
+<div class="math notranslate nohighlight">
+\[\mu_{ML}^{(N)} = \frac{1}{N} \sum_{i=1}^N x_i = \frac{1}{N} x_N + \frac{1}{N} \sum_{i=1}^{N-1} x_i = \frac{1}{N} x_N + \frac{N-1}{N} \mu_{ML}^{N-1}\]</div>
+<div class="math notranslate nohighlight">
+\[= \mu_{ML}^{(N-1)} + \frac{1}{N} (x_N - \mu_{ML}^{(N-1)})\]</div>
+</section>
+<section id="robbins-monro-algorithm">
+<h3>Robbins-Monro algorithm<a class="headerlink" href="#robbins-monro-algorithm" title="Link to this heading">¶</a></h3>
+<p>We can generalize the previous approach. Consider a pair of random
+variables <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(z\)</span> governed by a joint distribution
+<span class="math notranslate nohighlight">\(p(z, \theta)\)</span>. By definition, the maximum likelihood solution
+<span class="math notranslate nohighlight">\(\theta_{ML}\)</span> is a stationary point of the log likelihood function
+of the probability of a set of <span class="math notranslate nohighlight">\(N\)</span> points <span class="math notranslate nohighlight">\(D = (x_1, x_2,
+..., x_N)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\nabla_{\theta} \ln p(D | \theta) = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{\partial }{\partial \theta}\{ \frac{1}{N} \sum_{i=1}^N \ln p(x_i |
+\theta) \} = 0\]</div>
+<p>Exchanging derivative and summation, and taking the limit
+<span class="math notranslate nohighlight">\(N \rightarrow \infty\)</span> (using the Law of Large Numbers):</p>
+<div class="math notranslate nohighlight">
+\[\lim_{N \rightarrow \infty} \frac{1}{N} \sum_{i=1}^N \frac{\partial}{\partial
+\theta} \ln p(x_i | \theta ) = \mathbb{E}_x[\frac{\partial}{\partial \theta} \ln
+p(x|\theta )]\]</div>
+<p>For a general random variable <span class="math notranslate nohighlight">\(z\)</span>, we define a deterministic
+function <span class="math notranslate nohighlight">\(f(\theta)\)</span>, called the <em>regression function</em>:</p>
+<div class="math notranslate nohighlight">
+\[f(\theta) = \mathbb{E}[z|\theta ] = \int_{-\infty}^{\infty} zp(z|\theta ) dz\]</div>
+<p>Let <span class="math notranslate nohighlight">\(z = -\frac{\partial}{\partial \theta} \ln p(x | \theta)\)</span> (the
+negative score function). Finding the maximum likelihood solution is
+finding the root of a regression function (specifically, a stationary
+point of the expected log-likelihood, when <span class="math notranslate nohighlight">\(z\)</span> is chosen to be the
+negative score function)! So our goal is to find a root <span class="math notranslate nohighlight">\(\theta^*\)</span>
+such that <span class="math notranslate nohighlight">\(f(\theta^*) = 0\)</span>.</p>
+<p>Assume that the conditional variance of <span class="math notranslate nohighlight">\(z\)</span> is finite:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E} [(z - f)^2 | \theta ] &lt; \infty\]</div>
+<p>and, without loss of generality, that <span class="math notranslate nohighlight">\(f(\theta)\)</span> is monotone
+across the root (speficailly, <span class="math notranslate nohighlight">\(f(\theta) &lt; 0\)</span> if
+<span class="math notranslate nohighlight">\(\theta &lt; \theta^*\)</span> and <span class="math notranslate nohighlight">\(f(\theta) &gt; 0\)</span> if
+<span class="math notranslate nohighlight">\(\theta &gt; \theta^*\)</span>). Then the Robbins-Monro algorithm defines a
+sequence of successive estimates of <span class="math notranslate nohighlight">\(\theta^*\)</span>. At each step
+<span class="math notranslate nohighlight">\(N\)</span>, we do not update <span class="math notranslate nohighlight">\(z\)</span> recursively from <span class="math notranslate nohighlight">\(z_{N-1}\)</span>;
+rather, we observe a new noisy sample <span class="math notranslate nohighlight">\(z_N\)</span> (using the current
+estimate <span class="math notranslate nohighlight">\(\theta^{(N-1)}\)</span>) and newly observed data <span class="math notranslate nohighlight">\(x_N\)</span>)
+and use it to update <span class="math notranslate nohighlight">\(\theta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\theta^{(N)} = \theta^{(N-1)} - a_{N-1} z(\theta^{(N-1)})\]</div>
+<p>Substituting
+<span class="math notranslate nohighlight">\(z(\theta^{(N-1)}) = -\frac{\partial}{\partial \theta^{(N-1)}}\ln
+p(x_N | \theta^{(N-1)})\)</span> gives sequential gradient ascent on the
+log-likelihood:</p>
+<div class="math notranslate nohighlight">
+\[\theta^{(N)} = \theta^{(N-1)} + a_{N-1} \frac{\partial}{\partial \theta^{(N-1)}} \ln p(x_N | \theta^{(N-1)})\]</div>
+<p>where <span class="math notranslate nohighlight">\(z(\theta^{(N-1)})\)</span> is an observed value of <span class="math notranslate nohighlight">\(z\)</span> when
+<span class="math notranslate nohighlight">\(\theta\)</span> takes the value <span class="math notranslate nohighlight">\(\theta^{(N-1)}\)</span>, and the
+coefficients <span class="math notranslate nohighlight">\(\{a_N\}\)</span> satisfy:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\lim_{N \rightarrow \infty} a_N = 0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\sum_{N=1}^{\infty} a_N = \infty\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\sum_{N=1}^{\infty} a_N^2 &lt; \infty\)</span></p></li>
+</ul>
+<p>Under these conditions the sequence converges to the root
+<span class="math notranslate nohighlight">\(\theta^*\)</span> with probability one.</p>
+<p>Example (Gaussian Mean): For the mean of a Gaussian distribution with
+known variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>, <span class="math notranslate nohighlight">\(\theta^{(N)}\)</span> is
+<span class="math notranslate nohighlight">\(\mu_{ML}^{(N)}\)</span>, and the random variable <span class="math notranslate nohighlight">\(z\)</span> is given by:</p>
+<div class="math notranslate nohighlight">
+\[z = - \frac{\partial}{\partial \mu_{ML}} \ln p(x | \mu_{ML}, \sigma^2) =
+-\frac{1}{\sigma^2} (x - \mu_{ML})\]</div>
+<p>Choosing the coefficients <span class="math notranslate nohighlight">\(a_{N-1} = \sigma^2 / N\)</span> we obtain</p>
+<div class="math notranslate nohighlight">
+\[\mu_{ML}^{(N)} = \mu_{ML}^{(N-1)} + \frac{1}{N} (x_N - \mu_{ML}^{(N-1)})\]</div>
+<p>which is exactly the sequential formula derived before.</p>
+</section>
+<section id="general-likelihood-estimation-algorithm">
+<h3>General likelihood estimation algorithm<a class="headerlink" href="#general-likelihood-estimation-algorithm" title="Link to this heading">¶</a></h3>
+<p>A general recipe for maximum likelihood with a model
+<span class="math notranslate nohighlight">\(p(x|\theta )\)</span>:</p>
+<ol class="arabic simple">
+<li><p>Write the <em>negative log-likelihood</em>
+<span class="math notranslate nohighlight">\(NLL(\theta) = -\sum_{i=1}^N \ln p(x_i|
+\theta )\)</span></p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\nabla NLL(\theta ) = 0\)</span> can be solved, use the <em>closed
+form</em>:</p>
+<ul class="simple">
+<li><p>Bernoulli: <span class="math notranslate nohighlight">\(\mu_{ML} = m/N\)</span></p></li>
+<li><p>Multinomial: <span class="math notranslate nohighlight">\(\mu_{k, ML} = m_K/N\)</span></p></li>
+<li><p>Gaussian:
+<span class="math notranslate nohighlight">\(\mu_{ML} = \bar{x},\ \sigma_{ML}^2 = \frac{1}{N} \sum_i (x_i -
+\bar{x})^2\)</span></p></li>
+</ul>
+</li>
+<li><p>Otherwise, minimise <span class="math notranslate nohighlight">\(NLL\)</span> <em>numerically</em>, with various methods
+(gradient descent, Newton, BGFS). For instance, the shape parameter
+of the Gamma distribution has no closed form.</p></li>
+</ol>
+</section>
+<section id="example-unknown-mean">
+<h3>Example: unknown mean<a class="headerlink" href="#example-unknown-mean" title="Link to this heading">¶</a></h3>
+<p>Assume <span class="math notranslate nohighlight">\(\sigma^2\)</span> is known, we consider the task of inferring the
+mean <span class="math notranslate nohighlight">\(\mu\)</span> given a set of <span class="math notranslate nohighlight">\(N\)</span> i.i.d. observations
+<span class="math notranslate nohighlight">\(x = \{ x_1, ..., x_N \}\)</span>. The likelihood function is:</p>
+<div class="math notranslate nohighlight">
+\[p(x|\mu ) = \prod_{i=1}^N p(x_1 | \mu ) = \frac{1}{(2\pi \sigma^2)^{N/2}}
+exp(-\frac{1}{2\sigma^2} \sum_{i=1}^N (x_i - \mu )^2)\]</div>
+<p>This is a Gaussian shape as a function of <span class="math notranslate nohighlight">\(\mu\)</span> (but not a
+distribution over <span class="math notranslate nohighlight">\(\mu\)</span>). The conjugate prior is therefore a
+Gaussian over <span class="math notranslate nohighlight">\(\mu\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu ) = N(\mu | \mu_0, \sigma_0^2)\]</div>
+<p>which gives the posterior <span class="math notranslate nohighlight">\(p(\mu | x ) \propto x(x | \mu ) p(x)\)</span>.</p>
+<p>By completing the square in the exponent, and with <span class="math notranslate nohighlight">\(\mu =
+\frac{1}{N}\sum_{i=0}^N x_i\)</span> we obtain:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu | x) = N(\mu | \mu_N, \sigma^2_N)\]</div>
+<p>where:</p>
+<div class="math notranslate nohighlight">
+\[\mu_N = \frac{\sigma^2}{N \sigma^2_0 + \sigma^2} \mu_0 + \frac{N \sigma_0^2}{N\sigma^2 + \sigma^2} \mu_{ML} \qquad \mu_{ML} = \frac{1}{N}\sum_{i=1}^{N}x_i \qquad \frac{1}{\sigma_N^2} = \frac{1}{\sigma_N^2} + \frac{N}{\sigma^2}\]</div>
+<p>So the posterior mean is a compromise between the prior mean
+<span class="math notranslate nohighlight">\(\mu_0\)</span> and the maximum likelihood solution <span class="math notranslate nohighlight">\(\mu_{ML}\)</span>. We
+also see that each observation increases the precision of the posterior
+by <span class="math notranslate nohighlight">\(1/\sigma^2\)</span>.</p>
+<p>The posterior after <span class="math notranslate nohighlight">\(N-1\)</span> observations become the prior when we
+observe the <span class="math notranslate nohighlight">\(N\)</span>-th value:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu | x) \propto p(\mu)p(x | \mu ) = [p(\mu)\prod_{i=1}^{N-1}p(x_i | \mu)]
+p(x_N | \mu)\]</div>
+<div class="math notranslate nohighlight">
+\[\propto N(\mu | \mu_{N-1}, \sigma_{N-1}^2)p(x_N|\mu )\]</div>
+</section>
+<section id="example-unknown-precision">
+<h3>Example: Unknown precision<a class="headerlink" href="#example-unknown-precision" title="Link to this heading">¶</a></h3>
+<p>Let us now assume that <span class="math notranslate nohighlight">\(\mu\)</span> is known, and infer the <em>precision</em>
+<span class="math notranslate nohighlight">\(\lambda =
+\frac{1}{\sigma^2}\)</span>. The likelihood function for <span class="math notranslate nohighlight">\(\lambda\)</span> is:</p>
+<div class="math notranslate nohighlight">
+\[p(x | \lambda ) = \prod_{i=1}^N N(x_i | \mu, \lambda^{-1}) \propto^{N/2} exp(-\frac{\lambda }{ 2} \sum_{i=1}^N (x_i - \mu)^2)\]</div>
+<p>As a function of <span class="math notranslate nohighlight">\(\lambda\)</span> this has the shape of a <em>gamma
+distribution</em>:</p>
+<div class="math notranslate nohighlight">
+\[Gam(\lambda | a, b) = \frac{1}{\Gamma (a)} b^a \lambda^{a-1} e^{-b\lambda}
+\qquad \mathbb{E}[ \lambda ] = \frac{a}{b} \qquad \mathbb{V}ar[\lambda] =
+\frac{a}{b^2}\]</div>
+<p>Combining a gamma prior <span class="math notranslate nohighlight">\(Gam(\lambda | a_0, b_0)\)</span> with the
+likelihood function for <span class="math notranslate nohighlight">\(\lambda\)</span> we obtain:</p>
+<div class="math notranslate nohighlight">
+\[p(\gamma | x) \propto \lambda^{a_0 - 1} \lambda^{N/2} exp (-b_0 \lambda -
+\frac{\lambda}{2} \sum_{i=1}^N (x_i - \mu)^2)\]</div>
+<p>This is again a gamma distribution, <span class="math notranslate nohighlight">\(Gam(\lambda | a_N, b_N)\)</span>
+with:</p>
+<div class="math notranslate nohighlight">
+\[a_N = a_0 + N / 2 \qquad b_N = b_0 + \frac{1}{2} \sum_{i=1}^N (x_i - \mu)^2 =
+b_0 + \frac{N}{2} \sigma_{ML}^2\]</div>
+</section>
+<section id="exercise-unknown-mean-and-precision">
+<h3>Exercise: Unknown Mean and Precision<a class="headerlink" href="#exercise-unknown-mean-and-precision" title="Link to this heading">¶</a></h3>
+<p>If both <span class="math notranslate nohighlight">\(\mu\)</span> and <span class="math notranslate nohighlight">\(\lambda\)</span> are unknown, the joint
+likelihood function is:</p>
+<div class="math notranslate nohighlight">
+\[p(x | \mu, \lambda ) = \prod_{i=1}^N
+(\frac{\lambda}{2\pi})^{1/2}exp(-\frac{\lambda}{2}(x_i - \mu)^2)\]</div>
+<div class="math notranslate nohighlight">
+\[\propto [\lambda^{1/2}exp(-\frac{\lambda \mu^2}{2})]^N exp(\lambda \mu
+\sum_{i=1}^N x_i - \frac{\lambda}{2}\sum_{i=1}^N x_i^2)\]</div>
+<p>We need a prior with the same functional dependence on <span class="math notranslate nohighlight">\(\mu\)</span> and
+<span class="math notranslate nohighlight">\(\lambda\)</span>. The <em>Gaussian-gamma</em> (or normal-gamma) distribution:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu, \lambda) = N(\mu | \mu_0, (\beta \lambda)^{-1})Gam(\lambda | a, b)\]</div>
+</section>
+<section id="multivariate-conjugate-priors">
+<h3>Multivariate Conjugate Priors<a class="headerlink" href="#multivariate-conjugate-priors" title="Link to this heading">¶</a></h3>
+<p>For a D-dimensional Gaussian <span class="math notranslate nohighlight">\(N(x | \mu, \Lambda^{-1})\)</span>:</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\mu\)</span> unknown, <span class="math notranslate nohighlight">\(\Lambda\)</span> is known: the conjugate prior
+<span class="math notranslate nohighlight">\(p(\mu)\)</span> is a Gaussian</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Lambda\)</span> is unknown, <span class="math notranslate nohighlight">\(\mu\)</span> is known: the conjugate prior
+<span class="math notranslate nohighlight">\(p(\Lambda)\)</span> is a Wishart distribution</p>
+<div class="math notranslate nohighlight">
+\[W(\Lambda | W, \nu) = B | \Lambda |^{(\nu - D - 1) / 2} exp(-\frac{1}{2}Tr(W^{-1}\Lambda))\]</div>
+<p>where <span class="math notranslate nohighlight">\(\nu\)</span> is the number of degree of freedom, <span class="math notranslate nohighlight">\(W\)</span> is a
+<span class="math notranslate nohighlight">\(D \times D\)</span> scale matrix and <span class="math notranslate nohighlight">\(B\)</span> a normalisation
+constant.</p>
+</li>
+<li><p><span class="math notranslate nohighlight">\(\mu\)</span> and <span class="math notranslate nohighlight">\(\Lambda\)</span> both unknown: the conjugate prior is
+the Gaussian-Wishart distribution:</p>
+<div class="math notranslate nohighlight">
+\[p(\mu, \Lambda | \mu_0, \beta, W, \nu) = N(\mu | \mu_0, (\beta \Lambda)^{-1}) W(\Lambda | W, \nu)\]</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="students-t-distribution">
+<h2>Student’s t-Distribution<a class="headerlink" href="#students-t-distribution" title="Link to this heading">¶</a></h2>
+<p>If we have a univariate Gaussian <span class="math notranslate nohighlight">\(N(x | \mu, \tau^{-1})\)</span> together
+with a gamma prior <span class="math notranslate nohighlight">\(Gam(\tau | a, b)\)</span> over its precision, and we
+integrate out the precision, we obtain the marginal distribution of
+<span class="math notranslate nohighlight">\(x\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[p(x | \mu, a, b) = \int_{0}^{\infty } N(x | \mu, \tau^{-1}) Gam(\tau | a, b)
+d\tau =\]</div>
+<div class="math notranslate nohighlight">
+\[= \frac{\Gamma(\frac{\nu + 1}{2})}{\sqrt{\pi \nu} \Gamma (\frac{\nu}{2})}
+\sqrt{\lambda}[ 1 + \frac{\lambda (x - \mu)^2}{\nu} ]^{-\frac{\nu + 1}{2}} =
+St(x | \mu, \lambda, \nu)\]</div>
+<p>where <span class="math notranslate nohighlight">\(\nu = 2a\)</span> (the <em>degrees of freedom</em>) and
+<span class="math notranslate nohighlight">\(\lambda = a / b\)</span> (the precision of the t-distribution). This is
+essentially an infinite mixture of Gaussians with the same mean and
+different precisions. For <span class="math notranslate nohighlight">\(\nu = 1\)</span> it is the <em>Cauchy</em>
+distribution; for <span class="math notranslate nohighlight">\(\nu \rightarrow \infty\)</span> it becomes
+<span class="math notranslate nohighlight">\(N(x | \mu, \lambda^{-1})\)</span></p>
+<p>Informally, with the t-Distribution we handle better the outliers: they
+do not affect dramatically the variance. For a small sample size, the
+tails are heavier meaning that there is more uncertainty: estimation
+introduces uncertainty (!!!). As the sample size increases, the
+t-Distribution converges to a Normal distribution.</p>
+<p>If you know the standard deviation, use the Gaussian. If you are
+estimating the standard deviation, use the Student’s T distribution,
+unless your sample size if more than 30.</p>
+<section id="estimating-the-paramiters-of-a-t-distribution">
+<h3>Estimating the paramiters of a t-Distribution<a class="headerlink" href="#estimating-the-paramiters-of-a-t-distribution" title="Link to this heading">¶</a></h3>
+<p>We are now interested in estimating the parameters of a t-Distribution.
+There is <em>no closed form</em>. Setting the derivatives of the log-likelihood
+to zero gives:</p>
+<div class="math notranslate nohighlight">
+\[\mu = \frac{\sum_i w_i x_i}{\sum_i w_i}\]</div>
+<div class="math notranslate nohighlight">
+\[\lambda^{-1} = \frac{1}{N} \sum_i w_i (x_i - \mu )^2\]</div>
+<p>with: <span class="math notranslate nohighlight">\(w_i = \frac{\nu + 1}{\nu + \lambda (x_i - \mu )^2}\)</span>. But
+the weights <span class="math notranslate nohighlight">\(w_i\)</span> depend on <span class="math notranslate nohighlight">\(\mu\)</span> and <span class="math notranslate nohighlight">\(\lambda\)</span>
+themselves.</p>
+<p>Iteratively reweithted estimation, for fixed <span class="math notranslate nohighlight">\(\nu\)</span>:</p>
+<ol class="arabic simple">
+<li><p>Start from <span class="math notranslate nohighlight">\(\mu = median(x)\)</span> and <span class="math notranslate nohighlight">\(\lambda^{-1} =\)</span> sample
+variance</p></li>
+<li><p>Compute the weights <span class="math notranslate nohighlight">\(w_i\)</span>, then update <span class="math notranslate nohighlight">\(\mu\)</span> (weighted
+mean) and <span class="math notranslate nohighlight">\(\lambda^{-1}\)</span>; repeat until convergence</p></li>
+</ol>
+<p>The D-dimensional case is:</p>
+<div class="math notranslate nohighlight">
+\[St(x | \mu, \Lambda , \nu) = \frac{\Gamma(D/2 + \nu / 2)}{\Gamma(\nu / 2)}
+\frac{|\Lambda |^{1/2}}{(\pi \nu)^{D/2}} [1 + \frac{\Delta^2}{\nu}]^{-D/2 - \nu
+/2}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Delta^2 = (x - \mu)^T \Lambda (x-\mu)\)</span> is the squared
+Mahalanobis distance.</p>
+<p>Properties:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbb{E}[x] = \mu\)</span>, if <span class="math notranslate nohighlight">\(\nu &gt; 1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbb{C}ov[c] = \frac{\nu}{\nu - 2} \Lambda^{-1}\)</span>, if
+<span class="math notranslate nohighlight">\(\nu &gt; 2\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(mode[x] = \mu\)</span></p></li>
+</ul>
+</section>
+</section>
+<section id="beyond-the-gaussian">
+<h2>Beyond the Gaussian<a class="headerlink" href="#beyond-the-gaussian" title="Link to this heading">¶</a></h2>
+<section id="periodic-variables">
+<h3>Periodic variables<a class="headerlink" href="#periodic-variables" title="Link to this heading">¶</a></h3>
+<p>Sometimes we need to model data with a periodic behaviour, such as when
+days and hours are variables in the problem. Such quantities are
+naturally represented by <em>angular</em> (polar) coordinates
+<span class="math notranslate nohighlight">\(0 \le \theta &lt; 2\pi\)</span>. Consider the problem of evaluating the mean
+of a set of observations <span class="math notranslate nohighlight">\(D = \{\theta_1, ..., \theta_N\}\)</span>
+(measured in radians). The simple average
+<span class="math notranslate nohighlight">\(\frac{1}{N}\sum_{i=1}^N \theta_i\)</span> is strongly coordinate
+dependent so it does not work.</p>
+<p>Each <span class="math notranslate nohighlight">\(\theta_i\)</span> can be represented as a point on the unit circle,
+i.e. a two-dimensional unit vector:</p>
+<div class="math notranslate nohighlight">
+\[x_i = (\cos \theta_i, \sin \theta_i )\]</div>
+<p>and we can compute the mean as
+<span class="math notranslate nohighlight">\(\bar{x} = \frac{1}{N} \sum_{i=1}^N x_i\)</span>.</p>
+<p>Writing
+<span class="math notranslate nohighlight">\(\bar{x} = (\bar{r} \cos \bar{\theta}, \bar{r} \sin \bar{\theta})\)</span>
+we have:</p>
+<div class="math notranslate nohighlight">
+\[\bar{r} \cos \bar{\theta} = \frac{1}{N} \sum_{i=1}^N \cos \theta_i \qquad
+\bar{r} \sin \bar{\theta} = \frac{1}{N} \sum_{i=1}^N \sin \theta_i\]</div>
+<p>Since <span class="math notranslate nohighlight">\(\tan \theta = \frac{\sin \theta}{\cos \theta}\)</span>, we obtain:</p>
+<div class="math notranslate nohighlight">
+\[\bar{\theta} = tan^{-1} \{ \frac{\sum_{i=1}^N \sin \theta_i}{\sum_{i=1}^N \cos
+\theta_i} \}\]</div>
+<p>which does not depend on the choice of origin.</p>
+</section>
+<section id="von-mises-distribution">
+<h3>Von Mises Distribution<a class="headerlink" href="#von-mises-distribution" title="Link to this heading">¶</a></h3>
+<p>The <em>von Mises distribution</em> is the periodic generalisation of the
+Gaussian distribution. By convention, we consider distributions
+<span class="math notranslate nohighlight">\(p(\theta)\)</span> with period <span class="math notranslate nohighlight">\(2\pi\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\forall \theta: p(\theta) \ge 0, \qquad \int_0^{2\pi} p(\theta) d\theta = 1
+\qquad \forall \theta: p(\theta) = p(\theta + 2\pi)\]</div>
+<p>Consider a Gaussian distribution over two variables
+<span class="math notranslate nohighlight">\(x = (x_1, x_2)\)</span> with mean <span class="math notranslate nohighlight">\(\mu = (\mu_1, \mu_2)\)</span> and
+covariance matrix <span class="math notranslate nohighlight">\(\Sigma = \sigma^2 I\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[p(x_1, x_2) = \frac{1}{2\pi \sigma^2} exp(-\frac{(x_1 - \mu_1)^2 + (x_2 -
+\mu_2)^2}{2 \sigma^2})\]</div>
+<p>Transform from Cartesian coordinates <span class="math notranslate nohighlight">\((x_1, x_2)\)</span> to polar
+coordinates <span class="math notranslate nohighlight">\((r,
+\theta )\)</span>, and similarly for the mean:</p>
+<div class="math notranslate nohighlight">
+\[x_1 = r \cos \theta,\qquad x_2 = r \sin \theta \qquad \mu_1 = t_0 \cos
+\theta_0 \qquad \mu_2 = r_0 \sin \theta_0\]</div>
+<p>Conditioning on the unit circle <span class="math notranslate nohighlight">\((r=1)\)</span>, the exponent of the
+Gaussian becomes:</p>
+<div class="math notranslate nohighlight">
+\[-\frac{1}{2\sigma^2} \{ (\cos \theta - r_0 \cos \theta_0)^2 + (\sin \theta -
+r_0 \sin \theta_0)^2 \}\]</div>
+<div class="math notranslate nohighlight">
+\[ = -\frac{1}{2\sigma^2} \{1 + r_0^2 - 2r_0 \cos \theta
+\cos \theta_0 - 2 r_0 \sin \theta \sin \theta_0\}\]</div>
+<div class="math notranslate nohighlight">
+\[= \frac{r_0}{\sigma_2} \cos(\theta - \theta_0) + const\]</div>
+<p>Defining <span class="math notranslate nohighlight">\(m = r_0 / \sigma^2\)</span>, the <em>von Mises distribution</em>, or
+<em>circular normal</em>, is:</p>
+<div class="math notranslate nohighlight">
+\[p(\theta | \theta_0, m) = \frac{1}{2 \pi I_0 (m)} exp(m \cos (\theta -
+\theta_0))\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\theta_0\)</span> is the mean of the distribution</p></li>
+<li><p><span class="math notranslate nohighlight">\(m\)</span> is the <em>concentration parameter</em> (the analogue of the
+inverse variance of a Gaussian)</p></li>
+<li><p><span class="math notranslate nohighlight">\(I_0(m)\)</span> is the zeroth-order modified Bessel function of the
+first kind</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[I_0(m) = \frac{1}{2\pi} \int_0^{2\pi} exp(m \cos \theta) d\theta\]</div>
+<p>The log likelihood function is:</p>
+<div class="math notranslate nohighlight">
+\[\ln p(D | \theta_0, m) = -N \ln (2\pi) - N \ln I_0(m) + m\sum_{i=1}^N \cos
+(\theta_i - \theta_0)\]</div>
+<p>Setting the derivative with respect to <span class="math notranslate nohighlight">\(\theta_0\)</span> equal to zero
+gives:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^N \sin (\theta_i - \theta_0) = 0\]</div>
+<p>Using <span class="math notranslate nohighlight">\(sin(\alpha - \beta) = \sin \alpha \cos \beta \sin \beta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^N \sin(\theta_i - \theta_0) = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow \sum_{i=1}^N (\cos \theta_0 \sin \theta_i - \cos \theta_i \sin
+\theta_0) = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow \cos \theta_0 (\sum_{i=1}^N \sin \theta_i) = \sin \theta_0
+(\sum_{i=1}^N \cos \theta_i)\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow \theta_0^{ML} = \tan^{-1} \{ \frac{\sum_i \sin \theta_i}{\sum_i \cos
+\theta_i} \}\]</div>
+<p>Which is the same result as the mean of the observations viewed as unit
+vectors.</p>
+<p>Maximising with respect to <span class="math notranslate nohighlight">\(m\)</span>, and using
+<span class="math notranslate nohighlight">\(I_0'(m) = I_1(m)\)</span>, we obtain:</p>
+<div class="math notranslate nohighlight">
+\[A(m_{ML}) = \frac{1}{N} \sum_{i=1}^N \cos (\theta_i - \theta_0^{ML})\]</div>
+<p>where <span class="math notranslate nohighlight">\(A(m) = \frac{I_1 (m)}{I_0 (m)}\)</span>. The right-hand side can be
+written as:</p>
+<div class="math notranslate nohighlight">
+\[A(m_{ML}) = (\frac{1}{N}\sum_{i=1}^N \cos \theta_i) \cos \theta_0^{ML} +
+(\frac{1}{N} \sum_{i=1}^N \sin \theta_i) \sin \theta_0^{ML}\]</div>
+<p>The function <span class="math notranslate nohighlight">\(A(m)\)</span> can be inverted numerically to obtain
+<span class="math notranslate nohighlight">\(m_{ML}\)</span>.</p>
+</section>
+<section id="mixtures-of-gaussians">
+<h3>Mixtures of Gaussians<a class="headerlink" href="#mixtures-of-gaussians" title="Link to this heading">¶</a></h3>
+<p>A single Gaussian cannot capture <em>moltimodal</em> data. A linear
+superposition of <span class="math notranslate nohighlight">\(K\)</span> Gaussians can:</p>
+<div class="math notranslate nohighlight">
+\[p(x) = \sum_{k=1}^K \pi_k N(x | \mu_k, \Sigma_k)\]</div>
+<p>where the <em>mixing coefficients</em> satisfy <span class="math notranslate nohighlight">\(0 \le \pi_k \le 1\)</span> and
+<span class="math notranslate nohighlight">\(\sum_k \pi_k =
+1\)</span>.</p>
+<p>We do not have a closed form, but we can use some iterative algorithms
+(<em>EM algorithm</em>). For example, if we have 1000 response times of a web
+service behind a cache, were most requests are hits (fast) and the
+others are misses (slow), we can model this with a mixture of gaussians.</p>
+<p>A problem that arises is to decide which gaussian component produced a
+certain event. To work this out, think of a hidden choice <span class="math notranslate nohighlight">\(k\)</span> with
+prior <span class="math notranslate nohighlight">\(p(k) = \pi_k\)</span>. By bayes’ theorem, the posterior of compenet
+<span class="math notranslate nohighlight">\(k\)</span> given <span class="math notranslate nohighlight">\(x\)</span> is its responsibility:</p>
+<div class="math notranslate nohighlight">
+\[\gamma_k (x) = p(k | x) = \frac{\pi_k N(x | \mu_k, \sigma^2_k)}{\sum_{j=1}^K
+\pi_j N(x | \mu_j, sigma^2_j)}\]</div>
+<p>The log-likelihood is:</p>
+<div class="math notranslate nohighlight">
+\[\ln p(x | \pi, \mu, \sigma) = \sum_{n=1}^N \ln \sum_{k=1}^K \pi_K N(x_n |
+\mu_k, \sigma^2_k)\]</div>
+<p>but this has no closed form. But if we knew the responsibilities
+<span class="math notranslate nohighlight">\(\gamma_{nk} =
+\gamma_k (x_n)\)</span>, each component would be a weighted Gaussian NL problem.
+The Expectation-Maximization (EM) algorithm would look like this:</p>
+<ol class="arabic simple">
+<li><p>E-step: compute <span class="math notranslate nohighlight">\(\gamma_{nk}\)</span> with the current parameteres</p></li>
+<li><p>M-step: with <span class="math notranslate nohighlight">\(N_k = \sum_n \gamma_{nk}\)</span> (the effective number
+of points of component <span class="math notranslate nohighlight">\(k\)</span>)</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\pi_k = \frac{N_k}{N} \qquad \mu_k = \frac{1}{N_k} \sum_n \gamma_{nk} x_n
+\qquad \sigma^2_k = \frac{1}{N_k} \sum_n \gamma_{nk} (x_n - \mu_k)^2\]</div>
+<ol class="arabic simple" start="3">
+<li><p>Repeat until the log-likelihood stops increasing (as for the
+t-distribution weight)</p></li>
+</ol>
+<p>The maximum likelihood always grows with <span class="math notranslate nohighlight">\(K\)</span> (a mixture with
+<span class="math notranslate nohighlight">\(K\)</span> components can mimic one with <span class="math notranslate nohighlight">\(K-1\)</span>). For this reason,
+we need to penalise the number of parameters <span class="math notranslate nohighlight">\(P(3K - 1\ in\ 1D)\)</span>
+such that the lowest value wins.</p>
+<div class="math notranslate nohighlight">
+\[BIC = -2\ln p(x | \theta_{ML}) + P \ln N\]</div>
+</section>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="probability-theory.html" title="previous chapter">Probability Theory</a></li>
+      <li>Next: <a href="bayesian-curve-fitting.html" title="next chapter">Bayesian curve fitting</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/probability-distributions.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

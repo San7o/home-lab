@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Bayesian curve fitting &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Optimization" href="optimization.html" />
+    <link rel="prev" title="Probability distributions" href="probability-distributions.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="bayesian-curve-fitting">
+<h1>Bayesian curve fitting<a class="headerlink" href="#bayesian-curve-fitting" title="Link to this heading">¶</a></h1>
+<p>The goal in the curve fitting problem is to be able to make predictions
+for the target variable <span class="math notranslate nohighlight">\(t\)</span> given some new value of the input
+variable <span class="math notranslate nohighlight">\(x\)</span> on the basis of a set of training data comprising
+<span class="math notranslate nohighlight">\(N\)</span> input values <span class="math notranslate nohighlight">\(X = (x_1, ..., x_N)^T\)</span> and their
+corresponding target values <span class="math notranslate nohighlight">\(T = (t_1, ..., t_N)\)</span> (the dataset
+<span class="math notranslate nohighlight">\(D\)</span>).</p>
+<p>Suppose we model a curve using a linear combination of basis functions
+<span class="math notranslate nohighlight">\(\phi (x)
+= (\phi_0(x), \phi_1(x), ..., \phi_{M-1}(x))^T\)</span> where
+<span class="math notranslate nohighlight">\(\phi_i(x) = x^i\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[y(x, W) = W^T\phi(x)\]</div>
+<p>We can express our uncertainty over the value of the target variable
+using a probability distribution; for this purpose, we shall assume
+that, given the value of <span class="math notranslate nohighlight">\(x\)</span>, the corresponding value of <span class="math notranslate nohighlight">\(t\)</span>
+has a Gaussian distribution with a mean equal to the value
+<span class="math notranslate nohighlight">\(y(x, W)\)</span> of the polynomial curve. Thus we have:</p>
+<div class="math notranslate nohighlight">
+\[p(t | x, W, \beta) = N(t | y(x, W), \beta^{-1})\]</div>
+<div class="math notranslate nohighlight">
+\[p(T | X, W, \beta) = \prod_{n=1}^N N(t_n | y(x_n, W), \beta^{-1})\]</div>
+<p>where we have defined a precision parameter <span class="math notranslate nohighlight">\(\beta\)</span> corresponding
+to the inverse variance of the distribution.</p>
+<p>To estimate <span class="math notranslate nohighlight">\(W^*\)</span>, the frequentist approach would be to maximise
+the log likelihood by calculating the gradient of <span class="math notranslate nohighlight">\(y(x, W)\)</span> and
+setting it to 0.</p>
+<div class="math notranslate nohighlight">
+\[\ln p(T | X, W, \beta) = -\frac{\beta}{2} \sum_{n=1}^N \{ y(x_n, W) -t_n \}^2
++ \frac{N}{2}\ln \beta - \frac{N}{2} \ln (2\pi)\]</div>
+<p>Instead, let us consider a Bayesian approach and introduce a prior
+distribution <span class="math notranslate nohighlight">\(p(w)\)</span> on the parameter <span class="math notranslate nohighlight">\(w\)</span></p>
+<div class="math notranslate nohighlight">
+\[p(W | \alpha) = N(W | 0, \alpha^{-1} I) =
+(\frac{\alpha}{2\pi}^{(M+1)/2})e^{-\frac{\alpha}{2}W^TW}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha\)</span> is the precision of the distribution, and
+<span class="math notranslate nohighlight">\(M+1\)</span> is the total number of elements in the vector <span class="math notranslate nohighlight">\(w\)</span> for
+a <span class="math notranslate nohighlight">\(M^{th}\)</span> order polynomial.</p>
+<p>Using Bayes’ theorem, the posterior distribution for <span class="math notranslate nohighlight">\(W\)</span> is
+proportional to the product of the prior distribution and the likelihood
+function:</p>
+<div class="math notranslate nohighlight">
+\[p(W | X, T, \alpha, \beta) \propto p(T | X, W, \beta) p(W | \alpha)\]</div>
+<p>We can now determine <span class="math notranslate nohighlight">\(W\)</span> by finding the most probable value of
+<span class="math notranslate nohighlight">\(W\)</span> given the data, in other words by maximizing the posterior
+distribution. This technique is called <em>maximum posterior</em>, or simply
+<span class="math notranslate nohighlight">\(MAP\)</span>. Taking the negative logarithm of the posterior and
+combining it with the prior and the log likelihood we find that the
+maximum of the posterior is given by the minimum of:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\beta}{2}\sum_{n=1}^N\{ y(x_n, W) - t_n \}^2 + \frac{\alpha}{2}W^T W\]</div>
+<p>We can interpret the term on the right as a regularizing factor of the
+form <span class="math notranslate nohighlight">\(\lambda ||W||^2\)</span> with <span class="math notranslate nohighlight">\(\lambda = \frac{\alpha}{\beta}\)</span>
+which is used to discourage big values of <span class="math notranslate nohighlight">\(w_i\)</span>.</p>
+<p>Although we have included a prior distribution <span class="math notranslate nohighlight">\(p(W | \alpha)\)</span>, we
+still need to make a point estimate of <span class="math notranslate nohighlight">\(W\)</span> for a full Bayesian
+treatment. This consists of a consistent application of the sum and
+product rules of probability, which allow the predictive distribution to
+be written in the form (using both rules):</p>
+<div class="math notranslate nohighlight">
+\[p(t | x, X, T) = \int p(t | x, W) p(W | X, T) dw\]</div>
+<p>Where we assume Gaussian noise and a Gaussian prior over weights as seen
+before:</p>
+<div class="math notranslate nohighlight">
+\[p(t | x, W, \beta) = N(t | y(x, W), \beta^{-1}),\qquad p(W|\alpha ) = N(W | 0,
+\alpha^{-1} I)\]</div>
+<p>Because both are Gaussian, the posterior <span class="math notranslate nohighlight">\(p(w | X, T)\)</span> is also
+Gaussian, and can be computed in closed form using Bayes’ theorem for
+Gaussian variables. We apply the sum and product rules of probability to
+find the predictive distribution:</p>
+<div class="math notranslate nohighlight">
+\[p(t | x, X, T) = \int p(t | x, W) p(W | X, T) dw = N(t | m(x), s^2(x))\]</div>
+<p>where the predictive mean and variance are given by</p>
+<div class="math notranslate nohighlight">
+\[m(x) = \beta \phi(x)^T S \sum_{n=1}^N \phi(x_n)t_n\]</div>
+<div class="math notranslate nohighlight">
+\[s^2(x) = \beta^{-1} + \phi(x)^T S \phi(x)\]</div>
+<p>Where <span class="math notranslate nohighlight">\(\phi(x)\)</span> is a vector with elements <span class="math notranslate nohighlight">\(\phi_i(x) = x^i\)</span>
+for <span class="math notranslate nohighlight">\(i = 0, ..., M\)</span>, and the matrix <span class="math notranslate nohighlight">\(S\)</span> is given by:</p>
+<div class="math notranslate nohighlight">
+\[S^{-1} = \alpha I + \beta \sum_{n=1}^N \phi(x_n)\phi(x)^T\]</div>
+<p>We are now interested in computing the posterior and the predictive
+distribution. With the polynomial features
+<span class="math notranslate nohighlight">\(\phi (x) = (1, x, ..., x^M)^T\)</span> and the design matrix <span class="math notranslate nohighlight">\(\Phi\)</span>
+whose rows are <span class="math notranslate nohighlight">\(\phi (x_n)^T\)</span>, Bayes’ theorem for Gaussian
+variables gives:</p>
+<div class="math notranslate nohighlight">
+\[p(w | X, T) = N(w | m_N, S_N) \qquad S_N^{-1} = \alpha I + \beta \Phi^T \Phi
+\qquad m_N = \beta S_N \Phi^T t\]</div>
+<p>where <span class="math notranslate nohighlight">\(m_N = (\frac{\alpha}{\beta} I + \Phi^T \Phi)^{-1} \Phi^T t\)</span>
+is the <em>ridge regression</em> solution with
+<span class="math notranslate nohighlight">\(\lambda = \alpha / \beta\)</span>, meaning that the prior acts as a
+regulariser.</p>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="probability-distributions.html" title="previous chapter">Probability distributions</a></li>
+      <li>Next: <a href="optimization.html" title="next chapter">Optimization</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/bayesian-curve-fitting.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

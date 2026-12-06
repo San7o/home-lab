@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cinematica &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Electronics" href="../electronics.html" />
+    <link rel="prev" title="Introduzione" href="../algorithms.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="cinematica">
+<h1>Cinematica<a class="headerlink" href="#cinematica" title="Link to this heading">¶</a></h1>
+<p>La cinematica e’ quella branca della meccanica che studia il moto dei
+corpi ricorrendo esclusivamente alle nozioni di spazio e di tempo,
+indipendentemente dalle cause (forze) del moto stesso di cui si occupa
+invece la dinamica.</p>
+<section id="vettori">
+<h2>Vettori<a class="headerlink" href="#vettori" title="Link to this heading">¶</a></h2>
+<p>Un vettore e’ caratterizzato da:</p>
+<ul class="simple">
+<li><p>verso (“punta”)</p></li>
+<li><p>direzione (retta)</p></li>
+<li><p>lunghezza (o modulo)</p></li>
+</ul>
+<p>Operazioni tra vettori:</p>
+<ol class="arabic simple">
+<li><p><strong>Somma</strong>: <span class="math notranslate nohighlight">\(\vec{c} = \vec{a} + \vec{b}\)</span> e’ uguale alla somma
+degli elementi individuali</p>
+<ul class="simple">
+<li><p>graficamente questo so può rappresentare con il metodo del
+parallelogramma o il metodo del punta-coda</p></li>
+</ul>
+</li>
+<li><p><strong>Prodotto</strong>: <span class="math notranslate nohighlight">\(\vec{w}=c\vec{v}\)</span> e’ uguale al prodotto di tutti
+gli elementi di v</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(|v^2|=\sum_{i=0}^{N} v_i^2\)</span></p></li>
+</ul>
+</li>
+<li><p><strong>Sottrazione</strong>:
+<span class="math notranslate nohighlight">\(\vec{d}=\vec{a}-\vec{b} = \vec{a} + -1 * \vec{b}\)</span></p></li>
+<li><p><strong>Prodotto scalare</strong>: <span class="math notranslate nohighlight">\(s = \vec{a} * \vec{b}\)</span></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\vec{a} * \vec{b} = cos(\theta) |\vec{a}| |\vec{b}|\)</span></p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="moto-rettilineo-uniforme">
+<h2>Moto rettilineo uniforme<a class="headerlink" href="#moto-rettilineo-uniforme" title="Link to this heading">¶</a></h2>
+<p>La legge oraria del moto uniforme, ossia lo spazio in funzione del
+tempo, ha accelerazione nulla ed e’ la seguente:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v}(t-t_0)\]</div>
+</section>
+<section id="moto-rettilineo-uniformemente-accelerato">
+<h2>Moto rettilineo uniformemente accelerato<a class="headerlink" href="#moto-rettilineo-uniformemente-accelerato" title="Link to this heading">¶</a></h2>
+<p>Nel moto rettilineo uniformemente accelerato, l’accelerazione non e’
+nulla, bensi’ costante. La funzione della velocità e dello spazio sono
+le seguenti:</p>
+<div class="math notranslate nohighlight">
+\[(1)\ \vec v(t) = \vec{v_i} + a\Delta t\]</div>
+<div class="math notranslate nohighlight">
+\[(2)\ \vec{X}(t) = \vec{X_i} + \vec{v_i}\Delta t + \frac{1}{2}a\Delta t^2\]</div>
+<section id="equazione-della-velocita">
+<h3>Equazione della velocità<a class="headerlink" href="#equazione-della-velocita" title="Link to this heading">¶</a></h3>
+<p>Sappiamo che, per definizione:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a} = \lim_{\Delta t \to 0} \frac{\Delta \vec{v}}{\Delta t} = \frac{d\vec{v}}{dt}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{a}\ dt = d\vec{v}\]</div>
+<p>Integriamo ora a destra e a sinistra:</p>
+<div class="math notranslate nohighlight">
+\[\int_{t_i}^{t_f} a\ dt = \int_{t_i}^{t_f} d\vec{v}\]</div>
+<p>Per la proprietà fondamentale degli integrali, l’integrale di <span class="math notranslate nohighlight">\(dt\)</span>
+è proprio <span class="math notranslate nohighlight">\(\Delta t\)</span>. Lo stesso discorso vale per delta v:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a} \Delta t = \Delta \vec{v}\]</div>
+<p>Dunque</p>
+<div class="math notranslate nohighlight">
+\[\vec{v_f} = \vec{v_i} + a\Delta t\]</div>
+</section>
+<section id="equazione-dello-spazio">
+<h3>Equazione dello spazio<a class="headerlink" href="#equazione-dello-spazio" title="Link to this heading">¶</a></h3>
+<p>Per il moto rettilineo uniforme, vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v}\Delta t\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v} \int_{0}^{t_f} dt\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \int_{0}^{t_f}\vec{v}dt\]</div>
+<p>Sostituisco <span class="math notranslate nohighlight">\(v\)</span> con quanto risultato precedentemente:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \int_{0}^{t_f} (\vec{v_i} +a \Delta t) dt\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \int_{0}^{t_f}\vec{v_i} dt + \int_{0}^{t_f} a\Delta t dt\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v_i}\Delta t + \frac{1}{2}a\Delta t^2\]</div>
+<p>Alternativamente, si puo’ vedere lo spazio come la somma di tanti
+piccoli spazi <span class="math notranslate nohighlight">\(S=\int dS\)</span>, dove ogni differenza di spazio e’ data
+da <span class="math notranslate nohighlight">\(dS = v_f dt\)</span> e dalla definizione di accelerazione
+<span class="math notranslate nohighlight">\(v_f = a\Delta t + v_o\)</span>, dunque
+<span class="math notranslate nohighlight">\(S = \int (a \Delta t + v_o) dt = S_o + v_o \Delta t + \frac{1}{2}a\Delta t^2\)</span></p>
+</section>
+</section>
+<section id="moto-parabolico">
+<h2>Moto Parabolico<a class="headerlink" href="#moto-parabolico" title="Link to this heading">¶</a></h2>
+<p>Osserviamo che il moto parabolico può essere visto come l’unione di due
+moti rettilinei:</p>
+<ul class="simple">
+<li><p>sull’asse <span class="math notranslate nohighlight">\(x\)</span>, un moto rettilineo uniforme</p></li>
+<li><p>sull’asse <span class="math notranslate nohighlight">\(y\)</span>, un moto rettilineo uniformemente accelerato</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[x=v_{0x}t\]</div>
+<div class="math notranslate nohighlight">
+\[y=v_{oy}t -\frac{1}{2}gt^2\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[y = -\frac{g}{2v_{ox}^2}x^2 + \frac{v_{0y}}{v_0x}x+0\]</div>
+<p>Infatti l’equazione rappresenta proprio il moto di una parabola.</p>
+<div class="math notranslate nohighlight">
+\[y = ax^2 + bx + c\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(a\)</span> e’ sempre minore di 0</p></li>
+<li><p><span class="math notranslate nohighlight">\(b = tan(\alpha)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x_{max}\)</span> si ottiene ponendo la derivata dello spazio a 0</p></li>
+<li><p>la gittata si ottiene ponendo <span class="math notranslate nohighlight">\(y\)</span> a 0</p></li>
+</ul>
+<p>Un’altra definizione di parabola e’ come il luogo geometrico dei punti
+equidistanti da un punto fisso, detto <em>fuoco</em> e da una retta, detta
+<em>direttrice</em>.</p>
+</section>
+<section id="moto-armonico">
+<h2>Moto armonico<a class="headerlink" href="#moto-armonico" title="Link to this heading">¶</a></h2>
+<p>La funzione oraria del moto armonico e’ sa seguente:</p>
+<div class="math notranslate nohighlight">
+\[X(t) = A sin(\omega t + \phi)\]</div>
+<p>Dove chiamiamo:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A\)</span>: ampiezza di oscillazione</p></li>
+<li><p><span class="math notranslate nohighlight">\(w\)</span>: pulsazione</p></li>
+<li><p><span class="math notranslate nohighlight">\(\phi\)</span>: fase</p></li>
+</ul>
+<p>La <span class="math notranslate nohighlight">\(\phi\)</span> rappresenta la traslazione dallo 0 sull’asse del tempo.
+Osservando l’analisi dimensionale, vale che <span class="math notranslate nohighlight">\(A\)</span> e’ una lunghezza e
+<span class="math notranslate nohighlight">\(wt\)</span> e’ una quantità non dimensionale. Di conseguenza omega delve
+essere <span class="math notranslate nohighlight">\(|\frac{1}{t}|\)</span> scritto anche <span class="math notranslate nohighlight">\(T^{-1}\)</span>. Nella
+prossima sezione mostreremo che vale <span class="math notranslate nohighlight">\(\omega T = 2 \pi\)</span> dunque
+omega si può misurare anche in <span class="math notranslate nohighlight">\(\frac{rad}{s}\)</span>.</p>
+<section id="periodo-del-moto-armonico">
+<h3>Periodo del moto armonico<a class="headerlink" href="#periodo-del-moto-armonico" title="Link to this heading">¶</a></h3>
+<p>Una funzione f(x) si dice periodica con periodo T se</p>
+<div class="math notranslate nohighlight">
+\[f(x+T) = f(x)\ \forall x \in D_f\]</div>
+<p>Ci chiediamo ora per quale <span class="math notranslate nohighlight">\(T\)</span> vale la seguente espressione:</p>
+<div class="math notranslate nohighlight">
+\[sin(\omega t + \phi) =?\ sin(\omega (T+t) +\phi)\]</div>
+<p>Assumiamo la fase nulla. Deve valere che</p>
+<div class="math notranslate nohighlight">
+\[sin(\omega (T+t)) = sin(\omega t + 2 \pi)\]</div>
+<p>Questo si verifica se</p>
+<div class="math notranslate nohighlight">
+\[\omega (T+t) = \omega t +2\pi\]</div>
+<div class="math notranslate nohighlight">
+\[\omega T = 2 \pi\]</div>
+<div class="math notranslate nohighlight">
+\[T = \frac{2 \pi}{\omega}\]</div>
+</section>
+<section id="velocita-e-accelerazione-del-moto-armonico">
+<h3>Velocità e accelerazione del moto armonico<a class="headerlink" href="#velocita-e-accelerazione-del-moto-armonico" title="Link to this heading">¶</a></h3>
+<p>Possiamo derivare lo spazio per ottenere l’equazione della velocità:</p>
+<div class="math notranslate nohighlight">
+\[v(t) = \omega A cos(\omega T + \phi)\]</div>
+<p>E deriviamo ulteriormente per ottenere l’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[a(r)= -w^2 A cos(\omega T + \phi)\]</div>
+<p>Possiamo fare delle altre osservazioni, per esempio che il punto di
+velocità massima e’ quando l’equazione dello spazio tocca lo zero,
+questo perché quando il seno e’ 0, il suo coseno e’ 1. L’accelerazione
+e’ specchiata rispetto all’asse x allo spazio.</p>
+</section>
+<section id="equazione-differenziale-del-moto-armonico">
+<h3>Equazione differenziale del moto armonico<a class="headerlink" href="#equazione-differenziale-del-moto-armonico" title="Link to this heading">¶</a></h3>
+<p>Osserviamo che l’equazione del moto armonico vista in precedenza e’ la
+soluzione dell’equazione differenziale:</p>
+<div class="math notranslate nohighlight">
+\[\theta (t)'' + \omega^2\theta (t)= 0\]</div>
+<p>Infatti questa e’ un’equazione differenziale lineare di secondo ordine,
+e ha come soluzione:</p>
+<div class="math notranslate nohighlight">
+\[\theta (t) = Asin(\omega t)+Bcos(\omega t)\]</div>
+<p>Questa osservazione ci e’ molto utile per trovare <span class="math notranslate nohighlight">\(w\)</span> sia nel moto
+del pendolo che nel moto della molla.</p>
+</section>
+</section>
+<section id="moto-circolare">
+<h2>Moto circolare<a class="headerlink" href="#moto-circolare" title="Link to this heading">¶</a></h2>
+<p>Un caso di moto armonico e’ il moto circolare, dove entrambe le
+direzioni <span class="math notranslate nohighlight">\(x\)</span> ed <span class="math notranslate nohighlight">\(y\)</span> seguono il moto armonico.</p>
+<section id="coordinate-polari">
+<h3>Coordinate polari<a class="headerlink" href="#coordinate-polari" title="Link to this heading">¶</a></h3>
+<p>In un <strong>moto circolare</strong>, e’ utile identificare un punto nello spazio in
+funzione del raggio <span class="math notranslate nohighlight">\(\rho\)</span> e dell’angolo <span class="math notranslate nohighlight">\(\phi\)</span></p>
+<div class="math notranslate nohighlight">
+\[(x, y) \rightarrow (\rho, \phi)\]</div>
+<p>Dati <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(\rho, \phi) = (\sqrt{x^2 + y^2},\ atan(\frac{y}{x}))\]</div>
+<p>Dati <span class="math notranslate nohighlight">\(\rho\)</span> e <span class="math notranslate nohighlight">\(\phi\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(x, y) = (\rho\ cos(\phi), \rho \ sin(\phi))\]</div>
+<p>per casa: calcolare velocità e accelerazione.</p>
+</section>
+<section id="accelerazione-nel-moto-circolare">
+<h3>Accelerazione nel moto circolare<a class="headerlink" href="#accelerazione-nel-moto-circolare" title="Link to this heading">¶</a></h3>
+<p>La velocità, per definizione, e’ sempre <strong>tangente alla traiettoria</strong>,
+infatti descrive la direzione dello spostamento nel prossimo istante.</p>
+<div class="math notranslate nohighlight">
+\[\frac{v_y}{v_x} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}}=\frac{dy}{dx} = y'(x)\]</div>
+<p>Sia <span class="math notranslate nohighlight">\(\hat{u}_t\)</span> il versore della tangente, posso scrivere:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = |\vec{v}| \hat{u}_t\]</div>
+<p>Allo stesso modo l’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a} = \frac{d\vec{v}}{dt} = \frac{d}{dt}(|\vec{v}|\hat{u}_t)=\frac{d|\vec{v}|}{dt}\hat{u}_t + |\vec{v}|\frac{d\vec{u}_t}{dt}\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\hat{u}_t}{dt} = \frac{ \hat{u}_t' - \hat{u}_t}{dt}=\frac{d\phi}{dt}\hat{u}_{normale}\]</div>
+<p>infatti, la differenza infinitesima tra le tangenti di due velocità
+vicine nel tempo, sara’ il vettore perpendicolare alla velocità (per la
+regola dei parallelogrammi) anche detto vettore <strong>normale</strong>. E’ molto
+semplice una dimostrazione grafica: osserviamo che lo spazio tra due
+angoli <span class="math notranslate nohighlight">\(\phi\)</span> molto vicini nel tempo può essere <strong>approssimato</strong>
+ad un arco di circonferenza di raggio <span class="math notranslate nohighlight">\(r\)</span> (anche se il percorso
+più in grande e’ un circuito di formula 1), <strong>usando un sistema di
+riferimento che meglio approssima la circonferenza</strong>.</p>
+<p>Usando ora la formula per calcolare l’arco di circonferenza (che viene
+approssimato qua):</p>
+<div class="math notranslate nohighlight">
+\[r\ d\phi=dS \rightarrow \frac{d\phi}{dS}=\frac{1}{r}\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\phi}{dt} = \frac{d\phi}{dS} \frac{dS}{dt} = \frac{v}{r}\]</div>
+<p>Riportando questo all’equazione dell’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a}=\frac{dv}{dt}\hat{u}_t + \frac{v^2}{r}\hat{u}_{normale}\]</div>
+<p>Dunque abbiamo 3 vettori:</p>
+<ul class="simple">
+<li><p><strong>accelerazione tangenziale</strong> <span class="math notranslate nohighlight">\(\hat{v}_t\)</span></p></li>
+<li><p><strong>accelerazione normale</strong> con verso <span class="math notranslate nohighlight">\(\hat{u}_{normale}\)</span></p></li>
+<li><p>il raggio di curvatura <span class="math notranslate nohighlight">\(r\)</span></p></li>
+</ul>
+</section>
+<section id="moto-circolare-uniforme">
+<h3>Moto Circolare Uniforme<a class="headerlink" href="#moto-circolare-uniforme" title="Link to this heading">¶</a></h3>
+<p>Un oggetto si muove lungo una circonferenza con velocità angolare
+<span class="math notranslate nohighlight">\(\omega\)</span>.</p>
+<p>Con velocità costante, l’accelerazione normale dalla formula precedente
+diventa:</p>
+<div class="math notranslate nohighlight">
+\[\hat{a}=\frac{v^2}{R}\hat{u}_n\]</div>
+<p>Con accelerazione normale e velocità costante, anche il raggio e’
+costante. Chiamiamo l’accelerazione normale come <strong>accelerazione
+centripeta</strong>. Definiamo la <strong>velocità angolare</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[\omega =^{def} \frac{d\phi}{dt} = \frac{dS}{Rdt} = \frac{v}{R}\]</div>
+<p>Da notare che questa definizione vale solo per il moto circolare
+uniforme.</p>
+<section id="velocita-e-accelerazione">
+<h4>Velocità e Accelerazione<a class="headerlink" href="#velocita-e-accelerazione" title="Link to this heading">¶</a></h4>
+<p>Sia <span class="math notranslate nohighlight">\(P\)</span> un punto nella circonferenza di raggio <span class="math notranslate nohighlight">\(R\)</span>.
+Ricordando che il moto circolare e’ la composizione di due moti
+armonici, vale a dire che possiamo scomporre il moto nelle sue
+componenti <span class="math notranslate nohighlight">\(X\)</span> e <span class="math notranslate nohighlight">\(Y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[X_p = Rcos(\alpha)\]</div>
+<div class="math notranslate nohighlight">
+\[Y_p = Rsin(\alpha)\]</div>
+<p>Inoltre, dato che l’angolo e’ dato da:</p>
+<div class="math notranslate nohighlight">
+\[\alpha = \omega t\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[X_p = Rcos(\omega t)\]</div>
+<div class="math notranslate nohighlight">
+\[Y_p = Rsin(\omega p)\]</div>
+<p>Deriviamo ora lo spazio, trovando la velocità:</p>
+<div class="math notranslate nohighlight">
+\[v_{xp} = -\omega Rsin(\omega t)\]</div>
+<div class="math notranslate nohighlight">
+\[v_{yp} = \omega Rcos(\omega t)\]</div>
+<p>Derivando ancora troviamo l’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[a_{xp} = -\omega ^2 Rcos(\omega t)\]</div>
+<div class="math notranslate nohighlight">
+\[a_{yp} = -\omega ^2Rsin(\omega t)\]</div>
+<p>Osserviamo che possiamo sostituire <span class="math notranslate nohighlight">\(R\ cos(wt)\)</span> con <span class="math notranslate nohighlight">\(X\)</span>,
+allo stesso modo <span class="math notranslate nohighlight">\(Y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[a_{xp} = -\omega ^2X_p\]</div>
+<div class="math notranslate nohighlight">
+\[a_{yp} = -\omega ^2Y_p\]</div>
+<p>Sommando ora le componenti:</p>
+<div class="math notranslate nohighlight">
+\[|\vec{a_p}| = \sqrt{a_{xp}^2 + a_{yp}^2}\]</div>
+<div class="math notranslate nohighlight">
+\[|\vec{a_p}| = \sqrt{\omega ^4 X_p^2 + \omega ^4 Y_p^2}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{a_p} = \omega ^2 \sqrt{X_p^2 + Y_p^2}\]</div>
+<p>Concludiamo che:</p>
+<div class="math notranslate nohighlight">
+\[a = \omega ^ 2R\]</div>
+<p>Questa accelerazione rappresenta l’accelerazione centripeta vista in
+precedenza, infatti le due equazioni sono equivalenti:</p>
+<div class="math notranslate nohighlight">
+\[a=\frac{v^2}{R}=\frac{(\frac{C}{T})^2}{R}=\frac{(\frac{2\pi R}{T})^2}{R}=\frac{4\pi^2 R}{T^2}=\omega^2 R\]</div>
+</section>
+</section>
+<section id="accelerazione-centrifuga">
+<h3>Accelerazione centrifuga<a class="headerlink" href="#accelerazione-centrifuga" title="Link to this heading">¶</a></h3>
+<p>Quanto discusso sull’accelerazione centripeta vale nei sistemi di
+riferimento inerziali, tuttavia se ci posizioniamo nel sistema di
+riferimento centrato nell’oggetto in movimento, osserviamo che l’oggetto
+vedrà il centro della circonferenza ruotare intorno a se. Lo stesso
+oggetto non verrà spinto verso la direzione dell’accelerazione
+centripeta perché dalla sua prospettiva e’ il mondo esterno a muoversi,
+ma sentirà una forza apparente, uguale ma opposta alla forza centripeta
+cosi’ da bilanciare le forze. Chiamiamo questa <strong>accelerazione
+centrifuga</strong>.</p>
+</section>
+</section>
+<section id="definizioni-importanti">
+<h2>Definizioni importanti<a class="headerlink" href="#definizioni-importanti" title="Link to this heading">¶</a></h2>
+<p>Definiamo:</p>
+<ul class="simple">
+<li><p>velocità tangenziale: <span class="math notranslate nohighlight">\(v = \frac{C}{T} = \frac{2\pi R}{T}\)</span></p></li>
+<li><p>velocità angolare istantanea:
+<span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{T}\ (\frac{rad}{s})\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a_c = \frac{\Delta \vec{v}}{\Delta t}\)</span></p></li>
+</ul>
+<p>Ne deriviamo che:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(v = \omega R\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a_{centripeta} = \omega ^ 2R = \frac{v^2}{R}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\vec{F}_c = m\vec{a}_c\)</span></p></li>
+<li><p>L’accelerazione centripeta è sempre rivolta verso il centro.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenvalues-and-eigenvectors.html">Eigenvalues and Eigenvectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../probability-basics.html">Probability Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lagrange-dual-function.html">The Lagrange dual Funciton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html">Introduzione</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#analisi-di-algoritmi">Analisi di algoritmi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#ordinamento">Ordinamento</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#analisi-ammortizzata">Analisi ammortizzata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#alberi">Alberi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#hashing">Hashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#grafi">Grafi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#strutture-dati-speciali">Strutture dati speciali</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#divide-et-impera">Divide et Impera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#dynamic-programming">Dynamic Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#shortest-path">Shortest Path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#greedy">Greedy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#disjoint-sets">Disjoint sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#backtracking">Backtracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#teoria-dellnp-completezza">Teoria dell’NP-completezza</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#riduzioni">Riduzioni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#tecniche-risolutive-per-problemi-intrattabili">Tecniche risolutive per problemi intrattabili</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#local-search">Local search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#algoritmi-probabilistici">Algoritmi Probabilistici</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html#ordinamento-ii">Ordinamento II</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="../algorithms.html" title="previous chapter">Introduzione</a></li>
+      <li>Next: <a href="../electronics.html" title="next chapter">Electronics</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/math/physics/cinematica.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

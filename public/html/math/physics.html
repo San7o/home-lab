@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cinematica &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Electronics" href="electronics.html" />
+    <link rel="prev" title="Introduzione" href="algorithms.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="cinematica">
+<h1>Cinematica<a class="headerlink" href="#cinematica" title="Link to this heading">¶</a></h1>
+<p>La cinematica e’ quella branca della meccanica che studia il moto dei
+corpi ricorrendo esclusivamente alle nozioni di spazio e di tempo,
+indipendentemente dalle cause (forze) del moto stesso di cui si occupa
+invece la dinamica.</p>
+<section id="vettori">
+<h2>Vettori<a class="headerlink" href="#vettori" title="Link to this heading">¶</a></h2>
+<p>Un vettore e’ caratterizzato da:</p>
+<ul class="simple">
+<li><p>verso (“punta”)</p></li>
+<li><p>direzione (retta)</p></li>
+<li><p>lunghezza (o modulo)</p></li>
+</ul>
+<p>Operazioni tra vettori:</p>
+<ol class="arabic simple">
+<li><p><strong>Somma</strong>: <span class="math notranslate nohighlight">\(\vec{c} = \vec{a} + \vec{b}\)</span> e’ uguale alla somma
+degli elementi individuali</p>
+<ul class="simple">
+<li><p>graficamente questo so può rappresentare con il metodo del
+parallelogramma o il metodo del punta-coda</p></li>
+</ul>
+</li>
+<li><p><strong>Prodotto</strong>: <span class="math notranslate nohighlight">\(\vec{w}=c\vec{v}\)</span> e’ uguale al prodotto di tutti
+gli elementi di v</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(|v^2|=\sum_{i=0}^{N} v_i^2\)</span></p></li>
+</ul>
+</li>
+<li><p><strong>Sottrazione</strong>:
+<span class="math notranslate nohighlight">\(\vec{d}=\vec{a}-\vec{b} = \vec{a} + -1 * \vec{b}\)</span></p></li>
+<li><p><strong>Prodotto scalare</strong>: <span class="math notranslate nohighlight">\(s = \vec{a} * \vec{b}\)</span></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\vec{a} * \vec{b} = cos(\theta) |\vec{a}| |\vec{b}|\)</span></p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="moto-rettilineo-uniforme">
+<h2>Moto rettilineo uniforme<a class="headerlink" href="#moto-rettilineo-uniforme" title="Link to this heading">¶</a></h2>
+<p>La legge oraria del moto uniforme, ossia lo spazio in funzione del
+tempo, ha accelerazione nulla ed e’ la seguente:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v}(t-t_0)\]</div>
+</section>
+<section id="moto-rettilineo-uniformemente-accelerato">
+<h2>Moto rettilineo uniformemente accelerato<a class="headerlink" href="#moto-rettilineo-uniformemente-accelerato" title="Link to this heading">¶</a></h2>
+<p>Nel moto rettilineo uniformemente accelerato, l’accelerazione non e’
+nulla, bensi’ costante. La funzione della velocità e dello spazio sono
+le seguenti:</p>
+<div class="math notranslate nohighlight">
+\[(1)\ \vec v(t) = \vec{v_i} + a\Delta t\]</div>
+<div class="math notranslate nohighlight">
+\[(2)\ \vec{X}(t) = \vec{X_i} + \vec{v_i}\Delta t + \frac{1}{2}a\Delta t^2\]</div>
+<section id="equazione-della-velocita">
+<h3>Equazione della velocità<a class="headerlink" href="#equazione-della-velocita" title="Link to this heading">¶</a></h3>
+<p>Sappiamo che, per definizione:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a} = \lim_{\Delta t \to 0} \frac{\Delta \vec{v}}{\Delta t} = \frac{d\vec{v}}{dt}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{a}\ dt = d\vec{v}\]</div>
+<p>Integriamo ora a destra e a sinistra:</p>
+<div class="math notranslate nohighlight">
+\[\int_{t_i}^{t_f} a\ dt = \int_{t_i}^{t_f} d\vec{v}\]</div>
+<p>Per la proprietà fondamentale degli integrali, l’integrale di <span class="math notranslate nohighlight">\(dt\)</span>
+è proprio <span class="math notranslate nohighlight">\(\Delta t\)</span>. Lo stesso discorso vale per delta v:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a} \Delta t = \Delta \vec{v}\]</div>
+<p>Dunque</p>
+<div class="math notranslate nohighlight">
+\[\vec{v_f} = \vec{v_i} + a\Delta t\]</div>
+</section>
+<section id="equazione-dello-spazio">
+<h3>Equazione dello spazio<a class="headerlink" href="#equazione-dello-spazio" title="Link to this heading">¶</a></h3>
+<p>Per il moto rettilineo uniforme, vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v}\Delta t\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v} \int_{0}^{t_f} dt\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \int_{0}^{t_f}\vec{v}dt\]</div>
+<p>Sostituisco <span class="math notranslate nohighlight">\(v\)</span> con quanto risultato precedentemente:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \int_{0}^{t_f} (\vec{v_i} +a \Delta t) dt\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \int_{0}^{t_f}\vec{v_i} dt + \int_{0}^{t_f} a\Delta t dt\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{X}(t) = \vec{X_0} + \vec{v_i}\Delta t + \frac{1}{2}a\Delta t^2\]</div>
+<p>Alternativamente, si puo’ vedere lo spazio come la somma di tanti
+piccoli spazi <span class="math notranslate nohighlight">\(S=\int dS\)</span>, dove ogni differenza di spazio e’ data
+da <span class="math notranslate nohighlight">\(dS = v_f dt\)</span> e dalla definizione di accelerazione
+<span class="math notranslate nohighlight">\(v_f = a\Delta t + v_o\)</span>, dunque
+<span class="math notranslate nohighlight">\(S = \int (a \Delta t + v_o) dt = S_o + v_o \Delta t + \frac{1}{2}a\Delta t^2\)</span></p>
+</section>
+</section>
+<section id="moto-parabolico">
+<h2>Moto Parabolico<a class="headerlink" href="#moto-parabolico" title="Link to this heading">¶</a></h2>
+<p>Osserviamo che il moto parabolico può essere visto come l’unione di due
+moti rettilinei:</p>
+<ul class="simple">
+<li><p>sull’asse <span class="math notranslate nohighlight">\(x\)</span>, un moto rettilineo uniforme</p></li>
+<li><p>sull’asse <span class="math notranslate nohighlight">\(y\)</span>, un moto rettilineo uniformemente accelerato</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[x=v_{0x}t\]</div>
+<div class="math notranslate nohighlight">
+\[y=v_{oy}t -\frac{1}{2}gt^2\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[y = -\frac{g}{2v_{ox}^2}x^2 + \frac{v_{0y}}{v_0x}x+0\]</div>
+<p>Infatti l’equazione rappresenta proprio il moto di una parabola.</p>
+<div class="math notranslate nohighlight">
+\[y = ax^2 + bx + c\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(a\)</span> e’ sempre minore di 0</p></li>
+<li><p><span class="math notranslate nohighlight">\(b = tan(\alpha)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x_{max}\)</span> si ottiene ponendo la derivata dello spazio a 0</p></li>
+<li><p>la gittata si ottiene ponendo <span class="math notranslate nohighlight">\(y\)</span> a 0</p></li>
+</ul>
+<p>Un’altra definizione di parabola e’ come il luogo geometrico dei punti
+equidistanti da un punto fisso, detto <em>fuoco</em> e da una retta, detta
+<em>direttrice</em>.</p>
+</section>
+<section id="moto-armonico">
+<h2>Moto armonico<a class="headerlink" href="#moto-armonico" title="Link to this heading">¶</a></h2>
+<p>La funzione oraria del moto armonico e’ sa seguente:</p>
+<div class="math notranslate nohighlight">
+\[X(t) = A sin(\omega t + \phi)\]</div>
+<p>Dove chiamiamo:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A\)</span>: ampiezza di oscillazione</p></li>
+<li><p><span class="math notranslate nohighlight">\(w\)</span>: pulsazione</p></li>
+<li><p><span class="math notranslate nohighlight">\(\phi\)</span>: fase</p></li>
+</ul>
+<p>La <span class="math notranslate nohighlight">\(\phi\)</span> rappresenta la traslazione dallo 0 sull’asse del tempo.
+Osservando l’analisi dimensionale, vale che <span class="math notranslate nohighlight">\(A\)</span> e’ una lunghezza e
+<span class="math notranslate nohighlight">\(wt\)</span> e’ una quantità non dimensionale. Di conseguenza omega delve
+essere <span class="math notranslate nohighlight">\(|\frac{1}{t}|\)</span> scritto anche <span class="math notranslate nohighlight">\(T^{-1}\)</span>. Nella
+prossima sezione mostreremo che vale <span class="math notranslate nohighlight">\(\omega T = 2 \pi\)</span> dunque
+omega si può misurare anche in <span class="math notranslate nohighlight">\(\frac{rad}{s}\)</span>.</p>
+<section id="periodo-del-moto-armonico">
+<h3>Periodo del moto armonico<a class="headerlink" href="#periodo-del-moto-armonico" title="Link to this heading">¶</a></h3>
+<p>Una funzione f(x) si dice periodica con periodo T se</p>
+<div class="math notranslate nohighlight">
+\[f(x+T) = f(x)\ \forall x \in D_f\]</div>
+<p>Ci chiediamo ora per quale <span class="math notranslate nohighlight">\(T\)</span> vale la seguente espressione:</p>
+<div class="math notranslate nohighlight">
+\[sin(\omega t + \phi) =?\ sin(\omega (T+t) +\phi)\]</div>
+<p>Assumiamo la fase nulla. Deve valere che</p>
+<div class="math notranslate nohighlight">
+\[sin(\omega (T+t)) = sin(\omega t + 2 \pi)\]</div>
+<p>Questo si verifica se</p>
+<div class="math notranslate nohighlight">
+\[\omega (T+t) = \omega t +2\pi\]</div>
+<div class="math notranslate nohighlight">
+\[\omega T = 2 \pi\]</div>
+<div class="math notranslate nohighlight">
+\[T = \frac{2 \pi}{\omega}\]</div>
+</section>
+<section id="velocita-e-accelerazione-del-moto-armonico">
+<h3>Velocità e accelerazione del moto armonico<a class="headerlink" href="#velocita-e-accelerazione-del-moto-armonico" title="Link to this heading">¶</a></h3>
+<p>Possiamo derivare lo spazio per ottenere l’equazione della velocità:</p>
+<div class="math notranslate nohighlight">
+\[v(t) = \omega A cos(\omega T + \phi)\]</div>
+<p>E deriviamo ulteriormente per ottenere l’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[a(r)= -w^2 A cos(\omega T + \phi)\]</div>
+<p>Possiamo fare delle altre osservazioni, per esempio che il punto di
+velocità massima e’ quando l’equazione dello spazio tocca lo zero,
+questo perché quando il seno e’ 0, il suo coseno e’ 1. L’accelerazione
+e’ specchiata rispetto all’asse x allo spazio.</p>
+</section>
+<section id="equazione-differenziale-del-moto-armonico">
+<h3>Equazione differenziale del moto armonico<a class="headerlink" href="#equazione-differenziale-del-moto-armonico" title="Link to this heading">¶</a></h3>
+<p>Osserviamo che l’equazione del moto armonico vista in precedenza e’ la
+soluzione dell’equazione differenziale:</p>
+<div class="math notranslate nohighlight">
+\[\theta (t)'' + \omega^2\theta (t)= 0\]</div>
+<p>Infatti questa e’ un’equazione differenziale lineare di secondo ordine,
+e ha come soluzione:</p>
+<div class="math notranslate nohighlight">
+\[\theta (t) = Asin(\omega t)+Bcos(\omega t)\]</div>
+<p>Questa osservazione ci e’ molto utile per trovare <span class="math notranslate nohighlight">\(w\)</span> sia nel moto
+del pendolo che nel moto della molla.</p>
+</section>
+</section>
+<section id="moto-circolare">
+<h2>Moto circolare<a class="headerlink" href="#moto-circolare" title="Link to this heading">¶</a></h2>
+<p>Un caso di moto armonico e’ il moto circolare, dove entrambe le
+direzioni <span class="math notranslate nohighlight">\(x\)</span> ed <span class="math notranslate nohighlight">\(y\)</span> seguono il moto armonico.</p>
+<section id="coordinate-polari">
+<h3>Coordinate polari<a class="headerlink" href="#coordinate-polari" title="Link to this heading">¶</a></h3>
+<p>In un <strong>moto circolare</strong>, e’ utile identificare un punto nello spazio in
+funzione del raggio <span class="math notranslate nohighlight">\(\rho\)</span> e dell’angolo <span class="math notranslate nohighlight">\(\phi\)</span></p>
+<div class="math notranslate nohighlight">
+\[(x, y) \rightarrow (\rho, \phi)\]</div>
+<p>Dati <span class="math notranslate nohighlight">\(x\)</span> e <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(\rho, \phi) = (\sqrt{x^2 + y^2},\ atan(\frac{y}{x}))\]</div>
+<p>Dati <span class="math notranslate nohighlight">\(\rho\)</span> e <span class="math notranslate nohighlight">\(\phi\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(x, y) = (\rho\ cos(\phi), \rho \ sin(\phi))\]</div>
+<p>per casa: calcolare velocità e accelerazione.</p>
+</section>
+<section id="accelerazione-nel-moto-circolare">
+<h3>Accelerazione nel moto circolare<a class="headerlink" href="#accelerazione-nel-moto-circolare" title="Link to this heading">¶</a></h3>
+<p>La velocità, per definizione, e’ sempre <strong>tangente alla traiettoria</strong>,
+infatti descrive la direzione dello spostamento nel prossimo istante.</p>
+<div class="math notranslate nohighlight">
+\[\frac{v_y}{v_x} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}}=\frac{dy}{dx} = y'(x)\]</div>
+<p>Sia <span class="math notranslate nohighlight">\(\hat{u}_t\)</span> il versore della tangente, posso scrivere:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = |\vec{v}| \hat{u}_t\]</div>
+<p>Allo stesso modo l’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a} = \frac{d\vec{v}}{dt} = \frac{d}{dt}(|\vec{v}|\hat{u}_t)=\frac{d|\vec{v}|}{dt}\hat{u}_t + |\vec{v}|\frac{d\vec{u}_t}{dt}\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\hat{u}_t}{dt} = \frac{ \hat{u}_t' - \hat{u}_t}{dt}=\frac{d\phi}{dt}\hat{u}_{normale}\]</div>
+<p>infatti, la differenza infinitesima tra le tangenti di due velocità
+vicine nel tempo, sara’ il vettore perpendicolare alla velocità (per la
+regola dei parallelogrammi) anche detto vettore <strong>normale</strong>. E’ molto
+semplice una dimostrazione grafica: osserviamo che lo spazio tra due
+angoli <span class="math notranslate nohighlight">\(\phi\)</span> molto vicini nel tempo può essere <strong>approssimato</strong>
+ad un arco di circonferenza di raggio <span class="math notranslate nohighlight">\(r\)</span> (anche se il percorso
+più in grande e’ un circuito di formula 1), <strong>usando un sistema di
+riferimento che meglio approssima la circonferenza</strong>.</p>
+<p>Usando ora la formula per calcolare l’arco di circonferenza (che viene
+approssimato qua):</p>
+<div class="math notranslate nohighlight">
+\[r\ d\phi=dS \rightarrow \frac{d\phi}{dS}=\frac{1}{r}\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\phi}{dt} = \frac{d\phi}{dS} \frac{dS}{dt} = \frac{v}{r}\]</div>
+<p>Riportando questo all’equazione dell’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a}=\frac{dv}{dt}\hat{u}_t + \frac{v^2}{r}\hat{u}_{normale}\]</div>
+<p>Dunque abbiamo 3 vettori:</p>
+<ul class="simple">
+<li><p><strong>accelerazione tangenziale</strong> <span class="math notranslate nohighlight">\(\hat{v}_t\)</span></p></li>
+<li><p><strong>accelerazione normale</strong> con verso <span class="math notranslate nohighlight">\(\hat{u}_{normale}\)</span></p></li>
+<li><p>il raggio di curvatura <span class="math notranslate nohighlight">\(r\)</span></p></li>
+</ul>
+</section>
+<section id="moto-circolare-uniforme">
+<h3>Moto Circolare Uniforme<a class="headerlink" href="#moto-circolare-uniforme" title="Link to this heading">¶</a></h3>
+<p>Un oggetto si muove lungo una circonferenza con velocità angolare
+<span class="math notranslate nohighlight">\(\omega\)</span>.</p>
+<p>Con velocità costante, l’accelerazione normale dalla formula precedente
+diventa:</p>
+<div class="math notranslate nohighlight">
+\[\hat{a}=\frac{v^2}{R}\hat{u}_n\]</div>
+<p>Con accelerazione normale e velocità costante, anche il raggio e’
+costante. Chiamiamo l’accelerazione normale come <strong>accelerazione
+centripeta</strong>. Definiamo la <strong>velocità angolare</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[\omega =^{def} \frac{d\phi}{dt} = \frac{dS}{Rdt} = \frac{v}{R}\]</div>
+<p>Da notare che questa definizione vale solo per il moto circolare
+uniforme.</p>
+<section id="velocita-e-accelerazione">
+<h4>Velocità e Accelerazione<a class="headerlink" href="#velocita-e-accelerazione" title="Link to this heading">¶</a></h4>
+<p>Sia <span class="math notranslate nohighlight">\(P\)</span> un punto nella circonferenza di raggio <span class="math notranslate nohighlight">\(R\)</span>.
+Ricordando che il moto circolare e’ la composizione di due moti
+armonici, vale a dire che possiamo scomporre il moto nelle sue
+componenti <span class="math notranslate nohighlight">\(X\)</span> e <span class="math notranslate nohighlight">\(Y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[X_p = Rcos(\alpha)\]</div>
+<div class="math notranslate nohighlight">
+\[Y_p = Rsin(\alpha)\]</div>
+<p>Inoltre, dato che l’angolo e’ dato da:</p>
+<div class="math notranslate nohighlight">
+\[\alpha = \omega t\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[X_p = Rcos(\omega t)\]</div>
+<div class="math notranslate nohighlight">
+\[Y_p = Rsin(\omega p)\]</div>
+<p>Deriviamo ora lo spazio, trovando la velocità:</p>
+<div class="math notranslate nohighlight">
+\[v_{xp} = -\omega Rsin(\omega t)\]</div>
+<div class="math notranslate nohighlight">
+\[v_{yp} = \omega Rcos(\omega t)\]</div>
+<p>Derivando ancora troviamo l’accelerazione:</p>
+<div class="math notranslate nohighlight">
+\[a_{xp} = -\omega ^2 Rcos(\omega t)\]</div>
+<div class="math notranslate nohighlight">
+\[a_{yp} = -\omega ^2Rsin(\omega t)\]</div>
+<p>Osserviamo che possiamo sostituire <span class="math notranslate nohighlight">\(R\ cos(wt)\)</span> con <span class="math notranslate nohighlight">\(X\)</span>,
+allo stesso modo <span class="math notranslate nohighlight">\(Y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[a_{xp} = -\omega ^2X_p\]</div>
+<div class="math notranslate nohighlight">
+\[a_{yp} = -\omega ^2Y_p\]</div>
+<p>Sommando ora le componenti:</p>
+<div class="math notranslate nohighlight">
+\[|\vec{a_p}| = \sqrt{a_{xp}^2 + a_{yp}^2}\]</div>
+<div class="math notranslate nohighlight">
+\[|\vec{a_p}| = \sqrt{\omega ^4 X_p^2 + \omega ^4 Y_p^2}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{a_p} = \omega ^2 \sqrt{X_p^2 + Y_p^2}\]</div>
+<p>Concludiamo che:</p>
+<div class="math notranslate nohighlight">
+\[a = \omega ^ 2R\]</div>
+<p>Questa accelerazione rappresenta l’accelerazione centripeta vista in
+precedenza, infatti le due equazioni sono equivalenti:</p>
+<div class="math notranslate nohighlight">
+\[a=\frac{v^2}{R}=\frac{(\frac{C}{T})^2}{R}=\frac{(\frac{2\pi R}{T})^2}{R}=\frac{4\pi^2 R}{T^2}=\omega^2 R\]</div>
+</section>
+</section>
+<section id="accelerazione-centrifuga">
+<h3>Accelerazione centrifuga<a class="headerlink" href="#accelerazione-centrifuga" title="Link to this heading">¶</a></h3>
+<p>Quanto discusso sull’accelerazione centripeta vale nei sistemi di
+riferimento inerziali, tuttavia se ci posizioniamo nel sistema di
+riferimento centrato nell’oggetto in movimento, osserviamo che l’oggetto
+vedrà il centro della circonferenza ruotare intorno a se. Lo stesso
+oggetto non verrà spinto verso la direzione dell’accelerazione
+centripeta perché dalla sua prospettiva e’ il mondo esterno a muoversi,
+ma sentirà una forza apparente, uguale ma opposta alla forza centripeta
+cosi’ da bilanciare le forze. Chiamiamo questa <strong>accelerazione
+centrifuga</strong>.</p>
+</section>
+</section>
+<section id="definizioni-importanti">
+<h2>Definizioni importanti<a class="headerlink" href="#definizioni-importanti" title="Link to this heading">¶</a></h2>
+<p>Definiamo:</p>
+<ul class="simple">
+<li><p>velocità tangenziale: <span class="math notranslate nohighlight">\(v = \frac{C}{T} = \frac{2\pi R}{T}\)</span></p></li>
+<li><p>velocità angolare istantanea:
+<span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{T}\ (\frac{rad}{s})\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a_c = \frac{\Delta \vec{v}}{\Delta t}\)</span></p></li>
+</ul>
+<p>Ne deriviamo che:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(v = \omega R\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a_{centripeta} = \omega ^ 2R = \frac{v^2}{R}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\vec{F}_c = m\vec{a}_c\)</span></p></li>
+<li><p>L’accelerazione centripeta è sempre rivolta verso il centro.</p></li>
+</ul>
+</section>
+</section>
+<section id="dinamica">
+<h1>Dinamica<a class="headerlink" href="#dinamica" title="Link to this heading">¶</a></h1>
+<p>La dinamica si occupa dello studio delle forze.</p>
+<section id="statica">
+<h2>Statica<a class="headerlink" href="#statica" title="Link to this heading">¶</a></h2>
+<p>In statica, la risultante delle forze <span class="math notranslate nohighlight">\(\vec{R}\)</span> e’ pari a
+<span class="math notranslate nohighlight">\(0\)</span>. Si immagini un’oggetto su un piano in assenza di movimento.
+Il corpo e’ soggetto all forza peso, che deve essere annullata da
+un’altra forza <span class="math notranslate nohighlight">\(N\)</span> detta <strong>reazione vincolare</strong>.</p>
+<div class="math notranslate nohighlight">
+\[\vec{R} = \vec{F}_p + \vec{N} = 0\]</div>
+<p>Quando ci si sposta da una condizione di equilibrio, si può
+generalizzare una certa <strong>forza di richiamo</strong>, anche detta <strong>forza
+elastica</strong> (legge di Hooke):</p>
+<div class="math notranslate nohighlight">
+\[F_{richiamo} = -k \Delta S\]</div>
+<ul class="simple">
+<li><p>viene direttamente dalla terza legge della dinamica, esprimendo
+l’accelerazione come la doppia derivata dello spazio.</p></li>
+</ul>
+</section>
+<section id="leggi-della-dinamica">
+<h2>Leggi della dinamica<a class="headerlink" href="#leggi-della-dinamica" title="Link to this heading">¶</a></h2>
+<section id="prima-legge-della-dinamica-legge-di-inerzia">
+<h3>Prima legge della dinamica - Legge di inerzia<a class="headerlink" href="#prima-legge-della-dinamica-legge-di-inerzia" title="Link to this heading">¶</a></h3>
+<p>Un corpo permane nel suo stato di quiete e moto rettilineo uniforme
+finché non intervenga un agente esterno. Similmente, lo stato di moto di
+un corpo non varia se non per l’azione di un agente esterno.</p>
+<ul class="simple">
+<li><p>un sistema in cui questo principio vale e’ detto sistema inerziale</p></li>
+</ul>
+</section>
+<section id="seconda-legge-della-dinamica-legge-di-newton">
+<h3>Seconda legge della dinamica - Legge di Newton<a class="headerlink" href="#seconda-legge-della-dinamica-legge-di-newton" title="Link to this heading">¶</a></h3>
+<p>Ricordando che, per definizione:</p>
+<div class="math notranslate nohighlight">
+\[a =^{def} \lim_{\Delta t \to 0 } \frac{\Delta v}{\Delta t}\]</div>
+<p><strong>In un sistema inerziale</strong>, vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F} = m_{inerziale} \cdot \vec{a}\]</div>
+<p>Più precisamente, per il principio di sovrapposizione, vale che la forza
+risultante e’:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}_c = \sum_{i = 0}^{N} \vec{F}_{i \rightarrow c} = m \sum_{i = 0}^{N} \vec{a}_i = m \vec{a}_{tot}\]</div>
+<p>attenzione: questi principi non si dimostrano, sono verità’ della natura
+(a differenza dei teoremi).</p>
+<ul class="simple">
+<li><p>Questa forza e’ l’agente esterno di cui parla il primo principio.</p></li>
+<li><p>La sua unita’ di misura e’ <span class="math notranslate nohighlight">\(kgm/s^2\)</span> o <span class="math notranslate nohighlight">\(N\)</span> (Newton).</p></li>
+</ul>
+<section id="excursus-sulla-massa">
+<h4>Excursus sulla massa<a class="headerlink" href="#excursus-sulla-massa" title="Link to this heading">¶</a></h4>
+<p>La massa della legge di newton e’ detta massa inerziale. La massa serve
+per bilanciare il rapporto tra la forza e l’accelerazione, rappresenta
+la capacita’ di un corpo di partecipare al moto. Questa e’ la sua ragion
+d’esistere. In un corpo in caduta, vale che
+<span class="math notranslate nohighlight">\(\vec{F} = m_{gravitazionale} \vec{a}\)</span>, da notare che qui si parla
+di massa gravitazionale. In altri contesti questa variabile viene
+chiamata in modo diverso (da vedere la sezione sulla legge di
+gravitazione universale). Solo sperimentalmente vale che il valore e’
+uguale alla massa inerziale, ma da un punto di vista puramente teorico e
+concettuale questa uguaglianza non e’ ovvia.</p>
+</section>
+</section>
+<section id="terza-legge-della-dinamica-principio-di-azione-reazione">
+<h3>Terza legge della dinamica - Principio di Azione Reazione<a class="headerlink" href="#terza-legge-della-dinamica-principio-di-azione-reazione" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[\vec{F}_{1-&gt;2} = - \vec{F}_{2-&gt;1}\]</div>
+<p>Nota: non è vero che allora le accelerazioni sono opposte (lo sarebbero
+solo con masse uguali).</p>
+<ul class="simple">
+<li><p><strong>Esempio</strong>: Rinculo. Ad una forza al proiettile corrisponde la
+stessa forza sull’uomo che spara. Ma le accelerazioni sono diverse:
+il proiettile accelera molto mentre l’uomo meno.</p></li>
+</ul>
+</section>
+</section>
+<section id="quantita-di-moto-e-impulso">
+<h2>Quantità di moto e impulso<a class="headerlink" href="#quantita-di-moto-e-impulso" title="Link to this heading">¶</a></h2>
+<p>Definiamo la quantità’ di moto <span class="math notranslate nohighlight">\(\vec{p}\)</span> come:</p>
+<div class="math notranslate nohighlight">
+\[\vec{p}=m\vec{v}\]</div>
+<p>Definiamo impulso <span class="math notranslate nohighlight">\(\vec{J}\)</span> come:</p>
+<div class="math notranslate nohighlight">
+\[\vec{J} = \vec{p}_f - \vec{p}_i = \Delta \vec{p} = m \Delta \vec{v}\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F} = \frac{d\vec{p}}{dt}\]</div>
+<p>questa ultima formula e’ la forma più generale della legge di Newton.</p>
+</section>
+<section id="moto-del-pendolo">
+<h2>Moto del pendolo<a class="headerlink" href="#moto-del-pendolo" title="Link to this heading">¶</a></h2>
+<p>Supponiamo di avere un filo sospeso da un soffitto con una massa
+attaccata all’altra estremità’. Si assuma che valgano i seguenti punti:</p>
+<ul class="simple">
+<li><p>il vincolo tra il filo e il soffitto non presenta attrito</p></li>
+<li><p>il filo e’ inestensibile, puntiforme (non ha fattori geometrici che
+oppongono resistenza all’aria) e senza massa</p></li>
+<li><p>la massa si trova nel vuoto (assenza di aria)</p></li>
+<li><p>ci troviamo in un campo di forze uniforme (ad esempio, la forza peso
+e’ la stessa in ogni punto)</p></li>
+</ul>
+<section id="velocita-angolare-del-pendolo">
+<h3>Velocità angolare del pendolo<a class="headerlink" href="#velocita-angolare-del-pendolo" title="Link to this heading">¶</a></h3>
+<p>Osserviamo che il pendolo compie un moto circolare, dunque ha
+un’accelerazione normale <span class="math notranslate nohighlight">\(a_n = \frac{v^2}{R}\)</span>. Questa forza viene
+esercitata dal filo ed e’ massima quando la velocità’ e’ massima e nulla
+quando la velocità’ e’ nulla (nel punto più’ alto).</p>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[a_t = \frac{d\vec{v}}{dt} = \frac{d^2(S)}{dt^2} = \frac{d^2(L\theta)}{dt^2} =L\frac{d^2\theta}{dt^2}\]</div>
+<p>Notiamo che l’accelerazione dipende da <span class="math notranslate nohighlight">\(\theta\)</span>. Considerando un
+sistema di riferimento centrato nella massa in movimento, con l’asse y
+positivo verso l’alto e l’asse x positivo verso la direzione di moto
+rispetto alla verticale (tutti i punti a destra della verticale sono
+positivi, gli altri sono negativi). Allora vale:</p>
+<div class="math notranslate nohighlight">
+\[a_t = g_{//} = -g\sin(\theta)\]</div>
+<p>Dunque, mettendoli a sistema:</p>
+<div class="math notranslate nohighlight">
+\[L\frac{d^2 \theta}{dt^2} = -g \sin(\theta)\]</div>
+<div class="math notranslate nohighlight">
+\[L\frac{d^2\theta}{dt^2} + g\sin(\theta) = 0\]</div>
+<p>Anche scritta come:</p>
+<div class="math notranslate nohighlight">
+\[\theta '' + \frac{g}{L}\sin(\theta) = 0\]</div>
+<p>Consideriamo ora una differenza di tempo infinitesimamente piccola
+(<strong>ipotesi delle piccole oscillazioni</strong>), possiamo applicare le serie di
+Taylor sul valore del seno, dunque:</p>
+<div class="math notranslate nohighlight">
+\[L\frac{d\theta^2}{dt^2}+g\theta = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{d\theta^2}{dt^2}+\frac{g}{L} \theta = 0\]</div>
+<p>Osserviamo che questa si riconduce all’equazione differenziale del moto
+armonico già vista in precedenza
+<span class="math notranslate nohighlight">\(\theta '' + \omega ^2 \theta =0\)</span>. Allora, in senso fisico, per
+questo moto, definiamo:</p>
+<div class="math notranslate nohighlight">
+\[\omega^2 =^{def} \frac{g}{L}\]</div>
+<p>Per <span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{T}\)</span>, vale:</p>
+<div class="math notranslate nohighlight">
+\[T = 2\pi \sqrt{\frac{L}{g}}\]</div>
+<p>Notiamo che se gli angoli sono piccoli, <em>il periodo non dipende
+dall’ampiezza dell’oscillazione</em>.</p>
+<p>Inoltre, per piccole oscillazioni:</p>
+<div class="math notranslate nohighlight">
+\[\theta (t)=\theta_0 \cos(\omega t)\]</div>
+<p>oppure</p>
+<div class="math notranslate nohighlight">
+\[S(t)=S_0 \cos(\omega t)\]</div>
+<p>dove <span class="math notranslate nohighlight">\(S\)</span> e’ lo spostamento lungo l’arco di circonferenza. Usiamo
+il coseno perché al tempo zero lo spazio e’ <span class="math notranslate nohighlight">\(S_0\)</span> oppure e in modo
+equivalente l’angolo e’ <span class="math notranslate nohighlight">\(\theta _0\)</span>, quindi li moltiplichiamo per
+<span class="math notranslate nohighlight">\(\cos(0)=1\)</span>. Da questa si possono ricavare le leggi per la
+velocità e accelerazione istantanea.</p>
+</section>
+</section>
+<section id="forza-elastica">
+<h2>Forza elastica<a class="headerlink" href="#forza-elastica" title="Link to this heading">¶</a></h2>
+<p>Si consideri una molla, ancorata ad una parete stabile da un lato e con
+una massa dall’altro. Assumiamo non ci sia attrito, possiamo osservare
+che la massa e’ completamente irrilevante in assenza di attrito. Come
+nel moto del pendolo, possiamo arrivare all’equazione fondamentale del
+moto armonico in questo modo:</p>
+<div class="math notranslate nohighlight">
+\[F= ma = m\frac{dv}{dt} = m\frac{dX^2}{dt^2}\]</div>
+<p>E’ un sistema lineare, possiamo dire che la forza e’ proporzionale alla
+differenza di spostamento. Chiamiamo la costante di proporzionalità
+<span class="math notranslate nohighlight">\(k\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[F_{richiamo\ all\ equilibrio} = -kX\]</div>
+<p>Il meno viene dal sistema di riferimento, con lo 0 posto sulla massa
+attaccata alla molla. Mettendole a sistema otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[m\frac{dX^2}{dt} +  kX = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{dX^2}{dt} + \frac{k}{m}X = 0\]</div>
+<p>Questa si rifa all’equazione armonica, ossia:</p>
+<div class="math notranslate nohighlight">
+\[X''+\omega ^2 X = 0\]</div>
+<p>Che nel caso della molla vale, in senso fisico vale:</p>
+<div class="math notranslate nohighlight">
+\[\omega ^2 =^{def} \frac{k}{m}\]</div>
+<p>Da <span class="math notranslate nohighlight">\(\omega = \frac{2\pi}{T}\)</span> otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[T = 2 \pi \sqrt{\frac{m}{k}}\]</div>
+</section>
+<section id="attrito">
+<h2>Attrito<a class="headerlink" href="#attrito" title="Link to this heading">¶</a></h2>
+<p>L’attrito e’ un fenomeno che dissipa energia in modo <strong>irreversibile</strong>.
+Tutti i macro oggetti hanno attrito (ecco perché non esistono macchine
+di movimento perpetuo).</p>
+<div class="math notranslate nohighlight">
+\[\vec{F_A} = \mu |\vec{N}| \hat a\]</div>
+<p>Dove N è la forza normale o reazione vincolare, a è il versore che da la
+direzione <strong>tangente allo spostamento</strong>. Dall’analisi dimensionale
+vediamo che <span class="math notranslate nohighlight">\(\mu\)</span> e’ un numero puro.</p>
+<section id="caso-statica">
+<h3>Caso statica<a class="headerlink" href="#caso-statica" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[\vec{F_{as}} = -\vec{F_{applicata}}\]</div>
+<div class="math notranslate nohighlight">
+\[|\vec{F_{as}^{max}}| = \mu_{statico} |\vec{N}|\]</div>
+</section>
+<section id="caso-dinamica">
+<h3>Caso dinamica<a class="headerlink" href="#caso-dinamica" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[|\vec{F_{ad}}| = -\mu_{dinamico}|\vec{N}|\hat{v}\]</div>
+</section>
+</section>
+<section id="legge-di-gravitazione-universale">
+<h2>Legge di gravitazione universale<a class="headerlink" href="#legge-di-gravitazione-universale" title="Link to this heading">¶</a></h2>
+<p>La forza gravitazionale tra due masse a distanza r vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F}_G = - G \frac{m_{G_1} m_{G_2}}{\vec{r}^2_{1-2}} \hat{r}_{1-2}\]</div>
+<p>Dove <span class="math notranslate nohighlight">\(\hat r\)</span> è il versore della <strong>congiungente</strong> tra le due
+masse. La natura della massa nel secondo principio della dinamica
+rispetto all forza gravitazionale è fondamentalmente diversa. Nella
+seconda, la massa è una certa carica, una certa disponibilità, una
+qualità del corpo nel partecipare alla forza di gravitazione. Ci
+accorgiamo che questa formula è una “template” della natura, infatti:</p>
+<div class="math notranslate nohighlight">
+\[\vec{F}_{coulomb} = G_{elet} \frac{q_1 q_2}{\vec{r}_{1-2}^2}\hat{r}_{1-2}\]</div>
+<section id="forza-di-gravita-sulla-terra">
+<h3>Forza di gravita’ sulla terra<a class="headerlink" href="#forza-di-gravita-sulla-terra" title="Link to this heading">¶</a></h3>
+<p>Torniamo sulla forza gravitazionale, usando le prime due equazioni nei
+corpi C (corpo) e T (terra):</p>
+<div class="math notranslate nohighlight">
+\[m_{I_C}\vec{a} = -G\frac{m_{G_C} m_{G_T}}{\vec{r}_{ct}^2}\hat{r}_{ct}\]</div>
+<p>semplificando togliendo il verso:</p>
+<div class="math notranslate nohighlight">
+\[m_{I_C}a = G\frac{m_{G_C} m_{G_T}}{\vec{r}_{ct}^2}\]</div>
+<p>Possiamo poi approssimare nel seguente modo:</p>
+<div class="math notranslate nohighlight">
+\[r_{CT} = R_T + h = R(1+\frac{h}{R_T})\]</div>
+<div class="math notranslate nohighlight">
+\[r_{CT}^2 \approx R_T^2(1+2\frac{h}{R_T})\]</div>
+<p>ho sviluppato il quadrato e ho trascurato l’ultimo termine perché è di
+un’ordine di grandezza molto piccolo:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{r_{CT}^2} = \frac{1}{R_{CT}^2}(1-2\frac{h}{R_T}) \approx \frac{1}{R^2_{CT}}\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[a = \frac{m_{Gc}}{m_{Ic}}G\frac{m_{G_T}}{R_T^2}\]</div>
+<p>Per noi che siamo ignoranti e non dei fisici veri, <span class="math notranslate nohighlight">\(m_g = m_i\)</span>,
+dunque:</p>
+<div class="math notranslate nohighlight">
+\[a = g = G\frac{m_{G_T}}{R_T^2}\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(G = 6.67 \cdot 10^{-11} \frac{Nm^2}{Kg^2}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(R_T = 6.74\cdot 10^6 m\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(m_{G_T}=5,97\cdot 10^{24}\)</span></p></li>
+</ul>
+<p>Interessante il discorso filosofico tra la massa gravitazionale e la
+massa inerziale, che non sono le stesse ma in esperimento lo sono. La
+forza di gravitazione è una delle quattro <strong>forze fondamentali</strong>, che
+non dipendono da altre e dunque sono leggi della natura. Qui il prof si
+masturba con idee filosofiche ed estetiche.</p>
+</section>
+</section>
+<section id="centro-di-massa">
+<h2>Centro di massa<a class="headerlink" href="#centro-di-massa" title="Link to this heading">¶</a></h2>
+<p>Definizione del <strong>centro di massa</strong> come media pesata dei punti nello
+spazio in base alla massa:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}_{CM} = \sum_{i=1}^N \frac{m_i}{M_{TOT}}\vec{x}_i\]</div>
+<p>in modo simile, esiste la velocità nel centro di massa e
+l’accelerazione.</p>
+<section id="legge-della-conservazione-della-quantita-di-moto">
+<h3>Legge della conservazione della quantità di moto<a class="headerlink" href="#legge-della-conservazione-della-quantita-di-moto" title="Link to this heading">¶</a></h3>
+<p><strong>Teorema</strong>: In un sistema isolato, la quantità di moto si conserva nel
+centro di massa.</p>
+<p>Dimostrazione: Sia <span class="math notranslate nohighlight">\(\vec{R}\)</span> l’insieme di tutte le forze che
+agiscono nel sistema:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}_i = m_i \vec{a}_i\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{R} = \sum_{i = 1}^{N} \vec{R}_i\]</div>
+<p>Dividiamo le forze del sistema in due famiglie:</p>
+<ul class="simple">
+<li><p>forze interne</p></li>
+<li><p>forze esterne</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\vec{R}_i =  \vec{R}_i^{Esterne} + \vec{R}_i^{Interne}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Esterne} = \sum_{k=1}^{M} \vec{R}_i^{Esterne} =^{def} \sum_{i=1}^{N} \sum_{k=1}^{M} \vec{F}_{k \rightarrow i}^{Esterne}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Interne} = \sum_{j=1, i \ne j}^{N} \vec{R}_i^{Interne} =^{def} \sum_{i=1}^{N} \sum_{j=1, i \ne j}^{N} \vec{F}_{j \rightarrow i}^{Interne} = 0\]</div>
+<p>Le forze interne, sommate, si annullano a vicenda (per la terza legge
+della dinamica). Dunque:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R} = \vec{R}^{Interne} + \vec{R}^{Esterne} = \sum_{i=1}^{N} \vec{R}_i^{Esterne} = \sum_{i=1}^{N} m_i \vec{a}_i\]</div>
+<div class="math notranslate nohighlight">
+\[= \sum_{i=1}^{N} m_i \frac{d^2 \vec{X}_i}{dt^2} = \frac{d^2}{dt^2}[\sum_{i=1}^{N}m_i \vec{x}_i]\]</div>
+<p>Per ipotesi vale che la somma delle forze esterne è nulla (sistema
+isolato). Allora:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d^2}{dt^2}[\sum_{i=1}^Nm_i \vec{x_i}] = \sum_{i=1}^{N} m_i a_i = \sum_{i=1}^N \frac{dp_i}{dt} = \frac{dP}{dt} = 0\]</div>
+<p>Allora la quantità di moto totale del sistema è nulla. Ora dimostriamo
+che la differenza di quantità di moto nel centro di massa è nulla.</p>
+<p>Definiamo ora il <strong>centro di massa</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[\vec{X}_{C.M.} =^{def}  \frac{\sum_{i=1}^{N} m_i \vec{x}_i}{\sum_{i=1}^{N} m_i} = \sum_{i=1}^{N} \frac{m_i}{M}\vec{x}_i\]</div>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(M\)</span> è la massa del sistema (somma di tutte le masse)</p></li>
+<li><p>in altre parole, la somma di masse per la distanze, diviso la somma
+delle masse</p></li>
+<li><p>sapendo la X del centro di massa, possiamo trovare la velocità e
+l’accelerazione semplicemente derivando:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Esterne} = M\frac{d^2 \vec{X}_{cm}}{dt^2} = M \vec{a}_{cm}\]</div>
+</li>
+</ul>
+<p>In un sistema isolato, le forze esterne sono nulle:</p>
+<div class="math notranslate nohighlight">
+\[\vec{R}^{Esterne} = 0\]</div>
+<p>Dunque l’accelerazione nel centro di massa è <span class="math notranslate nohighlight">\(0\)</span>, e la velocità è
+costante. Questo significa che la quantità di moto nel centro di massa
+si conserva.</p>
+<div class="math notranslate nohighlight">
+\[\vec{p}_{cm} = \vec{cost}\]</div>
+</section>
+</section>
+<section id="il-sistema-di-riferimento">
+<h2>Il sistema di riferimento<a class="headerlink" href="#il-sistema-di-riferimento" title="Link to this heading">¶</a></h2>
+<p>Anzitutto, assumiamo:</p>
+<ul class="simple">
+<li><p>nessuna rotazione dell’oggetto, solo translazioni</p></li>
+<li><p>nessuna rotazione dei sistema di riferimento</p></li>
+</ul>
+<p>Un punto può essere rappresentato come un raggio-vettore che parte da un
+certo sistema di riferimento. Siano <span class="math notranslate nohighlight">\(O\)</span> e <span class="math notranslate nohighlight">\(O'\)</span> due sistemi
+di riferimento, possiamo descrivere il punto <span class="math notranslate nohighlight">\(P\)</span> come il vettore
+<span class="math notranslate nohighlight">\(r\)</span> e <span class="math notranslate nohighlight">\(r'\)</span>. Ci interessano le equazioni per esprimere le
+leggi da un sistema all’altro. Se i due sistemi sono fermi tra loro,
+posso definirmi il vettore <span class="math notranslate nohighlight">\(\vec{OO'}\)</span>. Allora vale (per la regola
+del parallelogramma):</p>
+<div class="math notranslate nohighlight">
+\[\vec{r} = \vec{OO'} +\vec{r'}\]</div>
+<p>Se derivo l’equazione assumendo la distanza tra <span class="math notranslate nohighlight">\(O\)</span> e <span class="math notranslate nohighlight">\(O'\)</span>
+costante:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = 0 + \vec{v'}\]</div>
+<p>Chiamerò questa velocità come la <strong>velocità di trascinamento</strong>.
+Attenzione alla differenza tra le notazioni.</p>
+<div class="math notranslate nohighlight">
+\[\vec{v}_A \ne \vec{v}_{A'} \ne \vec{v}_A'\]</div>
+<p>Se invece la distanza tra i sistemi di riferimento è variabile:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = \vec{v}_{O'} + \vec{v'}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{a} = \vec{a}_{O'} + \vec{a'}\]</div>
+<p>Consideriamo il sistema come isolato e centrato nel centro di massa:</p>
+<div class="math notranslate nohighlight">
+\[\vec{r} = \vec{r}_{cm} + \vec{r}_{sistema\ cm}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{p}_{cm} = \vec{cons}\]</div>
+<p>Dunque la quantità di moto si conserva, anche se non è un sistema
+inerziale. ## Principio di Relatività Galileiana</p>
+<p>Supponiamo di avere un sistema di riferimento <em>S</em> che viaggia in moto
+rettilineo uniforme con velocità v e un sistema S’ che si muove in m. r.
+u. e con velocità v’ Dalle formule precedenti, vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v}' = \vec{v} - \vec{v}_{o'}\]</div>
+<p>Questi sono sistemi di riferimento inerziali collegati, detta <strong>classe
+di sistemi di riferimento inerziali</strong> dove vale:</p>
+<div class="math notranslate nohighlight">
+\[\vec{x} = \vec{x}' + \vec{OO'}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{v} = \vec{v}' + \vec{v}_{o'}\]</div>
+<div class="math notranslate nohighlight">
+\[a = a' = 0\]</div>
+<p>Questo principio mostra che le leggi di Netwon funzionano in equal modo
+in un <strong>sistema di riferimento inerziale</strong>. Non esiste un sistema di
+riferimento giusto o sbagliato, sono tutti equivalenti.</p>
+<ul class="simple">
+<li><p>esempio del naviglio: non posso rendermi conto se dentro una nave
+sono fermo o mi sto muovendo con una certa velocità costante</p></li>
+</ul>
+</section>
+<section id="forze-esterne-ed-apparenti">
+<h2>Forze esterne ed apparenti<a class="headerlink" href="#forze-esterne-ed-apparenti" title="Link to this heading">¶</a></h2>
+<p>Se esco da un sistema di riferimento inerziale, cambiano le leggi della
+dinamica. Ad esempio, se io guardo un giubbotto e corro, o sono fermo,
+mi appare che il giubbotto abbia una certa accelerazione. Per
+un’accelerazione c’è bisogno di una forza ma il giubbotto è fermo.
+Dobbiamo distinguere due tipi di forze: quelle <strong>esterne</strong> e quelle
+<strong>apparenti</strong></p>
+<div class="math notranslate nohighlight">
+\[\vec{F} = m\vec{a} \rightarrow^{S\rightarrow S'} \vec{F} = m(\vec{a}' + \vec{a}_{o'})\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{F} = m\vec{a}' + m\vec{a}_{o'}\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{F}_{ext} + \vec{F}_{app} = m\vec{a}'\]</div>
+<p>Questa è la formula generale della seconda legge della dinamica, valida
+anche per i sistemi di riferimento non inerziali.</p>
+<blockquote>
+<div><p>Esistono forze apparenti se esiste un’accelerazione tra i sistemi di
+riferimento</p>
+</div></blockquote>
+<p>Ogni forza <strong>esterna</strong> si può ricondurre a una delle 4 forze della
+natura</p>
+<ul class="simple">
+<li><p><strong>Forza gravitazionale</strong>: la meno intenza di tutte, la prima ad
+essere stata scoperta</p></li>
+<li><p><strong>Forza elettromagnetica</strong></p></li>
+<li><p><strong>Forza debole:</strong> responsabile del decadimento nucleare</p></li>
+<li><p><strong>Forza forte / nucleare</strong>: tiene insieme la materia</p></li>
+</ul>
+<p>Invece le forze apparenti sono effetto dell’accelerazione
+dell’osservatore.</p>
+</section>
+</section>
+<section id="lavoro-ed-energia">
+<h1>Lavoro ed Energia<a class="headerlink" href="#lavoro-ed-energia" title="Link to this heading">¶</a></h1>
+<section id="lavoro-di-una-forza">
+<h2>Lavoro di una forza<a class="headerlink" href="#lavoro-di-una-forza" title="Link to this heading">¶</a></h2>
+<section id="definizione">
+<h3>Definizione<a class="headerlink" href="#definizione" title="Link to this heading">¶</a></h3>
+<p>Definiamo il lavoro come di una forza <span class="math notranslate nohighlight">\(F\)</span> di un oggetto che si
+muove sulla curva <span class="math notranslate nohighlight">\(\gamma\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[W_{F, \gamma} =^{def} \int_{\gamma} \vec{F}\cdot d\vec{l} \cdot = \int_{\gamma} |\vec{F}|\cdot |d\vec{l}|\cdot cos(\theta)\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(d\vec{l}\)</span> e’ un piccolo spostamento sulla curva</p></li>
+<li><p>Il lavoro rappresenta quanto una forza contribuisce allo spostamento.
+Per questa ragione proiettiamo il vettore della forza su quello dello
+spostamento tramite il coseno.</p></li>
+</ul>
+<p>Parametrizzando nel tempo, con <span class="math notranslate nohighlight">\(\gamma (t)\)</span> funzione dello spazio
+in funzione del tempo:</p>
+<div class="math notranslate nohighlight">
+\[W(t) = \int_{t_A}^{t_B} F(\gamma (t)) * \gamma(t)' dt\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(F\)</span> e’ una funzione da <span class="math notranslate nohighlight">\(R^3\)</span> a <span class="math notranslate nohighlight">\(R^3\)</span> (campo
+vettoriale)</p></li>
+<li><p>vale che <span class="math notranslate nohighlight">\(\gamma (t)'dt\)</span> e’ <span class="math notranslate nohighlight">\(ds\)</span>, ossia il vettore della
+curva <span class="math notranslate nohighlight">\(\gamma\)</span> nell’intervallo <span class="math notranslate nohighlight">\(dt\)</span>. Infatti
+<span class="math notranslate nohighlight">\(ds = \frac{ds}{dt}dt = s(t)'ds\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(*\)</span> e’ il prodotto scalare</p></li>
+</ul>
+</section>
+<section id="tipi-di-lavoro">
+<h3>Tipi di lavoro<a class="headerlink" href="#tipi-di-lavoro" title="Link to this heading">¶</a></h3>
+<p>Distinguiamo tre tipi di lavori:</p>
+<ul class="simple">
+<li><p><strong>lavoro Motore</strong>: <span class="math notranslate nohighlight">\(dW &gt; 0\)</span></p></li>
+<li><p><strong>lavoro resistente</strong>: <span class="math notranslate nohighlight">\(dW &lt; 0\)</span></p></li>
+<li><p><strong>lavoro nullo</strong>: <span class="math notranslate nohighlight">\(dW = 0\)</span></p>
+<ul>
+<li><p>Per esempio, la forza centripeta è sempre ortogonale allo
+spostamento, dunque non contribuisce mai lo spostamento perciò il
+suo lavoro e’ nullo.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="analisi-dimensionale">
+<h3>Analisi dimensionale<a class="headerlink" href="#analisi-dimensionale" title="Link to this heading">¶</a></h3>
+<p>Dimensionalmente abbiamo che:</p>
+<div class="math notranslate nohighlight">
+\[[dW] = [Fdr] = [M\frac{L}{T^2}L] = [M(\frac{L}{T})^2]\]</div>
+<ul class="simple">
+<li><p>nel sistema internazionale usiamo il joule per descrivere il lavoro:
+<span class="math notranslate nohighlight">\(1\ J = 1Nm = 1 Kg m^2 / s^2\)</span></p></li>
+</ul>
+</section>
+</section>
+<section id="lavoro-della-forza-peso">
+<h2>Lavoro della forza peso<a class="headerlink" href="#lavoro-della-forza-peso" title="Link to this heading">¶</a></h2>
+<p>ll lavoro della forza peso è:</p>
+<div class="math notranslate nohighlight">
+\[W_{A\rightarrow B} = mgh\]</div>
+<p>Dimostriamo ora quanto sopra. Osservo che il lavoro totale è la somma do
+tutti i lavori nei vari momenti; con infiniti momenti sempre più piccoli
+posso utilizzare l’integrale.</p>
+<div class="math notranslate nohighlight">
+\[W_{A-&gt;B} = \int_A^B dW\]</div>
+<ul class="simple">
+<li><p>A e B sono due punti. <span class="math notranslate nohighlight">\(dW\)</span> e’ il lavoro in un microspostamento</p></li>
+</ul>
+<p>Si prenda come classico esempio una persona che va sul Bondone,
+concentrandoci sul <span class="math notranslate nohighlight">\(dW\)</span> dato dalla forza peso:</p>
+<div class="math notranslate nohighlight">
+\[dW = \vec{P} \cdot d\vec{r} = |\vec{P}| \cdot |d\vec{r}|\cdot \cos(\theta)\]</div>
+<p>Osservo che <span class="math notranslate nohighlight">\(|dr|cos(\theta)\)</span> è la proiezione di <span class="math notranslate nohighlight">\(dr\)</span> su
+<span class="math notranslate nohighlight">\(P\)</span>, che è la forza peso. Dato che la forza peso e’ sempre
+verticale, l’unica componente dello spostamento che contribuisce al
+lavoro e’ la componente verticale. La somma ti tutti gli spostamenti
+verticali è lo spostamento verticale totale <span class="math notranslate nohighlight">\(h\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[W_{A-&gt;B} = \int_{A}^{B}\vec{P} \cdot d\vec{r} = \int_{A}^{B}mg \cdot  dh = mgh\]</div>
+</section>
+<section id="teorema-dellenergia-cinetica-o-delle-forze-vive">
+<h2>Teorema dell’energia cinetica o delle forze vive<a class="headerlink" href="#teorema-dellenergia-cinetica-o-delle-forze-vive" title="Link to this heading">¶</a></h2>
+<p>Definiamo l’energia cinetica <span class="math notranslate nohighlight">\(E_k\)</span> come:</p>
+<div class="math notranslate nohighlight">
+\[E_K =^{def} \frac{1}{2}mv^2\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[dW^{TOT} = dE_K\]</div>
+<div class="math notranslate nohighlight">
+\[W_{i\to f}^{TOT} = E_{Kf} - E_{ki}\]</div>
+<ul class="simple">
+<li><p>Il lavoro totale è dato dalla risultante di tutte le forze.</p></li>
+</ul>
+<p>Dimostriamo ora quanto detto sopra. Sia nota la seconda legge della
+dinamica, che può essere riscritta come:</p>
+<div class="math notranslate nohighlight">
+\[F=m\frac{d\vec{v}}{dt}\]</div>
+<p>Moltiplico a destra e a sinistra per il prodotto scalare dello
+spostamento otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[F \cdot d\vec{s} = m \frac{d\vec{v}}{dt}\cdot d\vec{s}\]</div>
+<p>Sposto il <span class="math notranslate nohighlight">\(dt\)</span> (non ditelo ai matematici che si arrabbiano):</p>
+<div class="math notranslate nohighlight">
+\[dW = m d\vec{v}\cdot \frac{d\vec{s}}{dt}\]</div>
+<p>La derivata dello spazio è la velocità, dunque:</p>
+<div class="math notranslate nohighlight">
+\[dW = m\vec{v}\cdot d\vec{v}\]</div>
+<p>Espandiamo il prodotto scalare abbiamo:</p>
+<div class="math notranslate nohighlight">
+\[m \vec{v} \cdot d \vec{v} = m(\vec{v_x}d\vec{v_x} + \vec{v_y}d\vec{v_y} + ...)\]</div>
+<p>Osservo che:</p>
+<div class="math notranslate nohighlight">
+\[\int xdx = \int dy\ ,\ con\ y=\frac{x^2}{2} \longrightarrow \int d[\frac{x^2}{2}]\]</div>
+<div class="math notranslate nohighlight">
+\[\vec{v_x}d\vec{v_x} = d[\frac{\vec{v_x}^2}{2}]\]</div>
+<p>Dunque</p>
+<div class="math notranslate nohighlight">
+\[dW = m(d[\frac{\vec{v_x^2}}{2}] + d[\frac{\vec{v_y^2}}{2}] + ...) = md[\frac{\vec{v^2}}{2}]\]</div>
+<div class="math notranslate nohighlight">
+\[dW = d[\frac{1}{2}mv^2]\]</div>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[W_{F, i\rightarrow f}\vec{F} d\vec{s} = \int_i^f dW = \int_i^f \frac{1}{2} m d[v^2]\]</div>
+<p>Dunque:</p>
+<div class="math notranslate nohighlight">
+\[W_{F, i\rightarrow f} = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2\]</div>
+<p>Definiamo:</p>
+<div class="math notranslate nohighlight">
+\[E_K =^{def} \ \frac{1}{2}mv^2\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[W_{F, i\rightarrow f} = \Delta E_k\]</div>
+</section>
+<section id="forze-conservative-e-non-conservative">
+<h2>Forze conservative e non conservative<a class="headerlink" href="#forze-conservative-e-non-conservative" title="Link to this heading">¶</a></h2>
+<p>Una forza è conservativa se vale almeno una delle seguenti proposizioni:</p>
+<ol class="arabic">
+<li><p>Qualunque sia il percorso, vale:</p>
+<div class="math notranslate nohighlight">
+\[W_{F, A\rightarrow A}^{Forze\ Cons.}= 0\]</div>
+<p>Anche scritto come:</p>
+<div class="math notranslate nohighlight">
+\[\oint \vec{F} d\vec{s} = 0\]</div>
+</li>
+<li><p>Il lavoro della forza non di pende dal percorso, ma solo da i suoi
+estremi.</p></li>
+<li><p>Esiste una primitiva U detta <strong>energia potenziale</strong> tale che</p>
+<div class="math notranslate nohighlight">
+\[W_{A\rightarrow B}^{F.C.} = -[U(\vec{x_B}) - U(\vec{x_A})] = - \Delta U_{A\rightarrow B}\]</div>
+</li>
+</ol>
+<p>Dimostriamo ora <span class="math notranslate nohighlight">\((1) \rightarrow (2), (3)\)</span>. Assumiamo vera
+<span class="math notranslate nohighlight">\((1)\)</span>, dunque vale:</p>
+<div class="math notranslate nohighlight">
+\[W_{A\rightarrow A}[\vec{F}] = \int_{A}^{A}\vec{F}\cdot d\vec{s} = 0\]</div>
+<p>Prendiamo ora un percorso chiuso, e due punti A e B in questo percorso.
+Vale:</p>
+<div class="math notranslate nohighlight">
+\[\int_{A}^{A}\vec{F}\cdot d\vec{s} = \int_{A}^{B}\vec{F}\cdot \vec d{s} + \int_{B}^{A}\vec{F}\cdot d\vec{s} =^{hp} 0\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[\int_{A}^{B}\vec{F}\cdot \vec d{s} = - \int_{B}^{A}\vec{F}\cdot d\vec{s}\]</div>
+<p>Osserviamo che, i due percorsi <span class="math notranslate nohighlight">\(A\rightarrow B\)</span> e
+<span class="math notranslate nohighlight">\(B\rightarrow A\)</span> hanno lo stesso lavoro in valore assoluto:
+l’integrale nella curva è lo stesso, nonostante la scelta di andare
+verso destra o verso sinistra. Il lavoro totale che è dato dalla somma
+dei due sarà quindi indipendente dal percorso scelto <span class="math notranslate nohighlight">\((2)\)</span>
+Dimostriamo ora <span class="math notranslate nohighlight">\((3)\)</span> assumendo <span class="math notranslate nohighlight">\((1)\)</span> e <span class="math notranslate nohighlight">\((2)\)</span>. Si
+sappia che l’integrale è una funzione lineare, dunque per definizione è
+un polinomio generato trasformando le variabili della funzione. Andiamo
+ad analizzare le due trasformazioni possibili:</p>
+<div class="math notranslate nohighlight">
+\[\int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA+c_bB\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA-c_bB\]</div>
+<p>Osserviamo che il lavoro necessario per andare da <span class="math notranslate nohighlight">\(A\)</span> a <span class="math notranslate nohighlight">\(B\)</span>
+è diverso dal lavoro necessario per andare da <span class="math notranslate nohighlight">\(B\)</span> ad <span class="math notranslate nohighlight">\(A\)</span>,
+dunque, se prendessimo il primo polinomio, verrebbe:</p>
+<div class="math notranslate nohighlight">
+\[\int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA+c_bB\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{B}^{A}\vec{F}\cdot d\vec{s} = f(B, A) = c_bB+c_AA\]</div>
+<p>Osserviamo che:</p>
+<div class="math notranslate nohighlight">
+\[c_AA+c_BB = c_BB+c_AA\]</div>
+<p>Ma questo andrebbe contro quello che è stato detto in precedenza.
+Prendendo, invece, in considerazione il secondo caso, vale:</p>
+<div class="math notranslate nohighlight">
+\[\int_{A}^{B}\vec{F}\cdot d\vec{s} = f(A, B) = c_AA-c_bB\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{B}^{A}\vec{F}\cdot d\vec{s} = f(B, A) = c_bB-c_AA\]</div>
+<div class="math notranslate nohighlight">
+\[c_AA-c_BB \ne c_BB-c_AA\]</div>
+<p>Dunque il lavoro può essere scritto nella seguente forma, con le dovute
+sostituzioni di variabili:</p>
+<div class="math notranslate nohighlight">
+\[W_{A-&gt;B} = c_AA-b_BB = -[ U(B) - U(A) ]\]</div>
+<p>Banalmente si può dimostrare che vale anche <span class="math notranslate nohighlight">\((2) \rightarrow (1)\)</span>,
+<span class="math notranslate nohighlight">\((3) \rightarrow (2)\)</span> etc.</p>
+<p>Mostriamo ora una considerazione interessante. Dalla <span class="math notranslate nohighlight">\((3)\)</span> vale:</p>
+<div class="math notranslate nohighlight">
+\[-W_{A-&gt;B}^{Forze\ Cons.} = U(B) - U(A) = \Delta U_{A-&gt;B}\]</div>
+<div class="math notranslate nohighlight">
+\[U(B) = U(A) + \Delta U_{A-&gt;B}\]</div>
+<p>Notiamo che l’energia potenziale in un punto dipende (è in funzione di)
+un punto di riferimento A. Si prenda un punto di riferimento <span class="math notranslate nohighlight">\(O\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\Delta U_{O-&gt;A} = U(A)-U(O)\]</div>
+<div class="math notranslate nohighlight">
+\[\Delta U_{O-&gt;B} = U(B)-U(O)\]</div>
+<div class="math notranslate nohighlight">
+\[\Delta U_{O-&gt;B} - \Delta U_{O-&gt;A}= U(B) - U(O) - U(A) + U(O) = U(B) - U(A)\]</div>
+<p>La <span class="math notranslate nohighlight">\(\Delta U\)</span> non dipende dal punto di riferimento.</p>
+<section id="caso-peso">
+<h3>Caso peso<a class="headerlink" href="#caso-peso" title="Link to this heading">¶</a></h3>
+<p>Si consideri un oggetto con massa m che viene lanciato dalla base di un
+piano inclinato: l’oggetto salirà, si fermerà, e poi tornerà indietro.
+Il lavoro della forza peso è nullo, è infatti uguale al lavoro per
+salire più il lavoro per scendere. Se sviluppiamo i calcoli:</p>
+<div class="math notranslate nohighlight">
+\[W = \int P_{//}\cdot d\vec{s} = \int_{salita} P_{//} \cdot d\vec{s} + \int_{discesa}P_{//}\cdot d\vec{s} =\]</div>
+<div class="math notranslate nohighlight">
+\[= P_{//}(\int_{s}d\vec{s}cos(\theta_1)+\int_{d}d\vec{s}cos(\theta_2)) = P_{//} (L-L) = 0\]</div>
+<p>Vale la <span class="math notranslate nohighlight">\((1)\)</span>, dunque questa è una forza conservativa.</p>
+</section>
+<section id="caso-attrito">
+<h3>Caso attrito<a class="headerlink" href="#caso-attrito" title="Link to this heading">¶</a></h3>
+<p>Si consideri poi il lavoro della forza di attrito:</p>
+<div class="math notranslate nohighlight">
+\[W = \int P_{//}\cdot d\vec{s} = \int_{salita} P_{//}\cdot d\vec{s} + \int_{discesa}P_{//}\cdot d\vec{s} =\]</div>
+<div class="math notranslate nohighlight">
+\[= P_{//}(\int_{s}d\vec{s}\cos(\theta)+\int_{d}d\vec{s}\cos(\theta)) = P_{//} (L+L)\]</div>
+<p>La <span class="math notranslate nohighlight">\((1)\)</span> non vale. Non è una forza conservativa.</p>
+</section>
+<section id="caso-molla">
+<h3>Caso molla<a class="headerlink" href="#caso-molla" title="Link to this heading">¶</a></h3>
+<p>Calcoliamo il lavoro della forza elastica:</p>
+<div class="math notranslate nohighlight">
+\[W_{el}^{A\rightarrow B} = \int_{A}^{B}\vec{F_{el}}\cdot d\vec{s} = \int_{A}^{B}-K\vec{x}\cdot d\vec{x} = \int_{A}^{B} -Kxdx = -\frac{1}{2}K(x_B^2 -x_A^2)\]</div>
+<div class="math notranslate nohighlight">
+\[W_{el} = -\frac{1}{2}K\Delta x^2\]</div>
+<p>La (1) vale. Dunque questa è un’altra forza conservativa.</p>
+</section>
+</section>
+<section id="teorema-di-conservazione-dellenergia-meccanica">
+<h2>Teorema di conservazione dell’energia meccanica<a class="headerlink" href="#teorema-di-conservazione-dellenergia-meccanica" title="Link to this heading">¶</a></h2>
+<p>Sia noto:</p>
+<div class="math notranslate nohighlight">
+\[(1)\ W_{i-&gt;f}^{tot} = \Delta E_{k_{i-&gt;f}} = E_{k_f} - E_{k_i}\]</div>
+<div class="math notranslate nohighlight">
+\[(2)\ W_{i\rightarrow f}^{F.C.} = -\Delta U_{i\rightarrow f} = -(U_f - U_i)\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((1)\)</span> dal teorema delle forze vive</p></li>
+<li><p><span class="math notranslate nohighlight">\((2)\)</span> dalla definizione di forze conservative</p></li>
+</ul>
+<p>Inoltre vale che il lavoro totale in un sistema e’ la somma del lavoro
+delle forze conservative e il lavoro delle forze non conservative:</p>
+<div class="math notranslate nohighlight">
+\[W_{i-&gt;f}^{Tot} = W_{i\rightarrow f}^{F.N.C.} + W_{i \rightarrow f}^{F.C.}\]</div>
+<div class="math notranslate nohighlight">
+\[W_{i\rightarrow f}^{F.N.C.} = W_{i-&gt;f}^{Tot} - W_{i \rightarrow f}^{F.C.} = E_{k_f}-E_{k_i} + (U_f - U_i) = \Delta E_k + \Delta U\]</div>
+<p>Definiamo l’energia meccanica come:</p>
+<div class="math notranslate nohighlight">
+\[E =^{def} U + E_k\]</div>
+<p>Concludiamo:</p>
+<div class="math notranslate nohighlight">
+\[W_{i\rightarrow f}^{F.N.C.} = E_f - E_i\]</div>
+<ul class="simple">
+<li><p>Nel caso di assenza di forze non conservative, <strong>l’energia meccanica
+si conserva</strong>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[E_f = E_i\]</div>
+<div class="math notranslate nohighlight">
+\[\Delta E_k = -\Delta U\]</div>
+</section>
+<section id="potenza">
+<h2>Potenza<a class="headerlink" href="#potenza" title="Link to this heading">¶</a></h2>
+<p>Definiamo potenza (media) come:</p>
+<div class="math notranslate nohighlight">
+\[P=\frac{W}{\Delta t}\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[P_{istantanea}=\frac{dW}{dt} [\frac{J}{S}] = \frac{\vec{F}*d\vec{s}}{dt} = \vec{F}*\vec{v}\]</div>
+<p>Misuriamo la potenza in <strong>Watt</strong> dove 1 Watt e’ 1 Joule in 1 secondo. A
+volte viene usata anche la caloria, che vale <span class="math notranslate nohighlight">\(1 cal = 4,18 J\)</span>.</p>
+</section>
+<section id="urti">
+<h2>Urti<a class="headerlink" href="#urti" title="Link to this heading">¶</a></h2>
+<section id="urto-elastico">
+<h3>Urto elastico<a class="headerlink" href="#urto-elastico" title="Link to this heading">¶</a></h3>
+<p>Nell’urto elastico vale la conservazione dell’energia cinetica:</p>
+<div class="math notranslate nohighlight">
+\[E_{k,i} = E_{k, f}\]</div>
+<div class="math notranslate nohighlight">
+\[m_1 \vec{v}_{1, i}^2 + m_2\vec{v}_{2, i}^2 = m_1 \vec{v}_{1, f}^2 + m_2\vec{v}_{2, f}^2\]</div>
+<p>Assumiamo di avere due masse in posizione <span class="math notranslate nohighlight">\(x_1\)</span> e <span class="math notranslate nohighlight">\(x_2\)</span> con
+velocità e prendiamo come sistema di riferimento il centro di massa.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x_{CM}=\frac{m_1x_{1i}+m_2x_{2i}}{m_1+m_2}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x_{1i}'=x_{1i}-x_{CM}=\frac{m_2(x_{1i}-x_{2i})}{m_1+m_2}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x_{2i}'=x_{2i}-x_{CM}=...\)</span></p></li>
+</ul>
+<p>allo stesso modo vale per le velocità. Allora:</p>
+<div class="math notranslate nohighlight">
+\[p_i' = m_1v_{1i}' + m_2v_{2i}' = \frac{m_1m_2}{m_1+m_2}(v_1-v_2) + \frac{m_1m_2}{m_1+m_2}(v_2-v_1) = 0\]</div>
+<p>vale che la quantità di moto nel centro di massa e’ nulla. Per quanto
+riguarda l’energia cinetica:</p>
+<div class="math notranslate nohighlight">
+\[E_{k,i}' = \frac{1}{2}m_iv_{1i}'^2 + \frac{1}{2}m_2v_{2i}'^2 = ... = \frac{1}{2}\frac{m_1m_2}{m_1+m_2}(v_1-v_2)^2\]</div>
+</section>
+<section id="urto-anelastico">
+<h3>Urto Anelastico<a class="headerlink" href="#urto-anelastico" title="Link to this heading">¶</a></h3>
+<p>L’energia cinetica non si conserva.</p>
+<div class="math notranslate nohighlight">
+\[E_{k,i} \ne E_{k, f}\]</div>
+<p>Vale sempre la conservazione della quantità di moto:</p>
+<div class="math notranslate nohighlight">
+\[\vec{p}_{1, i} + \vec{p}_{2,i} = \vec{p}_{1, f} + \vec{p}_{2, f}\]</div>
+<p>Solo per gli urti <strong>completamente anelastici</strong>, vale inoltre che i due
+corpi rimangono attaccati:</p>
+<div class="math notranslate nohighlight">
+\[m_1\vec{v}_i + m_2\vec{v}_2 = (m_1 + m_2)\vec{v}_f\]</div>
+<p>Se impostiamo il sistema di riferimento nel punto del centro di massa,
+allora la sua velocità è zero e anche la sua quantità di moto è 0.
+Analizzando la situazione iniziale, vale:</p>
+<div class="math notranslate nohighlight">
+\[E_{k,i} = E_{k1,i} + E_{k2,i} = \frac{1}{2}m_1\vec{v}_{1,i}^2 + \frac{1}{2}m_2\vec{v}_{2,i}^2\]</div>
+<p>Utilizzando un sistema di riferimento centrato sul centro di massa:</p>
+<div class="math notranslate nohighlight">
+\[v_{1,i} = \vec{v}_{cm} + \vec{v}_{1, sismema\ cm}\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{1}{2}m_1(\vec{v}_{cm} + \vec{v}_{1, i\ sistema\ cm})^2 + \frac{1}{2}m_2(\vec{v}_{cm} + \vec{v}_{2, i\ sistema\ cm})^2\]</div>
+<div class="math notranslate nohighlight">
+\[= \frac{1}{2}(m_1+m_2)\vec{v}_{cm}^2 + E_{k,i}'\]</div>
+<p>Invece la situazione finale vale:</p>
+<div class="math notranslate nohighlight">
+\[E_{k,f} = \frac{1}{2}m_3\vec{v}_{3, f}^2 = \frac{1}{2}(m_1 + m_2)\vec{v}_{cm}^2\]</div>
+<p>Da notare che la velocità nel centro di massa iniziale è uguale a quella
+finale per la conservazione della quantità di moto. Dunque:</p>
+<div class="math notranslate nohighlight">
+\[E_{k,i} &gt; E_{k,f}\]</div>
+</section>
+</section>
+</section>
+<section id="termodinamica">
+<h1>Termodinamica<a class="headerlink" href="#termodinamica" title="Link to this heading">¶</a></h1>
+<p>“La termodinamica e’ quella branca della fisica che tratta sistemi con
+molti componenti.”</p>
+<section id="quantita-note">
+<h2>Quantità note<a class="headerlink" href="#quantita-note" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>numero di Avogadro <span class="math notranslate nohighlight">\(N_A = 6,022 * 10^{23}\ \frac{1}{mol}\)</span>,
+definito come il numero di atomi di carbonio-12 presenti in 12 grammi
+di tale sostanza (questa definizione e’ stata rimpiazzata, ora
+<span class="math notranslate nohighlight">\(N_A\)</span> e’ definito come un valore assoluto dalla definizione di
+mole)</p></li>
+<li><p>mole <span class="math notranslate nohighlight">\(n = \frac{N}{N_A}\ mol\)</span> , ossia il numero di molecole
+(protoni e neutroni) diviso il numero di Avogardo. Rappresenta la
+quantità di sostanza che contiene esattamente <span class="math notranslate nohighlight">\(N_A\)</span> entità
+elementari.</p></li>
+<li><p>l’unita’ di massa atomica <span class="math notranslate nohighlight">\(uma\)</span> e’ un’unita’ di misura della
+massa ed e’ definita come la dodicesima parte della massa dell’atomo
+di carbonio-12. <span class="math notranslate nohighlight">\(1\ uma=1,66\cdot 10^{-24}\)</span>. In pratica questa
+rappresenta la massa di un singolo protone o neutrone (circa uguali).</p></li>
+<li><p>densità di massa
+<span class="math notranslate nohighlight">\(\delta = \frac{m}{V}\ [\frac{M}{L^3}] \frac{Kg}{m^3}\)</span></p></li>
+<li><p>densità molare
+<span class="math notranslate nohighlight">\(\mu = \frac{n}{V} [\frac{mol}{L^3}] \frac{mol}{m^3}\)</span></p></li>
+</ul>
+</section>
+<section id="pressione">
+<h2>Pressione<a class="headerlink" href="#pressione" title="Link to this heading">¶</a></h2>
+<p>Definiamo la <strong>pressione</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[p =^{def} \frac{|\vec{F_{\bot s}}|}{S}\ [F/L^2] \frac{N}{m^2} = 1Pa\]</div>
+<p>Inoltre:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(1\ bar = 10^5\ Pa\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(1\ atm = 1,013\ bar\)</span></p></li>
+</ul>
+<p>Il fatto che c’e’ una forza implica che c’e’ una pressione.</p>
+</section>
+<section id="teoria-cinetica-dei-gas">
+<h2>Teoria cinetica dei gas<a class="headerlink" href="#teoria-cinetica-dei-gas" title="Link to this heading">¶</a></h2>
+<p>Supponiamo di avere un parallelepipedo di dimensioni <span class="math notranslate nohighlight">\(L_x\)</span>,
+<span class="math notranslate nohighlight">\(L_y\)</span> e <span class="math notranslate nohighlight">\(L_z\)</span> con una certa quantità di materia <span class="math notranslate nohighlight">\(N\)</span> e
+<span class="math notranslate nohighlight">\(m\)</span> particelle <span class="math notranslate nohighlight">\(m_i\)</span>. Assumiamo che:</p>
+<ul class="simple">
+<li><p>le particelle non interagiscono tra di loro, ossia la forza percepita
+di una particella da tutte le altre e’ nulla.</p></li>
+<li><p>gli urti nelle parete sono elastici con la massa delle pareti
+infinitamente più grande di quella delle particelle.</p></li>
+<li><p>il raggio delle particelle sia trascurabile</p></li>
+</ul>
+<p>Applichiamo ora una velocità ad una particella. Dato che gli urti con le
+pareti sono elastici, l’angolo <span class="math notranslate nohighlight">\(\theta\)</span> che formerà la particella
+con la parete si conserverà e la pallina continuerà a rimbalzare sulle
+pareti. Le varie palline spingono sulle pareti, allora calcolando la
+pressione su una certa dimensione:</p>
+<div class="math notranslate nohighlight">
+\[P_x = \frac{F_x}{L_yL_z}\]</div>
+<div class="math notranslate nohighlight">
+\[F_{ix}= -\frac{J}{\Delta t} = -\frac{(\vec{p_f} - \vec{p_i})\hat x}{\Delta t} = \frac{mv_{ix} - mv_{fy}}{\Delta t}= \frac{2mv_{ix}}{\Delta t}\]</div>
+<p>Ora, consideriamo il tragitto di una particella che percorre <span class="math notranslate nohighlight">\(L_x\)</span>
+avanti e indietro, percorrendo esattamente una lunghezza pari a
+<span class="math notranslate nohighlight">\(2L_x\)</span>. Usando <span class="math notranslate nohighlight">\(\frac{d2Lx}{dt}=v_x\)</span>,
+<span class="math notranslate nohighlight">\(dt=\frac{2L_x}{v_x}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[F_{ix}=\frac{2mv_x}{\frac{2L_x}{v_x}} = \frac{mv_x^2}{L_x} = \sum_{i=1}^N \frac{m_iv_{xi}^2}{L_x} = \frac{m}{L_x}N\frac{\sum_{i=1}^N v_{xi}^2}{N} = \frac{Nm&lt;v_x^2&gt;}{L_x}\]</div>
+<p>“Un’impulso, moltiplicato per la frequenza dell’urto, mi da una forza.”
+“&lt;&gt;” significa media.</p>
+<div class="math notranslate nohighlight">
+\[P_x = \frac{Nm&lt;v_x^2&gt;}{L_xL_yL_z} = \frac{Nm&lt;v_x^2&gt;}{V}\]</div>
+<p>Allo stesso modo vale la pressione lungo le altre dimensioni. Allora:</p>
+<div class="math notranslate nohighlight">
+\[pV = Nm&lt;v_{x, y, z}^2&gt;\]</div>
+<p>Osserviamo che la media tra queste quantità non dipende da dove sono
+messi gli assi <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span>, Questo si può vedere
+graficamente, dove metto gli assi e’ una scelta arbitraria (non lo
+impone la natura). Allora la media e’ uguale su ogni dimensione, infatti
+<strong>non posso distinguere tra una direzione dall’altra</strong>:
+<span class="math notranslate nohighlight">\(&lt;v^2&gt; = &lt;v_x^2&gt; + &lt;v_y^2&gt; + &lt;v_z^2&gt;\)</span> e
+<span class="math notranslate nohighlight">\(&lt;v_x^2&gt; = &lt;v_y^2&gt; = &lt;v_z^2&gt;\)</span> allora <span class="math notranslate nohighlight">\(&lt;v^2&gt; = 3 &lt;v_x^2&gt;\)</span>.
+Questo perché, dato che non esiste una direzione preferenziale, posso
+“swappare” le direzioni e ottenere lo stesso risultato, ne consegue
+quanto detto sopra. Dunque:</p>
+<div class="math notranslate nohighlight">
+\[pV = Nm \frac{1}{3}&lt;v^2&gt;\]</div>
+<div class="math notranslate nohighlight">
+\[pV = \frac{2}{3}N&lt;E_k&gt;\]</div>
+<p>Aumentare la pressione significa aumentare l’energia cinetica media
+delle particelle. Da questa formula, sapendo pressione, volume, moli e N
+possiamo calcolare l’energia cinetica media e la velocità quadratica
+media. Da notare che la velocità media sara’ la radice quadrata di
+quest’ultima.</p>
+<p>Allora, chiamando l’energia cinetica media come <strong>energia interna</strong>
+vale:</p>
+<div class="math notranslate nohighlight">
+\[U=N &lt;E_k&gt;\  = \frac{3}{2}pV\]</div>
+<p>Utilizzando l’equazione di stato dei gas perfetti (che vedremo più
+avanti):</p>
+<div class="math notranslate nohighlight">
+\[U = \frac{3}{2}nRT\]</div>
+</section>
+<section id="il-termometro">
+<h2>Il termometro<a class="headerlink" href="#il-termometro" title="Link to this heading">¶</a></h2>
+<p>Un termometro è uno strumento che ad una variazione della temperatura
+corrisponde una variazione valutabile T(x). E’ importante che questa
+variazione sia lineare. La calibrazione dello strumento può essere
+trovata sperimentalmente, infatti</p>
+<div class="math notranslate nohighlight">
+\[T_0 = \beta X_0\]</div>
+<div class="math notranslate nohighlight">
+\[\beta = \frac{T_0}{X_0}\]</div>
+<p>dove <span class="math notranslate nohighlight">\(T_0\)</span> e <span class="math notranslate nohighlight">\(X_0\)</span> sono noti. Esistono diverse unità di
+misura per la temperatura:</p>
+<div class="math notranslate nohighlight">
+\[t(°C) = T(K) - 273,16 °C\]</div>
+<div class="math notranslate nohighlight">
+\[t(°F) = \frac{9}{5}t(°C) + 32 °F\]</div>
+</section>
+<section id="esperimenti-di-joule">
+<h2>Esperimenti di Joule<a class="headerlink" href="#esperimenti-di-joule" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Si prenda un recipiente di pareti Adiabatiche, pieno d’acqua, con
+dentro un mulinello. Il mulinello è attaccato ad un filo collegato ad
+un peso fuori. Si mette un termometro per misurare l’acqua. Si fa
+cadere il peso così da avere un lavoro. Si misura che la temperatura
+dell’acqua è aumentata. Il lavoro della forza peso si trasferisce sul
+mulinello e causa una differenza di temperatura.</p>
+<div class="math notranslate nohighlight">
+\[W=mgh \rightarrow \Delta T\]</div>
+</li>
+<li><p>Stesso contenitore ma con una resistenza. Quando viene fatta passare
+una corrente elettrica, l’acqua si scalda.</p>
+<div class="math notranslate nohighlight">
+\[W=\frac{\Delta V^2}{R} \rightarrow \Delta T\]</div>
+</li>
+<li><p>Stesso contenitore, con due placche che fanno attrito.</p>
+<div class="math notranslate nohighlight">
+\[W_{attrito} = \mu N L n \rightarrow \Delta T\]</div>
+</li>
+<li><p>Si consideri un palloncino che viene gonfiato</p>
+<div class="math notranslate nohighlight">
+\[W = p\Delta V \rightarrow \Delta T\]</div>
+</li>
+</ol>
+<p>Osserviamo che in ogni caso un lavoro produce una differenza di
+temperatura. Dato che vi e’ lavoro vi e’ anche un’energia cinetica,
+questa energia va all’interno del sistema e la chiameremo energia
+interna <span class="math notranslate nohighlight">\(U\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[W = -\Delta U\]</div>
+<p>Una differenza di energia interna porta ad una differenza di
+temperatura.</p>
+</section>
+<section id="il-calore">
+<h2>Il calore<a class="headerlink" href="#il-calore" title="Link to this heading">¶</a></h2>
+<p>Osservo che a volume costante la variazione di temperatura e’
+proporzionale al combustibile utilizzato e dalla massa da scaldare:</p>
+<div class="math notranslate nohighlight">
+\[\Delta T \propto m_{comb}\]</div>
+<div class="math notranslate nohighlight">
+\[m_{H_2O} \propto m_{comb}\]</div>
+<p>Definisco il calore <span class="math notranslate nohighlight">\(Q\)</span> come una quantità proporzionale alla massa
+del combustibile che utilizzo. In questo modo posso astrarre il concetto
+di combustibile con il concetto di calore. Ottengo che
+<span class="math notranslate nohighlight">\(Q \propto m\Delta T\)</span> , definisco il <strong>calore specifico</strong> come il
+coefficiente di proporzionalità:</p>
+<div class="math notranslate nohighlight">
+\[Q = mc\Delta T\]</div>
+<p>Definisco la capacita’ termica come la differenza di calore sulla
+differenza di temperatura.</p>
+<div class="math notranslate nohighlight">
+\[C_\gamma = [\frac{dQ}{dT}]_\gamma\]</div>
+<p>Dato che <span class="math notranslate nohighlight">\(Q\)</span> e’ proporzionale alla differenza di temperatura,
+<span class="math notranslate nohighlight">\(Q\)</span> comporterà’ anche una variazione di energia interna, in
+particolare:</p>
+<div class="math notranslate nohighlight">
+\[Q = \Delta U_{int} = -W\]</div>
+<p>Il calore e’ dunque energia.</p>
+<ul class="simple">
+<li><p>da notare che solo durante i cambi di fase, ad una differenza di
+calore non corrisponde una differenza di temperatura</p></li>
+</ul>
+</section>
+<section id="principio-0-della-termodinamica">
+<h2>Principio 0 della termodinamica<a class="headerlink" href="#principio-0-della-termodinamica" title="Link to this heading">¶</a></h2>
+<p>Due corpi <span class="math notranslate nohighlight">\(A\)</span> e <span class="math notranslate nohighlight">\(B\)</span> si dicono in equilibrio termico quando
+hanno la medesima temperatura, misurata con l’aiuto di un terzo corpo,
+il termometro <span class="math notranslate nohighlight">\(C\)</span>. Quando <span class="math notranslate nohighlight">\(T_A = T_C\)</span> e <span class="math notranslate nohighlight">\(T_C=T_B\)</span> per
+transitività si afferma che <span class="math notranslate nohighlight">\(T_A = T_B\)</span> e quindi <span class="math notranslate nohighlight">\(A\)</span> e
+<span class="math notranslate nohighlight">\(B\)</span> sono in equilibrio termico.</p>
+</section>
+<section id="primo-principio-della-termodinamica">
+<h2>Primo principio della termodinamica<a class="headerlink" href="#primo-principio-della-termodinamica" title="Link to this heading">¶</a></h2>
+<p>L’energia interna di un sistema termodinamico isolato e’ costante.</p>
+<p>Più in generale, in un sistema chiuso (non vi e’ scambio di sostanza),
+vale:</p>
+<div class="math notranslate nohighlight">
+\[\Delta U_{int} = Q - W\]</div>
+<p>Notiamo che, se vi è una <strong>trasformazione ciclica</strong>, ossia la
+temperatura iniziale è uguale a quella finale, e sapendo che la
+differenza di energia interna e’ una funzione di stato ossia dipende
+solo dallo stato iniziale e finale (questo verrà’ mostrato
+nell’esperimento dell’espansione libera dei gas più avanti), allora la
+differenza di energia interna e’ uguale a 0, dunque <span class="math notranslate nohighlight">\(Q = W\)</span>. Da
+qui, “nulla si crea, nulla di distrugge, tutto si trasforma”.</p>
+<p>Analizziamo il differenziale:</p>
+<div class="math notranslate nohighlight">
+\[dU_{int} = \delta Q - \delta W\]</div>
+<p><strong>Nota</strong>: <span class="math notranslate nohighlight">\(dU_{int}\)</span> è un differenziale esatto, mentre i due
+<span class="math notranslate nohighlight">\(\delta\)</span> sono differenziali inesatti. Infatti, osserviamo che
+<span class="math notranslate nohighlight">\(d U_{int}\)</span> non dipende dal percorso (essendo una funzione di
+stato, lo vedremo più avanti), mentre <span class="math notranslate nohighlight">\(\delta Q\)</span> e
+<span class="math notranslate nohighlight">\(\delta W\)</span> si. La differenza di questi non dipende dal percorso,
+si potrebbe dire che la dipendenza dal percorso di <span class="math notranslate nohighlight">\(Q\)</span> e <span class="math notranslate nohighlight">\(W\)</span>
+si annulla a vicenda per trovare qualcosa che non dipende dal percorso.
+Dire “variazione di calore” o “di lavoro” non e’ esatto proprio perché
+e’ una variazione che dipende dalla trasformazione termodinamica
+eseguita.</p>
+</section>
+<section id="convenzione-dei-segni">
+<h2>Convenzione dei segni<a class="headerlink" href="#convenzione-dei-segni" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Chiamo un lavoro negativo il lavoro che il sistema riceve, e un
+lavoro positivo quello che esce.</p></li>
+<li><p>Chiamo calore positivo quello entrante e negativo quello uscente.</p></li>
+</ul>
+</section>
+<section id="alcune-definizioni">
+<h2>Alcune Definizioni<a class="headerlink" href="#alcune-definizioni" title="Link to this heading">¶</a></h2>
+<section id="sistema-termodinamico">
+<h3>Sistema termodinamico<a class="headerlink" href="#sistema-termodinamico" title="Link to this heading">¶</a></h3>
+<p>Definiamo un <strong>sistema termodinamico</strong>, un sistema esteso di materia che
+si può trasformare ossia è soggetto a <em>trasformazioni termodinamiche</em>.
+Il sistema è immerso in un <strong>ambiente</strong>. Il sistema più l’ambiente è
+detto <strong>universo</strong>. L’unico sistema senza un’ambiente esterno è
+universo.</p>
+</section>
+<section id="stato-termodinamico-e-variabili-termodinamiche">
+<h3>Stato termodinamico e variabili termodinamiche<a class="headerlink" href="#stato-termodinamico-e-variabili-termodinamiche" title="Link to this heading">¶</a></h3>
+<p>Il sistema termodinamico si trova in un certo <strong>stato termodinamico</strong>
+che e’ dato da una serie di variabili, che nei gas perfetti sono
+<span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(V\)</span>, <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(R\)</span>, <span class="math notranslate nohighlight">\(T\)</span>. Queste solo ne
+variabili che definiscono lo stato, ovvero sono usate nell’<strong>equazione
+di stato</strong>:</p>
+<div class="math notranslate nohighlight">
+\[f(p, V, n, R, T) = 0\]</div>
+</section>
+<section id="equilibrio-termodinamico">
+<h3>Equilibrio termodinamico<a class="headerlink" href="#equilibrio-termodinamico" title="Link to this heading">¶</a></h3>
+<p>Un sistema si dice in <strong>equilibrio termodinamico</strong> quando soddisfa 3
+equilibri:</p>
+<ul class="simple">
+<li><p><strong>Equilibrio meccanico</strong>: non ci devono essere forze tra i corpi, i
+corpi sono indipendenti. La pressione e’ la stessa.</p></li>
+<li><p><strong>Equilibrio ionico</strong>: prese due parti <span class="math notranslate nohighlight">\(A\)</span> e <span class="math notranslate nohighlight">\(B\)</span>
+<strong>qualsiasi</strong>, non ci devono essere reazioni chimiche tra di loro.</p></li>
+<li><p><strong>Equilibrio termico</strong>: presi <span class="math notranslate nohighlight">\(A\)</span> e <span class="math notranslate nohighlight">\(B\)</span> qualsiasi, la
+temperatura in a deve essere uguale alla temperatura in B in media,</p></li>
+</ul>
+</section>
+<section id="trasformazione-termodinamica">
+<h3>Trasformazione termodinamica<a class="headerlink" href="#trasformazione-termodinamica" title="Link to this heading">¶</a></h3>
+<p>Il passaggio da uno stato termodinamico all’altro e’ detta
+<strong>trasformazione termodinamica</strong>.</p>
+</section>
+</section>
+<section id="tipologie-di-ambienti">
+<h2>Tipologie di ambienti<a class="headerlink" href="#tipologie-di-ambienti" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>un sistema si dice <strong>aperto</strong> se consente un flusso con l’ambiente
+esterno, sia di massa sia di energia.</p></li>
+<li><p>un sistema si dice <strong>chiuso</strong> se consente un flusso di energia con
+l’ambiente esterno ma non di massa.</p></li>
+<li><p>un sistema si dice <strong>adiabatico</strong> quando non scambia calore con
+l’ambiente; altrimenti il sistema e’ <strong>diatermico</strong> ossia il calore
+si scambia fino a raggiungere una situazione di equilibrio.</p></li>
+<li><p>inoltre, un sistema si dice isolato se non permette un flusso né di
+energia né di massa con l’ambiente esterno.</p></li>
+</ul>
+</section>
+<section id="modi-di-trasmissione-del-calore">
+<h2>Modi di trasmissione del calore<a class="headerlink" href="#modi-di-trasmissione-del-calore" title="Link to this heading">¶</a></h2>
+<section id="conduzione">
+<h3>Conduzione<a class="headerlink" href="#conduzione" title="Link to this heading">¶</a></h3>
+<p>Ho un corpo (sorgente) e una barra di metallo. Il corpo è a contatto con
+l’estremità della barra ed ha capacità di fornire calore (potenzialmente
+infinita).</p>
+<ul class="simple">
+<li><p>non c’è spostamento, eppure il calore si trasferisce da un’atomo
+all’altro</p></li>
+</ul>
+</section>
+<section id="convezione">
+<h3>Convezione<a class="headerlink" href="#convezione" title="Link to this heading">¶</a></h3>
+<p>La convezione si attua quando si spostano delle masse di materia
+all’interno del sistema (caratteristico di un fluido). Abbiamo una
+sorgente ideale a contatto con una scatola. Dentro la scatola c’è
+dell’acqua (un fluido). Osservando il sistema notiamo che la pressione
+tende a muoversi, muovendosi torna allo stato iniziale. Il processo
+continua finchè tutto il fluido avrà una temperatura finale.</p>
+</section>
+<section id="irraggiamento-e-legge-di-stefan-boltzmann">
+<h3>Irraggiamento e legge di Stefan-Boltzmann<a class="headerlink" href="#irraggiamento-e-legge-di-stefan-boltzmann" title="Link to this heading">¶</a></h3>
+<p>Il potere emissivo di un corpo (un’energia) è uguale alla <strong>costante di
+Stefan Boltzmann</strong> per <strong>emissività</strong> (un corpo con emissività 0 non
+dissipa mai, 1 dissipa sempre) per <span class="math notranslate nohighlight">\(T^4\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\epsilon = \sigma eT^4\]</div>
+<ul>
+<li><p>La costante di proporzionalità detta costante di Stefan-Boltzmann
+vale:</p>
+<div class="math notranslate nohighlight">
+\[\sigma = 5,67 \cdot 10^{-8} \frac{J}{m^2sK^4}\]</div>
+</li>
+<li><p><span class="math notranslate nohighlight">\(e\)</span> rappresenta una sorta di efficienza</p></li>
+</ul>
+<p>Il contenitore perfetto dovrebbe essere con le pareti interne ed esterne
+riflettenti e un livello di aria per non permettere la conduzione (come
+le doppie finestre). Questo contenitore e’ detto <strong>vaso di Dewar</strong> o
+thermos.</p>
+</section>
+</section>
+<section id="cambiamenti-di-stato">
+<h2>Cambiamenti di stato<a class="headerlink" href="#cambiamenti-di-stato" title="Link to this heading">¶</a></h2>
+<p>Una fase è uno stato di aggregazione della materia.</p>
+<p>Possiamo classificare 3 stati della materia in base al loro <strong>volume</strong> e
+<strong>forma</strong>:</p>
+<ul class="simple">
+<li><p><strong>solido</strong>: il corpo ha un volume e forma propria</p></li>
+<li><p><strong>liquido</strong>: il corpo ha un suo volume ed assume la forma del
+contenitore</p></li>
+<li><p><strong>gassoso</strong>: il corpo non ha un volume proprio e prende la forma del
+contenitore</p></li>
+</ul>
+<p>Disegnando la temperatura sulla pressione otteniamo il grafico dei cambi
+di fase. Osserviamo che, per l’acqua, a 273.5K e 1 atm si trova un punto
+triplo dove convivono 3 stati della materia diversi. Osserviamo che vi
+e’ un’ulteriore punto interessante, detto punto critico, dove non vi e’
+più distinzione tra liquido o gas e chiamiamo questa fase fluido.</p>
+<ul class="simple">
+<li><p>Il passaggio da solido a liquido e’ detto <strong>fusione</strong>, l’opposto
+<strong>solidificazione</strong>.</p></li>
+<li><p>Il passaggio da liquido a gas e’ detto <strong>evaporazione</strong>, l’opposto
+<strong>condensazione</strong>.</p></li>
+<li><p>il passaggio da solido a gas e’ detto <strong>sublimazione</strong>, il contrario
+e’ <strong>brinamento</strong>.</p></li>
+</ul>
+<p>Il processo di cambio di fase avviene a temperatura costante. La
+quantità di calore per effettuare un cambio di fase e’ proporzionale
+alla massa del corpo e la costante di proporzionalità e’ detta <strong>calore
+latente</strong> di cambiamento di fase, che e’ diverso per ogni fase.</p>
+<div class="math notranslate nohighlight">
+\[Q=\lambda m\]</div>
+</section>
+<section id="gas-ideali">
+<h2>Gas Ideali<a class="headerlink" href="#gas-ideali" title="Link to this heading">¶</a></h2>
+<p>Nel 1700 i fisici hanno trovato 4 leggi sperimentali che definiscono dei
+gas detti “ideali”, questi sono gas rarefatti ossia poco densi o a bassa
+pressione. I loro costituenti sono poco interagenti fra loro, hanno
+volume trascurabile rispetto ai volumi in gioco del problema.</p>
+<section id="prima-legge-di-gay-lussac-isocore">
+<h3>Prima Legge di Gay Lussac (isocore)<a class="headerlink" href="#prima-legge-di-gay-lussac-isocore" title="Link to this heading">¶</a></h3>
+<p>Per le trasformazioni <strong>isocore</strong> dove il volume rimane costante, vale:</p>
+<div class="math notranslate nohighlight">
+\[p = p_0(1+\beta t)\]</div>
+</section>
+<section id="seconda-legge-di-gay-lussac-isobare">
+<h3>Seconda Legge di Gay Lussac (isobare)<a class="headerlink" href="#seconda-legge-di-gay-lussac-isobare" title="Link to this heading">¶</a></h3>
+<p>Per le trasformazioni <strong>isobare</strong>, ossia a pressione costante, vale:</p>
+<div class="math notranslate nohighlight">
+\[V = V_0(1+\alpha t)\]</div>
+<p>Osserviamo che questa formula rappresenta l’equazione di una retta in un
+grafico temperatura-volume o temperatura-pressione in base a quale legge
+di Gay Lussac si studia. Sperimentalmente, si scopre che tutte le rette
+ruotano intorno allo stesso punto, sia per le isocore sia per le
+isobare. Inoltre, questo punto di convergenza tocca la pressione 0 ed il
+volume 0. Questo punto e’ interessante dato che non ha senso avere un
+volume o una pressione negativa, dunque questo punto rappresenta la
+temperatura minima assoluta, che è -273,16 gradi centigradi, dove non e’
+possibile scendere sotto. lo chiamo 0 assoluto e da qui inizia la scala
+kelvin.</p>
+</section>
+<section id="legge-di-boyle">
+<h3>Legge di Boyle<a class="headerlink" href="#legge-di-boyle" title="Link to this heading">¶</a></h3>
+<p>Se la temperatura non varia, allora il prodotto tra pressione e volume
+e’ costante:</p>
+<div class="math notranslate nohighlight">
+\[p_i V_i = p_fV_f\]</div>
+</section>
+<section id="legge-di-avogadro">
+<h3>Legge di Avogadro<a class="headerlink" href="#legge-di-avogadro" title="Link to this heading">¶</a></h3>
+<p>Volumi uguali di gas diversi, aventi la stessa temperatura e la stessa
+pressione, contengono lo stesso numero di molecole.</p>
+<p>In altre parole, una mole di un gas, ad un certo valore di pressione e
+temperatura, occupa sempre lo stesso volume.</p>
+</section>
+</section>
+<section id="equazione-di-stato-dei-gas-perfetti">
+<h2>Equazione di stato dei gas perfetti<a class="headerlink" href="#equazione-di-stato-dei-gas-perfetti" title="Link to this heading">¶</a></h2>
+<p>Unendo le 4 leggi viste sopra, ottengo che:</p>
+<ul class="simple">
+<li><p>dalla legge di Gay Lussac, a volume costante vale <span class="math notranslate nohighlight">\(p\propto T\)</span></p></li>
+<li><p>dalla legge di Boyle a temperatura costante vale
+<span class="math notranslate nohighlight">\(p\propto \frac{1}{V}\)</span></p></li>
+<li><p>dalla legge di Avogadro che a temperatura e pressione costante vale
+<span class="math notranslate nohighlight">\(V\propto N\)</span></p></li>
+</ul>
+<p>allora <span class="math notranslate nohighlight">\(pV\propto NT\)</span>. Chiamiamo la costante di proporzionalità
+<strong>costante di Boysman</strong> <span class="math notranslate nohighlight">\(K_b\)</span>. Dunque:</p>
+<div class="math notranslate nohighlight">
+\[pV = NK_b T\]</div>
+<p>Utilizzando <span class="math notranslate nohighlight">\(n = \frac{N}{N_a}\)</span> e <span class="math notranslate nohighlight">\(nR = N_aK_b\)</span> possiamo
+anche scrivere:</p>
+<div class="math notranslate nohighlight">
+\[pV = nN_AK_bT = nRT\]</div>
+<ul class="simple">
+<li><p>costante di Boysman <span class="math notranslate nohighlight">\(K_B = 1,38 * 10^{-23}\)</span></p></li>
+<li><p>numero di moli <span class="math notranslate nohighlight">\(n\)</span></p></li>
+<li><p>numero di Avogadro <span class="math notranslate nohighlight">\(N_A = 6,022 * 10^{23}\ \frac{1}{mol}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(R = \frac{pV}{nT} = 8,314 \frac{J}{K mol}\)</span></p></li>
+</ul>
+<p>Con una mole, ad una pressione e a 0 gradi:</p>
+<div class="math notranslate nohighlight">
+\[V = 22,4\]</div>
+<p>Da questi risultati, possiamo per esempio calcolare la densità di un
+gas:</p>
+<div class="math notranslate nohighlight">
+\[d = \frac{m}{V}=\frac{m_{N_2}N}{V} = \frac{m_{N_2}P}{K_b T}\]</div>
+</section>
+<section id="lavoro-dei-gas-ideali">
+<h2>Lavoro dei Gas (ideali)<a class="headerlink" href="#lavoro-dei-gas-ideali" title="Link to this heading">¶</a></h2>
+<p>Nei gas, vale:</p>
+<div class="math notranslate nohighlight">
+\[dW = pdV\]</div>
+<p>Dimostrazione: Supponiamo di avere un sistema composto da un cilindro ed
+un pistone posto al di sopra che mantiene la tenuta. Assumiamo le pareti
+completamente adiabatiche, assumiamo che il pistone sia in grado di
+muoversi verso l’alto o verso il basso mantenendo la tenuta e senza
+attrito.</p>
+<p>Osserviamo che l’unico agente sul gas e’ il pistone, e che se non vi
+fosse nessun agente che lo opponga, lui arriverebbe fino in fondo.
+Tuttavia, questo non accade: esiste una forza del gas che respinge il
+pistone verso l’alto. Possiamo vedere la forza del gas come la somma
+delle molteplici molecole che compongono il gas (come abbiamo visto
+nella teoria cinetica dei gas).</p>
+<p>Dato che il gas fa contatto con la superficie del pistone <span class="math notranslate nohighlight">\(S\)</span>, Il
+lavoro e’ <span class="math notranslate nohighlight">\(dW = \vec{F}_{gas} \cdot dl\)</span>. Assumiamo che <span class="math notranslate nohighlight">\(dl\)</span>
+sia verso l’alto, ossia e’ parallelo alla normale della superficie e
+perpendicolare alla superficie <span class="math notranslate nohighlight">\(S\)</span>.</p>
+<p>Osserviamo che anche <span class="math notranslate nohighlight">\(\vec{F}_{gas}\)</span> e’ perpendicolare a
+<span class="math notranslate nohighlight">\(S\)</span>. Come abbiamo fatto per per calcolare il lavoro della forza
+peso, notiamo che l’unica componente che contribuisce al lavoro e’
+quella verticale dunque <span class="math notranslate nohighlight">\(dW = \vec{F}_{gas\ \bot} dl\)</span>. Vale che
+<span class="math notranslate nohighlight">\(p = \frac{\vec{F}_{gas\ \bot}}{S}\)</span> , allora
+<span class="math notranslate nohighlight">\(\vec{F}_{gas\ \bot}= pS\)</span> e possiamo scrivere:</p>
+<div class="math notranslate nohighlight">
+\[dW = pSdl\]</div>
+<p>inoltre osserviamo che la differenza di volume e’ la superficie per la
+differenza di altezza <span class="math notranslate nohighlight">\(\Delta V = S\Delta l\)</span>, dunque:</p>
+<div class="math notranslate nohighlight">
+\[dW = pdV\]</div>
+<p>vale anche:</p>
+<div class="math notranslate nohighlight">
+\[W_{A\rightarrow B} \int_A^B p(V)dV\]</div>
+<p>abbiamo dimostrato una formula interessante. Possiamo osservare che
+<span class="math notranslate nohighlight">\(p=\frac{nRT}{B}\)</span> e sostituirla nella formula di integrale,
+tuttavia questo non e’ corretto. Infatti l’equazione di stato descrive
+lo stato di un sistema termodinamico in un certo momento di statica,
+<strong>non</strong> il suo cambiamento nel tempo, dunque non e’ applicabile come
+differenziale.</p>
+<p>Per utilizzarla dobbiamo assumere che l’allontanamento dall’equilibrio
+e’ trascurabile e chiamiamo queste trasformazioni <strong>quasistatiche</strong>. Nel
+dettaglio, ogni punto della trasformazione può essere visto come in
+stato di equilibrio.</p>
+<div class="math notranslate nohighlight">
+\[W=\int nRT\frac{dV}{V}\]</div>
+</section>
+<section id="esperimento-dellespansione-libera-di-un-gas">
+<h2>Esperimento dell’espansione libera di un gas<a class="headerlink" href="#esperimento-dellespansione-libera-di-un-gas" title="Link to this heading">¶</a></h2>
+<p>Supponiamo di avere un contenitore con pareti rigide ed adiabatiche.
+Divido a meta’ il contenitore, con gas in una meta’ e il vuoto
+dall’altra, e inserisco un termometro nella parte con il gas. Ora
+togliamo il divisore e aspettiamo, il sistema e’ <strong>lasciato a se
+stesso</strong>, libero di evolvere.</p>
+<p><strong>Osserviamo che la temperatura finale e’ identica alla temperatura
+iniziale</strong>, il volume del gas raddoppia e la pressione dimezza. Possiamo
+vedere questo esperimento anche, per esempio, aprendo un contenitore
+nello spazio. Il gas si espanderebbe all’infinito, diminuendo la
+pressione e mantenendo la temperatura costante.</p>
+<p>Osserviamo che il volume del contenitore non cambia, dunque il lavoro
+<span class="math notranslate nohighlight">\(pdV\)</span> e’ pari a <span class="math notranslate nohighlight">\(0\)</span>. Inoltre non vi e’ scambio di calore con
+l’esterno dato che il contenitore e’ adiabatico, <span class="math notranslate nohighlight">\(Q=0\)</span>. Allora
+dalla prima legge della termodinamica:</p>
+<div class="math notranslate nohighlight">
+\[\Delta U_{int} = 0\]</div>
+<p>Nel nostro modello dei gas perfetti, vale che lo stato del gas dipende
+dalle variabili di stato ossia <span class="math notranslate nohighlight">\(p, V, n, T\)</span>. Tenendo costante
+<span class="math notranslate nohighlight">\(n\)</span>, osserviamo che qualsiasi cambiamento di <span class="math notranslate nohighlight">\(p\)</span> e <span class="math notranslate nohighlight">\(V\)</span>
+avremo sempre la stessa temperatura <span class="math notranslate nohighlight">\(T\)</span>. Se <span class="math notranslate nohighlight">\(U_{int}\)</span>
+dipendesse da <span class="math notranslate nohighlight">\(p\)</span> o <span class="math notranslate nohighlight">\(V\)</span>, cambiamenti di <span class="math notranslate nohighlight">\(p\)</span> o
+<span class="math notranslate nohighlight">\(V\)</span> dovrebbero cambiare <span class="math notranslate nohighlight">\(U_{int}\)</span>, quindi <span class="math notranslate nohighlight">\(U_{int}\)</span>
+non può dipendere da <span class="math notranslate nohighlight">\(p\)</span> o <span class="math notranslate nohighlight">\(V\)</span>.</p>
+<p>Allora <span class="math notranslate nohighlight">\(U_{int}\)</span> e’ solo funzione di <span class="math notranslate nohighlight">\(T\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[U_{int} = U_{int}(T)\]</div>
+<p>Questo e’ un risultato teorico importante. L’energia interna e la
+temperatura sono profondamente collegate.</p>
+</section>
+<section id="trasformazioni-notevoli">
+<h2>Trasformazioni notevoli<a class="headerlink" href="#trasformazioni-notevoli" title="Link to this heading">¶</a></h2>
+<p>Discutiamo ora su alcune trasformazioni degne di nota, ognuna delle
+quali tiene un parametro costante. In particolare, abbiamo le seguenti
+trasformazioni:</p>
+<ul class="simple">
+<li><p><strong>isoterma</strong>: <span class="math notranslate nohighlight">\(T=cost\)</span></p></li>
+<li><p><strong>isobara</strong>: <span class="math notranslate nohighlight">\(p=cost\)</span></p></li>
+<li><p><strong>isocora</strong>: <span class="math notranslate nohighlight">\(V=cost\)</span></p></li>
+<li><p><strong>adiabatica</strong>: <span class="math notranslate nohighlight">\(\delta Q=0\)</span></p></li>
+</ul>
+<section id="isobara">
+<h3>Isobara<a class="headerlink" href="#isobara" title="Link to this heading">¶</a></h3>
+<p>Nelle trasformazioni isobare, vale:</p>
+<div class="math notranslate nohighlight">
+\[p=cost\]</div>
+<p>Allora:</p>
+<div class="math notranslate nohighlight">
+\[dU = \delta Q_p - \delta W_p\]</div>
+<div class="math notranslate nohighlight">
+\[\delta W_p = pdV\]</div>
+<div class="math notranslate nohighlight">
+\[\delta Q_p=mc_pdT\]</div>
+<p>Dove <span class="math notranslate nohighlight">\(c_p\)</span> e’ il coefficiente a pressione costante. Passando al
+caso continuo. In questo caso possiamo propriamente scrivere <span class="math notranslate nohighlight">\(dQ\)</span>
+in quanto il percorso e’ stato scelto.</p>
+<div class="math notranslate nohighlight">
+\[W=\int_i^f pdV=p(V_f - V_i)\]</div>
+<div class="math notranslate nohighlight">
+\[Q=\int_{(p)i}^f dQ = mc_p(T_f-T_i)\]</div>
+</section>
+<section id="isocora">
+<h3>Isocora<a class="headerlink" href="#isocora" title="Link to this heading">¶</a></h3>
+<p>Nelle trasformazioni isocore vale:</p>
+<div class="math notranslate nohighlight">
+\[V=cost\]</div>
+<div class="math notranslate nohighlight">
+\[dU=\delta Q_V - \delta W_V\]</div>
+<div class="math notranslate nohighlight">
+\[\delta Q_V = mc_VdT\]</div>
+<div class="math notranslate nohighlight">
+\[dU=\delta Q_V\]</div>
+<p>Osserviamo che il calore e’ uguale alla differenza di energia interna
+che non dipende dal percorso, e vale:</p>
+<div class="math notranslate nohighlight">
+\[dU=mc_VdT\]</div>
+<p>Possiamo usare sempre questa formula, notando che stiamo usando il
+calore specifico a volume costante. Questa e’ proprio l<strong>a legge che
+collega la differenza di energia interna e la differenza di
+temperatura</strong>.</p>
+</section>
+<section id="isoterma">
+<h3>Isoterma<a class="headerlink" href="#isoterma" title="Link to this heading">¶</a></h3>
+<p>Nelle trasformazioni isoterme, vale:</p>
+<div class="math notranslate nohighlight">
+\[T=cost\]</div>
+<div class="math notranslate nohighlight">
+\[dU=\delta Q_T - \delta W_T\]</div>
+<p>Dalla formula della differenza di energia trovata precedentemente, vale:</p>
+<div class="math notranslate nohighlight">
+\[dU=0\]</div>
+<div class="math notranslate nohighlight">
+\[W_T=\int_i^f pdV=\int_i^f nRT\frac{dV}{V}=nRTln[\frac{V_f}{V_i}]\]</div>
+<p>Allo stesso modo <span class="math notranslate nohighlight">\(Q_T\)</span> dato che <span class="math notranslate nohighlight">\(Q_T=W_T\)</span>. A livello
+grafico, e’ interessante sapere che per ogni punto passa una ed una sola
+isoterma.</p>
+</section>
+<section id="adiabatica">
+<h3>Adiabatica<a class="headerlink" href="#adiabatica" title="Link to this heading">¶</a></h3>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[Q=0,\ \delta Q=0,\ \delta W=pdV,\ dU=mc_VdT\]</div>
+<div class="math notranslate nohighlight">
+\[dU=-\delta W\]</div>
+</section>
+</section>
+<section id="relazione-di-mayer">
+<h2>Relazione di Mayer<a class="headerlink" href="#relazione-di-mayer" title="Link to this heading">¶</a></h2>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[pV=nRT\]</div>
+<p>differenziando a sinistra e a destra otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[d[pV]=nRd[T]\]</div>
+<p>Dato che <span class="math notranslate nohighlight">\(d(pV)=pdV+Vdp\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[pdV+Vdp = nRdT\]</div>
+<p>Dato che <span class="math notranslate nohighlight">\(pdV=\delta W=\delta Q-dU=\delta Q-nc_VdT\)</span>, con
+<span class="math notranslate nohighlight">\(c_V\)</span> calore specifico molare, vale:</p>
+<div class="math notranslate nohighlight">
+\[\delta Q-nc_VdT+Vdp=nRdT\]</div>
+<p>Nel caso delle <strong>isobare</strong>, dove <span class="math notranslate nohighlight">\(dp=0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\delta Q-nc_VdT=nRdT\]</div>
+<div class="math notranslate nohighlight">
+\[nc_PdT-nc_VdT=nRdT\]</div>
+<p>Allora (relazione di Mayer):</p>
+<div class="math notranslate nohighlight">
+\[c_p-c_V=R\]</div>
+</section>
+<section id="espressioni-analitiche">
+<h2>Espressioni Analitiche<a class="headerlink" href="#espressioni-analitiche" title="Link to this heading">¶</a></h2>
+<p>Le espressioni analitiche sono:</p>
+<ul class="simple">
+<li><p>isocora: <span class="math notranslate nohighlight">\(V-cost=0\)</span></p></li>
+<li><p>isobara: <span class="math notranslate nohighlight">\(p-cost=0\)</span></p></li>
+<li><p>isoterma: <span class="math notranslate nohighlight">\(pV-cost=0\)</span></p></li>
+<li><p>adiabatica: <span class="math notranslate nohighlight">\(f(pV)=?0\)</span></p></li>
+</ul>
+<p>Siamo interessati a studiare l’espressione analitica delle
+trasformazioni adiabatiche. Vale:</p>
+<div class="math notranslate nohighlight">
+\[dU=-\delta W\]</div>
+<div class="math notranslate nohighlight">
+\[nc_VdT=-pdV\]</div>
+<p>Dato che un’adiabatica e’ anche un’isoterma:</p>
+<div class="math notranslate nohighlight">
+\[nc_VdT=-nRT\frac{dV}{V}\]</div>
+<div class="math notranslate nohighlight">
+\[nc_V\frac{dT}{T}=-nR\frac{dV}{V}\]</div>
+<div class="math notranslate nohighlight">
+\[c_V\frac{dT}{T}=-(c_p-c_V)\frac{dV}{V}\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{dT}{T}=-(\frac{c_p}{c_V}-1)\frac{dV}{V}\]</div>
+<div class="math notranslate nohighlight">
+\[d[lnT]=(1-\gamma)d[lnV]\]</div>
+<p>Con <span class="math notranslate nohighlight">\(\frac{c_p}{c_V}=\gamma &gt; 1\)</span>. Ora integro, ottenendo:</p>
+<div class="math notranslate nohighlight">
+\[ln[\frac{T_f}{T_i}]=(1-\gamma)ln[\frac{V_f}{V_i}]\]</div>
+<div class="math notranslate nohighlight">
+\[ln[\frac{T_f}{T_i}]=ln[\frac{V_f}{V_i}^{1-\gamma}]\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{T_f}{T_i}=(\frac{V_f}{V_i}^{1-\gamma})\]</div>
+<div class="math notranslate nohighlight">
+\[T_fV_f^{\gamma -1}=T_iV_i^{\gamma -1}\]</div>
+<div class="math notranslate nohighlight">
+\[TV^{\gamma -1}=cost'\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{pV}{nRT}V^{\gamma-1}=cost'\]</div>
+<div class="math notranslate nohighlight">
+\[pV^{\gamma}=nRcost'\]</div>
+<div class="math notranslate nohighlight">
+\[pV^{\gamma}=cost\]</div>
+<p>Dato che, dalla teoria cinetica dei gas:</p>
+<div class="math notranslate nohighlight">
+\[dU=\frac{3}{2}nRdT\]</div>
+<div class="math notranslate nohighlight">
+\[dU=nc_VdT\]</div>
+<p>vale:</p>
+<div class="math notranslate nohighlight">
+\[c_V=\frac{3}{2}R\]</div>
+<p>dove <span class="math notranslate nohighlight">\(3\)</span> sono i gradi di libertà del gas. Più in generale:
+<span class="math notranslate nohighlight">\(c_V=\frac{l}{2}R\)</span>. Usando la legge di Mayer possiamo computare
+<span class="math notranslate nohighlight">\(c_P\)</span> da <span class="math notranslate nohighlight">\(c_V\)</span>:</p>
+<ul class="simple">
+<li><p>gas monoatomici:
+<span class="math notranslate nohighlight">\(l=3,\ c_V=\frac{3}{2}R,\ c_p=\frac{5}{2}R, \gamma = \frac{5}{3}\)</span></p></li>
+<li><p>gas biatomici:
+<span class="math notranslate nohighlight">\(l=5,\ c_V=\frac{5}{2}R,\ c_p=\frac{7}{2}R,\ \gamma = \frac{7}{5}\)</span></p></li>
+</ul>
+<p>Ad esempio l’ossigeno e’ un gas biatomico perché ha una molecola formata
+da due atomi di idrogeno.</p>
+</section>
+<section id="macchina-termica">
+<h2>Macchina Termica<a class="headerlink" href="#macchina-termica" title="Link to this heading">¶</a></h2>
+<p>Una macchina termica lavora tra due sorgenti di calore a due diverse
+temperature <span class="math notranslate nohighlight">\(T_1\)</span> e <span class="math notranslate nohighlight">\(T_2\)</span>. Assumiamo che il sistema sia
+costituito da un gas ideale. La macchina termica sottrae calore dalla
+sorgente più calda, usa parte di quell’energia per produrre lavoro e
+cede alla sorgente fredda una parte del calore.</p>
+<p>Vale:</p>
+<div class="math notranslate nohighlight">
+\[W=Q_A - |Q_C|\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(Q_A\)</span>: calore assorbito</p></li>
+<li><p><span class="math notranslate nohighlight">\(Q_C\)</span>: calore ceduto</p></li>
+<li><p><span class="math notranslate nohighlight">\(W\)</span>: lavoro prodotto dalla macchina</p></li>
+</ul>
+</section>
+<section id="cicli-termodinamici">
+<h2>Cicli termodinamici<a class="headerlink" href="#cicli-termodinamici" title="Link to this heading">¶</a></h2>
+<p>In un percorso termodinamico chiuso, la differenza di energia interna
+sara’ 0: <span class="math notranslate nohighlight">\(\Delta U = U_f - U_i = U(T_f)-U(T_i)=0\)</span> . Disegnando il
+piano <span class="math notranslate nohighlight">\(pV\)</span> si osserva che i cicli percorsi in senso orario hanno
+lavoro positivo (detti cicli termici o macchine termiche) e quelli
+percorsi in senso antiorario hanno lavoro negativo (detti cicli
+frigoriferi o macchine frigorifere).</p>
+<p>Per le macchine termiche, definiamo il <strong>rendimento</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[\eta =^{def} \frac{W}{Q_A}\]</div>
+<p>dove <span class="math notranslate nohighlight">\(Q_A\)</span> e’ il calore assorbito dalla macchina e <span class="math notranslate nohighlight">\(W\)</span> e’ il
+lavoro totale. Allora:</p>
+<div class="math notranslate nohighlight">
+\[\eta = \frac{W}{Q_A}=\frac{Q_A-|Q_C|}{Q_A}=1-\frac{|Q_C|}{Q_A}\]</div>
+<p>dove <span class="math notranslate nohighlight">\(Q_C\)</span> e’ il calore ceduto dalla macchina. Nelle macchine
+frigorifere chiamiamo il <strong>coefficiente di prestazione</strong> come:</p>
+<div class="math notranslate nohighlight">
+\[C.P. = \frac{Q_A}{|W_{entrante}|}\]</div>
+</section>
+<section id="ciclo-di-carnot">
+<h2>Ciclo di Carnot<a class="headerlink" href="#ciclo-di-carnot" title="Link to this heading">¶</a></h2>
+<p>Notiamo anzitutto che un ciclo e’ reversibile se tutte le sue parti sono
+reversibili. Il ciclo di Carnot e’ formato da due isoterme
+<span class="math notranslate nohighlight">\(A\rightarrow B,\ C\rightarrow D\)</span> e due adiabatiche
+<span class="math notranslate nohighlight">\(B\rightarrow C,\ D\rightarrow A\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\Delta U_{TOT}=\Delta U_{AB}+\Delta U_{BC}=0\]</div>
+<div class="math notranslate nohighlight">
+\[Q_{TOT}=nrT_2\ln[\frac{V_B}{V_A}]+nRT_1\ln [\frac{V_D}{V_C}]\]</div>
+<div class="math notranslate nohighlight">
+\[W_{TOT}=W_{AB}+W_{CD}\]</div>
+<p>Possiamo calcolare il rendimento:</p>
+<div class="math notranslate nohighlight">
+\[\eta = 1 -\frac{|Q_C|}{Q_A}=1-\frac{nrT_1\ln [\frac{V_D}{V_C}]}{nrT_2\ln [\frac{V_B}{V_A}]}\]</div>
+<p>Osserviamo che sapendo che <span class="math notranslate nohighlight">\(p_DV_D^\gamma = p_AV_A^\gamma\)</span>,
+<span class="math notranslate nohighlight">\(p_BV_V^\gamma\)</span>, <span class="math notranslate nohighlight">\(p_AV_A=p_BV_B\)</span> e <span class="math notranslate nohighlight">\(p_CV_C=p_DV_D\)</span>
+allora <span class="math notranslate nohighlight">\(\frac{V_D}{V_C}=\frac{V_B}{V_A}\)</span>. Allora i logaritmi si
+semplificano ed otteniamo:</p>
+<div class="math notranslate nohighlight">
+\[\eta = 1-\frac{T_1}{T_2}\]</div>
+</section>
+<section id="ciclo-di-otto">
+<h2>Ciclo di Otto<a class="headerlink" href="#ciclo-di-otto" title="Link to this heading">¶</a></h2>
+<p>Il ciclo di otto e’ caratterizzato da una isobara, una adiabatica, una
+isocora, una adiabatica e un’altra isocora.</p>
+<div class="math notranslate nohighlight">
+\[\eta = 1-\frac{|T_A-T_B|}{T_C-T_B}\]</div>
+</section>
+<section id="sistema-reversibile-definizione">
+<h2>Sistema Reversibile Definizione<a class="headerlink" href="#sistema-reversibile-definizione" title="Link to this heading">¶</a></h2>
+<p>Una trasformazione si dice <strong>reversibile</strong> quando e’ possibile riportare
+allo stato iniziale <strong>sia il sistema, sia il sistema esterno</strong>.</p>
+</section>
+<section id="seconda-legge-della-termodinamica">
+<h2>Seconda legge della termodinamica<a class="headerlink" href="#seconda-legge-della-termodinamica" title="Link to this heading">¶</a></h2>
+<section id="enunciato-di-kelvin-plank">
+<h3>Enunciato di Kelvin-Plank<a class="headerlink" href="#enunciato-di-kelvin-plank" title="Link to this heading">¶</a></h3>
+<p>Non e’ possibile costruire una macchina il cui <strong>unico</strong> risultato sia
+prendere del calore da una sorgente e trasformarlo interamente in
+lavoro.</p>
+</section>
+</section>
+<section id="enunciato-di-clausius">
+<h2>Enunciato di Clausius<a class="headerlink" href="#enunciato-di-clausius" title="Link to this heading">¶</a></h2>
+<p>Non esiste nessuna trasformazione termodinamica il cui <strong>unico</strong> effetto
+sia trasferire calore da una sorgente ad un’altra sorgente a temperatura
+più calda.</p>
+<p>Questi sono dei principi, dunque sono indimostrabili. Proviamo quindi a
+dimostrare l’equivalenza dei due enunciati.</p>
+<p>Assumiamo che esista una macchina che nega l’enunciato di Clausius,
+dunque la macchina e’ in grado di trasferire calore <span class="math notranslate nohighlight">\(Q_1\)</span> da una
+sorgente <span class="math notranslate nohighlight">\(T_1\)</span> and un’altra <span class="math notranslate nohighlight">\(Q_2\)</span> più calda
+<span class="math notranslate nohighlight">\(T_2 &gt; T_1\)</span> come unico effetto. Costruisco ora una seconda
+macchina <span class="math notranslate nohighlight">\(DISI\)</span> che prende del calore <span class="math notranslate nohighlight">\(Q_2\)</span> da <span class="math notranslate nohighlight">\(T_2\)</span> e
+trasferisce <span class="math notranslate nohighlight">\(-|Q_{1_{DISI}}|\)</span> calore a <span class="math notranslate nohighlight">\(T_1\)</span> producendo
+lavoro. Osserviamo che questa macchina e’ equivalente alla macchina che
+dalla sorgente <span class="math notranslate nohighlight">\(T_1\)</span> trasferisce <span class="math notranslate nohighlight">\(Q_1 - |Q_{1_{DISI}}|\)</span>
+calore producendo lavoro. Il calore che scambia a <span class="math notranslate nohighlight">\(T_2\)</span> e’ pari a
+<span class="math notranslate nohighlight">\(Q_2 - Q_2 = 0\)</span>. Dunque il suo unico risultato e’ produrre lavoro,
+che nega l’enunciato di Kelvin-Plank. Allora i due enunciati sono
+equivalenti.</p>
+<p>Dimostriamo ora l’inverso. Assumiamo di avere una macchina negante
+l’enunciato di Kelvin-Plank che da una temperatura <span class="math notranslate nohighlight">\(T_2\)</span> trasforma
+<span class="math notranslate nohighlight">\(Q_2&gt;0\)</span> in lavoro <span class="math notranslate nohighlight">\(W\)</span> come unico effetto. Costruisco ora una
+seconda macchina <span class="math notranslate nohighlight">\(DISI\)</span> che prende <span class="math notranslate nohighlight">\(Q_{1_{DISI}}\)</span> da una
+sorgente <span class="math notranslate nohighlight">\(T_1 &lt; T_2\)</span> e dal lavoro <span class="math notranslate nohighlight">\(W\)</span> della prima macchina,
+producendo <span class="math notranslate nohighlight">\(-|Q_{2_{DISI}}|=Q_2\)</span>. Queste due equivalgono ad una
+macchina che prende <span class="math notranslate nohighlight">\(Q_{1_{DISI}}\)</span> calore da <span class="math notranslate nohighlight">\(T_1\)</span> e
+trasferisce <span class="math notranslate nohighlight">\(-|Q_{2_{DISI}}|+Q_2\)</span> a <span class="math notranslate nohighlight">\(T_2&gt;T_1\)</span> . Infatti
+<span class="math notranslate nohighlight">\((1)\ |W|+|Q_{1_{DISI}}|=-|Q_{2_{DISI}}|\)</span> dove il segno del lavoro
+e’ negativo in quanto entrante alla macchina <span class="math notranslate nohighlight">\(DISI\)</span>. Dato che
+nella prima macchina, <span class="math notranslate nohighlight">\(Q_2\)</span> si trasforma completamente in lavoro
+<span class="math notranslate nohighlight">\(W\)</span>, vale <span class="math notranslate nohighlight">\((2)\ Q_2=W\)</span>. Allora:</p>
+<div class="math notranslate nohighlight">
+\[-|Q_{2_{DISI}}|+Q_2=^{(2)}-|Q_{2_{DISI}}| + W =^{(1)} -|Q_{2_{DISI}}|-|Q_{1_{DISI}}|+|Q_{2_{DISI}}|\]</div>
+<div class="math notranslate nohighlight">
+\[=-|Q_{1_{DISI}}|\]</div>
+<p>Questa macchina nega l’enunciato di Clausius.</p>
+</section>
+<section id="teorema-di-carnot">
+<h2>Teorema di Carnot<a class="headerlink" href="#teorema-di-carnot" title="Link to this heading">¶</a></h2>
+<p>Presa una macchina qualsiasi <span class="math notranslate nohighlight">\(X\)</span> che lavora tra due temperature
+<span class="math notranslate nohighlight">\(T_1\)</span> e <span class="math notranslate nohighlight">\(T_2\)</span> e un’altra macchina <strong>reversibile</strong> <span class="math notranslate nohighlight">\(R\)</span>
+che lavora sulle stesse temperature, allora vale che per le loro
+efficienze:</p>
+<div class="math notranslate nohighlight">
+\[\eta_{X(T_1, T_2)}\le \eta_{R(T_1, T_2)}\]</div>
+<p>Dove:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(&lt;\)</span> vale se <span class="math notranslate nohighlight">\(X\)</span> e’ irreversibile</p></li>
+<li><p><span class="math notranslate nohighlight">\(=\)</span> vale se <span class="math notranslate nohighlight">\(X\)</span> e’ reversibile</p></li>
+</ul>
+<p>Da notare che tramite passaggi algebrici possiamo ottenere la seguente
+formula:</p>
+<div class="math notranslate nohighlight">
+\[1-\frac{|Q_1|}{Q_2}\le 1-\frac{T_1}{T_2} \rightarrow \frac{|Q_1|}{Q_2}\ge \frac{T_1}{T_2}\rightarrow -\frac{Q_1}{Q_2} \ge \frac{T_1}{T_2} \rightarrow \frac{Q_1}{T_1} +\frac{Q_2}{T_2} \le 0\]</div>
+<p>Dimostrazione: Procediamo per assurdo. Assumiamo di avere una macchina
+<span class="math notranslate nohighlight">\(x\)</span> che trasferisce <span class="math notranslate nohighlight">\(Q_1^x\)</span> calore a <span class="math notranslate nohighlight">\(T_1\)</span> prendendo
+<span class="math notranslate nohighlight">\(Q_2^x\)</span> calore da <span class="math notranslate nohighlight">\(T_2 &gt; T_1\)</span> e producendo lavoro <span class="math notranslate nohighlight">\(W\)</span>.
+Costruisco una seconda macchina <span class="math notranslate nohighlight">\(R\)</span> simile alla prima ma
+reversibile, dove prendo <span class="math notranslate nohighlight">\(Q_2^R\)</span> da <span class="math notranslate nohighlight">\(T_2 &gt; T_1\)</span> e do
+<span class="math notranslate nohighlight">\(Q_1^R\)</span> a <span class="math notranslate nohighlight">\(T_1\)</span> producendo lo stesso lavoro <span class="math notranslate nohighlight">\(W\)</span>. Vale:</p>
+<div class="math notranslate nohighlight">
+\[Q_2^x - |Q_1^x| = W\]</div>
+<div class="math notranslate nohighlight">
+\[Q_2^R - |Q_1^R|= W\]</div>
+<p>Uniamo ora la macchina <span class="math notranslate nohighlight">\(x\)</span> alla versione reversa di <span class="math notranslate nohighlight">\(R\)</span> in
+una nuova macchina <span class="math notranslate nohighlight">\(ABS\)</span> tale che il lavoro <span class="math notranslate nohighlight">\(|W|\)</span> di
+<span class="math notranslate nohighlight">\(x\)</span> entra in <span class="math notranslate nohighlight">\(R\)</span> come <span class="math notranslate nohighlight">\(-|W|\)</span>. Questa macchina prenderà
+<span class="math notranslate nohighlight">\(|Q^{ABS}|=|Q_1^R|-|Q_1^x|\)</span> da <span class="math notranslate nohighlight">\(T_1\)</span> e cederà
+<span class="math notranslate nohighlight">\(-|Q^{ABS}| = |Q_2^x| - |Q_2^R|\)</span> a <span class="math notranslate nohighlight">\(T_2&gt;T_1\)</span>, infatti vale:</p>
+<div class="math notranslate nohighlight">
+\[|Q_2^x|-|Q_1^x|=|Q_2^R|-|Q_1^R|\]</div>
+<div class="math notranslate nohighlight">
+\[|Q_2^x|-|Q_2^R|=|Q_1^x|-|Q_1^R|\ (1)\]</div>
+<p>Per assurdo, supponiamo che <span class="math notranslate nohighlight">\(\eta_x &gt; \eta_R\)</span>, allora:</p>
+<div class="math notranslate nohighlight">
+\[\frac{W}{Q_2^x}&gt;\frac{W}{Q_2^R}\rightarrow Q_2^x &lt; Q_2^R \rightarrow Q_2^x - Q_2^R &lt; 0\ (2)\]</div>
+<p>Tuttavia <span class="math notranslate nohighlight">\((2)\)</span> viola <span class="math notranslate nohighlight">\((1)\)</span>.</p>
+<p>Se assumiamo <span class="math notranslate nohighlight">\(x\)</span> come reversibile, e per assurdo
+<span class="math notranslate nohighlight">\(\eta_{x^R} &lt; \eta_{R}\)</span> dimostriamo che questo e’ impossibile, ed
+e’ impossibile anche l’assurdo precedente. Dunque
+<span class="math notranslate nohighlight">\(\eta_{x^R}=\eta_R\)</span>.</p>
+<section id="corollario">
+<h3>Corollario<a class="headerlink" href="#corollario" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Osserviamo che in natura esiste un’efficienza massima che e’ data
+dalla temperatura iniziale e quella finale:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\eta_{X(T_1, T_2)}\le \eta_{MAX(T_1, T_2)}=1-\frac{T_1}{T_2}\]</div>
+</section>
+</section>
+<section id="teorema-di-clausius">
+<h2>Teorema di Clausius<a class="headerlink" href="#teorema-di-clausius" title="Link to this heading">¶</a></h2>
+<p>Il <strong>teorema di Clausius</strong> estende il teorema di Carnot ad <span class="math notranslate nohighlight">\(n\)</span>
+sorgenti:</p>
+<div class="math notranslate nohighlight">
+\[\frac{Q_1}{T_1}+\frac{Q_2}{T_2}\le 0\rightarrow \sum_{i=1}^N \frac{Q_i}{T_i}\le 0 \rightarrow \oint \frac{dQ}{T}\le 0\]</div>
+<p>Si osserva che per le <strong>reversibili</strong> vale:</p>
+<div class="math notranslate nohighlight">
+\[\oint \frac{dQ}{T}=0\]</div>
+<p>Questa e’ una primitiva importante, simile all’energia potenziale
+discussa in precedenza in riferimento al lavoro delle forze
+conservative. Infatti nel lavoro delle forze conservative vale che
+l’integrale in una linea chiusa vale zero, e che esiste una primitiva
+detta energia potenziale. Il teorema di Clausius per le <strong>reversibili</strong>
+riprende questo concetto. Infatti, presi due percorsi diversi, ossia
+trasformazioni differenti, vale che:</p>
+<div class="math notranslate nohighlight">
+\[\oint \frac{dQ}{T}=\int_{(1)A}^B{\frac{dQ}{T}}+\int_{(2)B}^A{\frac{dQ}{T}}=0\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{(1)A}^B \frac{dQ}{T}=-\int_{(2)B}^A{\frac{dQ}{T}}\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{(1)A}^B\frac{dQ}{T}=\int_{(2)A}^B\frac{dQ}{T}\]</div>
+<p>Posso definire una primitiva <span class="math notranslate nohighlight">\(F\)</span> tale che:</p>
+<div class="math notranslate nohighlight">
+\[\int_A^B \frac{dQ}{T}=F(A)-F(B)\]</div>
+<p>osserviamo che questa e’ una funzione di stato, ossia dipende solo dai
+punti <span class="math notranslate nohighlight">\(A\)</span> e <span class="math notranslate nohighlight">\(B\)</span>.</p>
+</section>
+<section id="entropia">
+<h2>Entropia<a class="headerlink" href="#entropia" title="Link to this heading">¶</a></h2>
+<p>Da qui possiamo definire l’entropia delle <strong>trasformazioni reversibili</strong>
+come:</p>
+<div class="math notranslate nohighlight">
+\[S\ |\ \Delta S_{A\rightarrow B}=S_B-S_A =^{def}\int_A^B \frac{dQ}{T}\]</div>
+<p>o usando il differenziale:</p>
+<div class="math notranslate nohighlight">
+\[dS=^{def}\frac{dQ}{T}\]</div>
+<div class="math notranslate nohighlight">
+\[udm\{ S \}=\frac{1J}{1K}\]</div>
+<p>Da notare che <span class="math notranslate nohighlight">\(dQ\)</span> non e’ un differenziale esatto (dipende dal
+percorso), mentre <span class="math notranslate nohighlight">\(dS\)</span> lo e’. Notiamo inoltre che l’entropia e’
+una grandezza <em>estensiva</em>, infatti aumentando la massa, l’entropia
+aumenta in proporzione.</p>
+<section id="corollario-1">
+<span id="id1"></span><h3>Corollario<a class="headerlink" href="#corollario-1" title="Link to this heading">¶</a></h3>
+<p>Assumiamo di avere un sistema isolato ed una trasformazione ciclica
+irreversibile. Più precisamente, questa trasformazione e’ formata da una
+parte reversibile <span class="math notranslate nohighlight">\(A\rightarrow B\)</span> ed una parte irreversibile
+<span class="math notranslate nohighlight">\(B\rightarrow A\)</span>. Infatti vale <span class="math notranslate nohighlight">\(\oint \frac{dQ}{T}&lt;0\)</span>. Vale:</p>
+<div class="math notranslate nohighlight">
+\[\int_{(rev)B}^A \frac{dQ}{T}+\int_{(irrev)A}^B \frac{dQ}{T}&lt;0\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{(rev)B}^A \frac{dQ}{T}&lt;-\int_{(irrev)A}^B \frac{dQ}{T}&lt;0\]</div>
+<div class="math notranslate nohighlight">
+\[\int_{(rev)A}^B \frac{dQ}{T}&gt;\int_{(irrev)A}^B \frac{dQ}{T}\]</div>
+<div class="math notranslate nohighlight">
+\[\Delta S_{A\rightarrow B}&gt;\int_{(irrev)A}^B\frac{dQ}{T}\]</div>
+<p>Osserviamo che qualora il ciclo non fosse reversibile, siamo in grado di
+calcolare solo il limite superiore, che e’ sicuramente più piccolo
+dell’entropia della trasformazione reversibile.</p>
+</section>
+</section>
+<section id="teorema-dellentropia">
+<h2>Teorema dell’Entropia<a class="headerlink" href="#teorema-dellentropia" title="Link to this heading">¶</a></h2>
+<p>Si assume che ci si trovi in un sistema isolato (ad esempio,
+l’universo), dunque non vi e’ scambio di materia ed energia. Allora, per
+quanto visto precedentemente
+<span class="math notranslate nohighlight">\(\Delta S_{A\rightarrow B}\ge \int_A^B \frac{dQ}{T}\)</span>, vale:</p>
+<div class="math notranslate nohighlight">
+\[\Delta S_{A\rightarrow B}\ge 0\]</div>
+<p>Dunque, in un sistema isolato, l’entropia non può diminuire. Nel sistema
+isolato per eccellenza, l’universo, vale:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dS_{universo}}{dt}\ge0\]</div>
+</section>
+<section id="processi-irreversibili">
+<h2>Processi Irreversibili<a class="headerlink" href="#processi-irreversibili" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>espansione libera di un gas: trasformazione isoterma non reversibile,
+<span class="math notranslate nohighlight">\(W=0,\ Q=0,\ \Delta U=0, \Delta S_u=nRln[\frac{V_f}{V_i}]\)</span></p>
+<ul>
+<li><p>Possiamo connettere questa trasformazione irreversibile con una
+reversibile <span class="math notranslate nohighlight">\(R\)</span>, allora vale
+<span class="math notranslate nohighlight">\(W_R=nRTln[\frac{V_f}{V_i}],\ Q_R=W_R\)</span></p></li>
+<li><p>Dunque <span class="math notranslate nohighlight">\(W_R - W = T\Delta S_u\)</span></p></li>
+</ul>
+</li>
+<li><p>passaggio di calore da una sorgente calda ad una sorgente fredda</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(W=0,\ \Delta S_u = -\frac{Q}{T_2} + \frac{Q}{T_1}\)</span></p></li>
+<li><p>Usando una trasformazione reversibile invece:
+<span class="math notranslate nohighlight">\(W_R = \eta _R Q_R = Q(1-\frac{T_1}{T_2})\)</span></p></li>
+<li><p>Allora <span class="math notranslate nohighlight">\(W_R-W=T_1\Delta S_u\)</span></p></li>
+</ul>
+</li>
+<li><p>Una macchina irreversibile che lavora tra due sorgenti <span class="math notranslate nohighlight">\(Q_1\)</span> e
+<span class="math notranslate nohighlight">\(Q_2\)</span> con <span class="math notranslate nohighlight">\(T_1 &lt; T_2\)</span> e producendo <span class="math notranslate nohighlight">\(W&gt;0\)</span> lavoro
+prendendo da <span class="math notranslate nohighlight">\(Q_2\)</span> e cedendo a <span class="math notranslate nohighlight">\(Q_1\)</span> (classica macchina
+termica).</p>
+<ul>
+<li><p>Per il teorema di Carnot: <span class="math notranslate nohighlight">\(W_R &gt; W\)</span></p></li>
+<li><p>Allora
+<span class="math notranslate nohighlight">\(W_R-W=Q_2(1-\frac{T_1}{T_2})-(Q_1+Q_2)= T_1(-\frac{Q_1}{T_1} - \frac{Q_2}{T_2})= T_1\Delta S_u\)</span></p></li>
+</ul>
+</li>
+</ul>
+<p>Notiamo che:</p>
+<div class="math notranslate nohighlight">
+\[W_R - W = T_1\Delta S_u\]</div>
+<p>Osservando che <span class="math notranslate nohighlight">\(W_R - W\)</span> e’ energia, e’ come se vi fosse una certa
+energia che viene “sprecata” dalla trasformazione irreversibile.
+Chiamiamo questa <strong>energia inutilizzata</strong>:</p>
+<div class="math notranslate nohighlight">
+\[E_{in} = T_0 \Delta S_u\]</div>
+<p>Si potrebbe dire che l’universo e’ un grande spreco di energia.</p>
+</section>
+<section id="diagrammi-t-s">
+<h2>Diagrammi T S<a class="headerlink" href="#diagrammi-t-s" title="Link to this heading">¶</a></h2>
+<p>E’ comodo rappresentare lo stato termodinamico di un sistema con il
+grafico temperatura-entropia. Il cambiamento di entropia disegnerà una
+curva, dove l’area sottesa rappresenta la quantità di calore scambiata.</p>
+</section>
+<section id="definizione-statistica-di-entropia">
+<h2>Definizione statistica di entropia<a class="headerlink" href="#definizione-statistica-di-entropia" title="Link to this heading">¶</a></h2>
+<p>Supponiamo di avere un sistema termodinamico composto da 6 componenti.
+Assumiamo che ogni componente abbia due stati energetici <span class="math notranslate nohighlight">\(S_1\)</span> e
+<span class="math notranslate nohighlight">\(S_2\)</span>. Definisco come variabile di stato <span class="math notranslate nohighlight">\(S\)</span> il numero di
+componenti con stato <span class="math notranslate nohighlight">\(S_2\)</span>. Contiamo il numero di combinazioni
+<span class="math notranslate nohighlight">\(N\)</span> di ogni valore di <span class="math notranslate nohighlight">\(S\)</span>, vale:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">S</span> <span class="n">N</span>
+<span class="mi">0</span> <span class="mi">1</span>
+<span class="mi">1</span> <span class="mi">6</span>
+<span class="mi">2</span> <span class="mi">15</span>
+<span class="mi">3</span> <span class="mi">30</span>
+<span class="mi">4</span> <span class="mi">15</span>
+<span class="mi">5</span> <span class="mi">6</span>
+<span class="mi">6</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>La definizione statistica dell’entropia vale:</p>
+<div class="math notranslate nohighlight">
+\[S=^{def}K_b ln(N)\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(N\)</span>: numero di stati del macrostato che stiamo considerando</p></li>
+</ul>
+<p>L’entropia e’ dunque la quantificazione di raggiungere uno stato con
+maggiore probabilità. Infatti:</p>
+<div class="math notranslate nohighlight">
+\[\Delta S_u \ge 0\]</div>
+<div class="math notranslate nohighlight">
+\[K_B \ln [N_f] - K_b \ln[N_i] \ge 0\]</div>
+<div class="math notranslate nohighlight">
+\[K_B \ln[\frac{N_f}{N_i}]\ge 0\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{N_f}{N_i}\ge1\]</div>
+<div class="math notranslate nohighlight">
+\[N_f \ge N_i\]</div>
+</section>
+</section>
+<section id="equazioni">
+<h1>Equazioni<a class="headerlink" href="#equazioni" title="Link to this heading">¶</a></h1>
+<section id="importanti-risultati-teorici">
+<h2>Importanti risultati teorici<a class="headerlink" href="#importanti-risultati-teorici" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>3 leggi della dinamica: principio di inerzia e i sistemi inerziali,
+legge di Netwon, legge di azione-reazione.</p></li>
+<li><p>Forza nei sistemi di riferimento non inerziale
+<span class="math notranslate nohighlight">\(\vec{F}=m(\vec{a}+\vec{a}_T)\)</span></p></li>
+<li><p>Teorema delle forze vive: <span class="math notranslate nohighlight">\(\Delta E_k = W\)</span></p></li>
+<li><p>Conservazione dell’energia meccanica
+<span class="math notranslate nohighlight">\(\Delta E_m = W_{F.\ Non\ Conservative}\)</span></p></li>
+<li><p>Teorema del centro di massa: <span class="math notranslate nohighlight">\(\vec{F}_{cm}=M\vec{a}_{cm}\)</span></p></li>
+<li><p>Conservazione della quantità’ di moto per gli urti</p></li>
+<li><p>Forza di Gravitazione:
+<span class="math notranslate nohighlight">\(\vec{F}_G\frac{m_{1G}m_{2G}}{r^2}\hat{r}\)</span></p></li>
+<li><p>Prima legge della termodinamica: <span class="math notranslate nohighlight">\(\Delta U=Q-W\)</span>,
+<span class="math notranslate nohighlight">\(dU=\delta Q-\delta W\)</span></p></li>
+<li><p>Convenzione dei segni nella termodinamica</p></li>
+<li><p>Due enunciati della seconda legge della termodinamica e la
+dimostrazione dell’equivalenza</p></li>
+<li><p>Teorema di Carnot</p></li>
+<li><p>Teorema di Kalusius</p></li>
+<li><p>teorema dell’entropia</p></li>
+<li><p>Equazione di stato dei gas <span class="math notranslate nohighlight">\(pV=NK_BT\)</span></p></li>
+<li><p>Relazione di Mayer <span class="math notranslate nohighlight">\(c_p - c_v = R\)</span></p></li>
+<li><p>Teoria cinetica dei gas: <span class="math notranslate nohighlight">\(U=\frac{l}{2}K_B T\)</span></p></li>
+</ul>
+</section>
+<section id="definizioni-importanti-1">
+<span id="id2"></span><h2>Definizioni importanti<a class="headerlink" href="#definizioni-importanti-1" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Definizione di lavoro: <span class="math notranslate nohighlight">\(dW=\vec{F} * d{l}\)</span></p></li>
+<li><p>Potenza: <span class="math notranslate nohighlight">\(P=\frac{dW}{dt}\)</span></p></li>
+<li><p>Per le forze conservative, <span class="math notranslate nohighlight">\(\Delta U = -W\)</span></p></li>
+<li><p>Energia cinetica: <span class="math notranslate nohighlight">\(E_k = \frac{1}{2}mv^2\)</span></p></li>
+<li><p>Energia meccanica: <span class="math notranslate nohighlight">\(E_m = E_k + U\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\vec{x}_{CM}=\frac{\sum_{i=1}^N m_ix_i}{\sum_{i=1}^N m_i}\)</span></p></li>
+<li><p>Definizione Urti elastici</p></li>
+<li><p>Espansione libera dei gas: <span class="math notranslate nohighlight">\(U=U(T)\)</span></p></li>
+<li><p>Temperatura assoluta</p></li>
+<li><p>Stato termodinamico, funzione di stato</p></li>
+<li><p>Definizione di entropia
+<span class="math notranslate nohighlight">\(\Delta S_u=\int_{a\ (dev)}^b \frac{dQ}{T}\)</span></p></li>
+<li><p>legge di Avogadro</p></li>
+<li><p>Rappresentazione delle macchine termiche</p></li>
+</ul>
+</section>
+<section id="utili-negli-esercizi">
+<h2>Utili negli esercizi<a class="headerlink" href="#utili-negli-esercizi" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>nel caso degli urti elastici:</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(v_{1f}=\frac{m_1-m_2}{m_1+m_2}v_{1i}+\frac{2m_2}{m_1+m_2}v_{2i}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(v_{2f}=\frac{m_2-m_1}{m_1+m_2}v_{2i}+\frac{2m_1}{m_1+m_2}v_{1i}\)</span>
+Tutto il resto</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eigenvalues-and-eigenvectors.html">Eigenvalues and Eigenvectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-basics.html">Probability Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lagrange-dual-function.html">The Lagrange dual Funciton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Introduzione</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#analisi-di-algoritmi">Analisi di algoritmi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#ordinamento">Ordinamento</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#analisi-ammortizzata">Analisi ammortizzata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#alberi">Alberi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#hashing">Hashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#grafi">Grafi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#strutture-dati-speciali">Strutture dati speciali</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#divide-et-impera">Divide et Impera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#dynamic-programming">Dynamic Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#shortest-path">Shortest Path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#greedy">Greedy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#disjoint-sets">Disjoint sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#backtracking">Backtracking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#teoria-dellnp-completezza">Teoria dell’NP-completezza</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#riduzioni">Riduzioni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#tecniche-risolutive-per-problemi-intrattabili">Tecniche risolutive per problemi intrattabili</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#local-search">Local search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#algoritmi-probabilistici">Algoritmi Probabilistici</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#ordinamento-ii">Ordinamento II</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dinamica">Dinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lavoro-ed-energia">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#termodinamica">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#equazioni">Equazioni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="algorithms.html" title="previous chapter">Introduzione</a></li>
+      <li>Next: <a href="electronics.html" title="next chapter">Electronics</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/physics.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

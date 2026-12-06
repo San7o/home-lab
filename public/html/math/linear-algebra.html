@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Linear Algebra &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Probability Theory" href="probability-theory.html" />
+    <link rel="prev" title="Foundations of mathematics" href="foundations.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="linear-algebra">
+<h1>Linear Algebra<a class="headerlink" href="#linear-algebra" title="Link to this heading">¶</a></h1>
+<p>Linear algebra is the study of vectors and certain rules to manipulate
+vectors.</p>
+<section id="groups">
+<h2>Groups<a class="headerlink" href="#groups" title="Link to this heading">¶</a></h2>
+<p>Consider a set <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> and an operation
+<span class="math notranslate nohighlight">\(\otimes : \mathcal{G} \times
+\mathcal{G} \to \mathcal{G}\)</span> defined on <span class="math notranslate nohighlight">\(\mathcal{G}\)</span>. Then
+<span class="math notranslate nohighlight">\(G := (\mathcal{G},
+\otimes)\)</span> is called a group if the following hold:</p>
+<ul class="simple">
+<li><p>Closure of <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> under <span class="math notranslate nohighlight">\(\otimes\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\forall x,y \in \mathcal{G} : x \otimes y \in \mathcal{G}\]</div>
+<ul class="simple">
+<li><p>Associativity:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\forall x,y,z \in \mathcal{G} : (x \otimes y) \otimes z = x \otimes (y \otimes z)\]</div>
+<ul class="simple">
+<li><p>Neutral element:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\exists e \in \mathcal{G}\ \forall x \in \mathcal{G} : x \otimes e = x \text{ and } e \otimes x = x\]</div>
+<ul class="simple">
+<li><p>Inverse element:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\forall x \in \mathcal{G}\ \exists y \in \mathcal{G} : x \otimes y = e \text{ and } y \otimes x = e,\]</div>
+<p>where <span class="math notranslate nohighlight">\(e\)</span> is the neutral element. We often write <span class="math notranslate nohighlight">\(x^{-1}\)</span> to
+denote the inverse element of <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</section>
+<section id="vector-space">
+<h2>Vector Space<a class="headerlink" href="#vector-space" title="Link to this heading">¶</a></h2>
+<p>A real-valued vector space <span class="math notranslate nohighlight">\(V = (\mathcal{V}, +, \cdot)\)</span> is a set
+<span class="math notranslate nohighlight">\(\mathcal{V}\)</span> with two operations</p>
+<div class="math notranslate nohighlight">
+\[+: \mathcal{V} \times \mathcal{V} \to \mathcal{V}\]</div>
+<div class="math notranslate nohighlight">
+\[\cdot : \mathbb{R} \times \mathcal{V} \to \mathcal{V}\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((\mathcal{V}, +)\)</span> is an Abelian group.</p></li>
+<li><p>Distributivity:</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\forall \lambda \in \mathbb{R}, x,y \in \mathcal{V} : \lambda \cdot (x+y) =
+\lambda \cdot x + \lambda \cdot y\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\forall \lambda,\psi \in \mathbb{R}, x \in \mathcal{V} : (\lambda+\psi)
+\cdot x = \lambda \cdot x + \psi \cdot x\)</span></p></li>
+</ul>
+</li>
+<li><p>Associativity (outer operation):
+<span class="math notranslate nohighlight">\(\forall \lambda,\psi \in \mathbb{R}, x \in
+\mathcal{V} : \lambda \cdot (\psi \cdot x) = (\lambda\psi) \cdot x\)</span></p></li>
+<li><p>Neutral element with respect to the outer operation:
+<span class="math notranslate nohighlight">\(\forall x \in
+\mathcal{V} : 1 \cdot x = x\)</span></p></li>
+</ul>
+<p>The elements <span class="math notranslate nohighlight">\(x \in V\)</span> are called vectors. The neutral element of
+<span class="math notranslate nohighlight">\((\mathcal{V},
++)\)</span> is the zero vector <span class="math notranslate nohighlight">\(0 = [0,\ldots,0]^\top\)</span>, and the inner
+operation <span class="math notranslate nohighlight">\(+\)</span> is called vector addition. The elements
+<span class="math notranslate nohighlight">\(\lambda \in \mathbb{R}\)</span> are called scalars and the outer
+operation <span class="math notranslate nohighlight">\(\cdot\)</span> is a multiplication by scalars.</p>
+</section>
+<section id="matrices">
+<h2>Matrices<a class="headerlink" href="#matrices" title="Link to this heading">¶</a></h2>
+<section id="matrix-definition">
+<h3>Matrix Definition<a class="headerlink" href="#matrix-definition" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(m, n \in \mathbb{N}\)</span>, a real-valued <span class="math notranslate nohighlight">\((m, n)\)</span> <em>matrix</em>
+<span class="math notranslate nohighlight">\(A\)</span> is an <span class="math notranslate nohighlight">\(m \cdot n\)</span> tuple of elements
+<span class="math notranslate nohighlight">\(a_{ij},\ i=1, ..., m,\ j=1, ..., n\)</span> which is ordered according to
+a rectangular scheme consisting of <span class="math notranslate nohighlight">\(m\)</span> rows and <span class="math notranslate nohighlight">\(n\)</span> columns.</p>
+<p>By convention, <span class="math notranslate nohighlight">\((1, n)\)</span>-matrices are called <em>rows</em> and
+<span class="math notranslate nohighlight">\((m, 1)\)</span>-matrices are called <em>columns</em>.</p>
+<p><span class="math notranslate nohighlight">\(\mathbb{R}^{m\times n}\)</span> is the set of all real-valued
+<span class="math notranslate nohighlight">\((m, n)\)</span>-matrices.</p>
+</section>
+<section id="matrix-addition">
+<h3>Matrix addition<a class="headerlink" href="#matrix-addition" title="Link to this heading">¶</a></h3>
+<p>The sum of two matrices <span class="math notranslate nohighlight">\(A \in \mathbb{R}^{m\times n}\)</span> is defined
+as the element-wise sum.</p>
+</section>
+<section id="matrix-multiplication">
+<h3>Matrix multiplication<a class="headerlink" href="#matrix-multiplication" title="Link to this heading">¶</a></h3>
+<p>For matrices <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{m\times n}\)</span>,
+<span class="math notranslate nohighlight">\(B\in \mathbb{R}^{n\times k}\)</span>, the elements <span class="math notranslate nohighlight">\(c_{ij}\)</span> of the
+product <span class="math notranslate nohighlight">\(C = AB \in \mathbb{R}^{m\times k}\)</span> are computed as:</p>
+<div class="math notranslate nohighlight">
+\[c_{ij} = \sum_{l=1}^n a_{il}b_{lj} \qquad i=1, ..., m \qquad j=1, ..., k\]</div>
+</section>
+<section id="identity-matrix">
+<h3>Identity matrix<a class="headerlink" href="#identity-matrix" title="Link to this heading">¶</a></h3>
+<p>In <span class="math notranslate nohighlight">\(\mathbb{R}^{n\times n}\)</span>, we define the <em>identity matrix</em> as
+the <span class="math notranslate nohighlight">\(n\times
+n\)</span>-matrix containing 1 on the diagonal and 0 everywhere else.</p>
+</section>
+<section id="properties">
+<h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">¶</a></h3>
+<p>Here are some properties of matrices:</p>
+<ul>
+<li><p>associativity:
+<span class="math notranslate nohighlight">\(\forall A \in \mathbb{R}^{m\times n},B\in \mathbb{R}^{n\times p}, C\in \mathbb{R}^{p\times q}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(AB)C = A(BC)\]</div>
+</li>
+<li><p>distributivity:
+<span class="math notranslate nohighlight">\(\forall A \in \mathbb{R}^{m\times n},B\in \mathbb{R}^{n\times p}, C\in \mathbb{R}^{p\times q}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(A+B)C = AC + BC\]</div>
+<div class="math notranslate nohighlight">
+\[A(C+D) = AC + AD\]</div>
+</li>
+<li><p>Multiplication with the identity matrix:
+<span class="math notranslate nohighlight">\(\forall A \in \mathbb{R}^{m\times n}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[I_m A = AI_n = A\]</div>
+</li>
+</ul>
+</section>
+<section id="inverse-matrix">
+<h3>Inverse matrix<a class="headerlink" href="#inverse-matrix" title="Link to this heading">¶</a></h3>
+<p>Consider a square matrix <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{n\times n}\)</span>. Let matrix
+<span class="math notranslate nohighlight">\(B\in
+\mathbb{R}^{n\times n}\)</span> have the property that <span class="math notranslate nohighlight">\(AB = I_n = BA\)</span>.
+<span class="math notranslate nohighlight">\(B\)</span> is called the <em>inverse</em> of <span class="math notranslate nohighlight">\(A\)</span> and is denoted by
+<span class="math notranslate nohighlight">\(A^{-1}\)</span>.</p>
+</section>
+<section id="transpose-matrix">
+<h3>Transpose matrix<a class="headerlink" href="#transpose-matrix" title="Link to this heading">¶</a></h3>
+<p>For <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{m\times n}\)</span> the matrix
+<span class="math notranslate nohighlight">\(B\in \mathbb{R}^{n\times m}\)</span> with <span class="math notranslate nohighlight">\(b_{ij} = a_{ji}\)</span> is
+called the <em>transpose</em> of A. We write <span class="math notranslate nohighlight">\(B = A^T\)</span>.</p>
+</section>
+<section id="symmetric-matrix">
+<h3>Symmetric matrix<a class="headerlink" href="#symmetric-matrix" title="Link to this heading">¶</a></h3>
+<p>A matrix <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{n\times n}\)</span> is <em>symmetric</em> if
+<span class="math notranslate nohighlight">\(A=A^T\)</span>.</p>
+</section>
+</section>
+<section id="eigenvalues-and-eigenvectors">
+<h2>Eigenvalues and Eigenvectors<a class="headerlink" href="#eigenvalues-and-eigenvectors" title="Link to this heading">¶</a></h2>
+<p>Let’s look at Eigenvalues and Eigenvectors now. I will use the great
+book “Algebra Lineare” by Marco Abate as my reference. Eigenvectors are
+an important theoretical and practical topic as they are used for some
+tricks in unsupervised learning, and are often used as the preferred
+axis for rotations or other transformations.</p>
+<p>Let <span class="math notranslate nohighlight">\(T: V\rightarrow V\)</span> be an endomorphism (a function that maps a
+space onto itself) of a vector space <span class="math notranslate nohighlight">\(V\)</span>. A vector
+<span class="math notranslate nohighlight">\(v_0 \ne 0\)</span> of <span class="math notranslate nohighlight">\(V\)</span> is an eigenvector of <span class="math notranslate nohighlight">\(T\)</span> with
+respect to the <em>eigenvalue</em> <span class="math notranslate nohighlight">\(\lambda\)</span> if:</p>
+<div class="math notranslate nohighlight">
+\[T(v_0)=\lambda v_0\]</div>
+<p>The set of <em>eigenvalues</em> is called the <em>spectrum</em> of <span class="math notranslate nohighlight">\(T\)</span>. If
+<span class="math notranslate nohighlight">\(\lambda \in \
+spectrum(T)\)</span> then the set <span class="math notranslate nohighlight">\(V_{\lambda}\)</span> is called <em>eigenspace</em> and
+is defined as follows:</p>
+<div class="math notranslate nohighlight">
+\[V_{\lambda} = \{ v\in T\ |\ T(v)=\lambda v \}\]</div>
+<p>Notice that from the definition of eigenvalue follows:</p>
+<div class="math notranslate nohighlight">
+\[Tv_0 - \lambda v_0 = 0\]</div>
+<div class="math notranslate nohighlight">
+\[(T - \lambda I)v_0 = 0\]</div>
+<p>Therefore <span class="math notranslate nohighlight">\(T-\lambda I\)</span> is singular (non invertible), meaning that
+its determinant is 0:</p>
+<div class="math notranslate nohighlight">
+\[det(T-\lambda I)=0\]</div>
+<p>This equation provides a practical way to compute the eigenvalues. Once
+you have a specific eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span> from solving this last
+equation, you can substitute it back into the definition and solve
+<span class="math notranslate nohighlight">\((T - \lambda I)v = 0\)</span> to find the corresponding eigenspace and
+its eigenvectors.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="foundations.html" title="previous chapter">Foundations of mathematics</a></li>
+      <li>Next: <a href="probability-theory.html" title="next chapter">Probability Theory</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/linear-algebra.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
