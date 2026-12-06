@@ -16,6 +16,7 @@ Server
      https://github.com/prometheus-pve/prometheus-pve-exporter
 
 7. Try out suricata
+8. Play with netxcloud
 
 Kernel dev
 ----------

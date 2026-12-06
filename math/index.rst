@@ -1,6 +1,8 @@
 Math
 ====
 
+.. image:: ../images/map-of-mathematics.png
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
