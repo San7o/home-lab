@@ -50,6 +50,7 @@ Theoretical computer science:
 
    algorithms
    formal-languages
+   quantum-computing
 
 - TODO: theory of computation
 - TODO: bisimulation relation

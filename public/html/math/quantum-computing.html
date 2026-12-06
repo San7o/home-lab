@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Quantum Computing &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Cinematica" href="physics/cinematics.html" />
+    <link rel="prev" title="Formal Languages and Compilers" href="formal-languages.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="quantum-computing">
+<h1>Quantum Computing<a class="headerlink" href="#quantum-computing" title="Link to this heading">¶</a></h1>
+<p>Notes from <a class="reference external" href="https://quantum.country/qcvc">Quantum computing for the very curious</a>.</p>
+<section id="qbits">
+<h2>Qbits<a class="headerlink" href="#qbits" title="Link to this heading">¶</a></h2>
+<p>Classical computers use bits that can either be in a 0 or 1 state, and they may
+be stored in different mediums such as capacitors. Quantum computers use
+<em>quantum bits</em> or <em>qbits</em> and his state is a <em>vector</em> in a <em>two-dimensional
+vector space</em>. This vector space is known as a <em>state space</em>; this state may be
+stored on an electron, or a proton, or an atom, or something else. There are two
+special quantum state which correspond to the 0 and 1 states of a classical bit.
+We denote them respectively as <span class="math notranslate nohighlight">\(\ket{0}\)</span> and <span class="math notranslate nohighlight">\(\ket{1}\)</span> which is a
+fancy notation for the vector:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\ket{0} := \begin{pmatrix} 1 \\ 0 \end{pmatrix}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\ket{1} := \begin{pmatrix} 0 \\ 1 \end{pmatrix}\end{split}\]</div>
+<p>This special state <span class="math notranslate nohighlight">\(\ket{0}\)</span> is called a <em>computational basis state</em>.</p>
+<p>The qbit vector is a linear combination of these two basis:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\ket{\phi} = \alpha \ket{0} + \beta \ket{1} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}\end{split}\]</div>
+<p>Where <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are known as <em>amplitudes</em> subject to a
+<em>normalization constraint</em> <span class="math notranslate nohighlight">\(|\aplha|^2 + |\beta|^2 = 1\)</span>. This linear
+combination is often called a <em>superposition</em> of <span class="math notranslate nohighlight">\(\ket{0}\)</span> and
+<span class="math notranslate nohighlight">\(\ket{1}\)</span>. In general, <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are complex
+numbers, so the two-dimensional vector is in a complex space.</p>
+</section>
+<section id="quantum-gates">
+<h2>Quantum gates<a class="headerlink" href="#quantum-gates" title="Link to this heading">¶</a></h2>
+<p>We can do quantum operations on quantum bits (otherwise we wouldn’t be able to
+do any computation). We will now see some gates.</p>
+<section id="quantum-not-gate">
+<h3>Quantum NOT gate<a class="headerlink" href="#quantum-not-gate" title="Link to this heading">¶</a></h3>
+<p>The quantum NOT gate is a generalization of the classical NOT gate: it takes the
+<span class="math notranslate nohighlight">\(\ket{0}\)</span> state to <span class="math notranslate nohighlight">\(\ket{1}\)</span>, and vice versa:</p>
+<div class="math notranslate nohighlight">
+\[NOT \ket{0} = \ket{1}\]</div>
+<div class="math notranslate nohighlight">
+\[NOT \ket{1} = \ket{0}\]</div>
+<p>In a general superposition state, the NOT gate acts linearly on the quantum
+state:</p>
+<div class="math notranslate nohighlight">
+\[NOT(\alpha \ket{0} + \beta \ket{1}) = \alpha \ket{1} + \beta \ket{0}\]</div>
+<p>Often, the NOT gate us written with the notation <span class="math notranslate nohighlight">\(X\)</span>. Another notation is
+to represent the gate in a <em>quantum circut</em> where gates are represented as boxes
+on a wire representing time, known as a <em>quantum wire</em>.</p>
+<p>Yet another representation of the <span class="math notranslate nohighlight">\(X\)</span> gate is as a <span class="math notranslate nohighlight">\(2 \times 2\)</span>
+matrix:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\end{split}\]</div>
+<p>This is because when we multiply this matrix by the qbit vector we get
+<span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> swapped. It turns out that all quantum gates
+can be thought of as matrices, with the matrix entries specifying the exact
+details of the gate.</p>
+<p>Applying <span class="math notranslate nohighlight">\(X\)</span> twice is equivalent to an empty quantum wire (that is, it has
+no gates). Another way to look at is is that by multiplying the <span class="math notranslate nohighlight">\(X\)</span> matrix
+by itself we get the identity matrix:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}XX = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\end{split}\]</div>
+</section>
+<section id="the-hadamard-gate">
+<h3>The Hadamard gate<a class="headerlink" href="#the-hadamard-gate" title="Link to this heading">¶</a></h3>
+<p>Now we introduce a new gate that involves quantum effects, the <em>Hadamard</em> gate.
+Denoting the gate by <span class="math notranslate nohighlight">\(H\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[H \kat{0} = \frac{\kat{0} + \kat{1}}{\sqrt{2}}\]</div>
+<div class="math notranslate nohighlight">
+\[H \kat{1} = \frac{\kat{0} - \kat{1}}{\sqrt{2}}\]</div>
+<p>More generally:</p>
+<div class="math notranslate nohighlight">
+\[H (\alpha \kat{0} + \beta \kat{1}) = \alpha (\frac{\kat{0} + \kat{1}}{\sqrt{2}}) + \beta ( \frac{\kat{0} - \kat{1}}{\sqrt{2}} )\]</div>
+<p>Or, written in another way:</p>
+<div class="math notranslate nohighlight">
+\[H ( \alpha \kat{0} + \beta \kat{1} ) = \frac{\alpha + \beta}{\sqrt{2}}
+\kat{0} + \frac{\alpha - \beta}{\sqrt{2}} \kat{1}\]</div>
+<p>His matrix representation:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}H = \frac{1}{\sqrt} \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}\end{split}\]</div>
+<p>Using to <span class="math notranslate nohighlight">\(H\)</span> gates one after the other results in the empty wire.</p>
+</section>
+</section>
+<section id="y-and-z-gates">
+<h2>Y and Z gates<a class="headerlink" href="#y-and-z-gates" title="Link to this heading">¶</a></h2>
+<p>The <span class="math notranslate nohighlight">\(Y\)</span> gate is similar to the <span class="math notranslate nohighlight">\(X\)</span> gate, but instead of 1s on the
+off-diagonal, it has <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(-i\)</span>, so it takes <span class="math notranslate nohighlight">\(\ket{0}\)</span> to
+<span class="math notranslate nohighlight">\(i\ket{1}\)</span> and <span class="math notranslate nohighlight">\(\ket{1}\)</span> to <span class="math notranslate nohighlight">\(-i \ket{0}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}Y := \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}\end{split}\]</div>
+<p>The <span class="math notranslate nohighlight">\(Z\)</span> gate leaves <span class="math notranslate nohighlight">\(\ket{0}\)</span> unchanged, and takes <span class="math notranslate nohighlight">\(\ket{1}\)</span>
+to <span class="math notranslate nohighlight">\(-\ket{1}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}Y := \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\end{split}\]</div>
+<p>Another good example of a quantum gate is a rotation:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} \cos(\theta) &amp; -\sin(\theta) \\ \sin(\theta) &amp; \cos(\theta) \end{pmatrix}\end{split}\]</div>
+</section>
+<section id="measuring-a-qbit">
+<h2>Measuring a qbit<a class="headerlink" href="#measuring-a-qbit" title="Link to this heading">¶</a></h2>
+<p>Suppose a quantum physicist named Alice prepares a qbit in her laboratory in a
+quantum state <span class="math notranslate nohighlight">\(\alpha \ket{0} + \beta \ket{1}\)</span>. Then she gives her qbit to
+another quantum physicist Bob, but doesn’t tell gim the values of <span class="math notranslate nohighlight">\(\alpha\)</span>
+and <span class="math notranslate nohighlight">\(\beta\)</span>. Can Bob figure out <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>? The
+answer turns out to be no: there is not way to figure out <span class="math notranslate nohighlight">\(\alpha\)</span> and
+<span class="math notranslate nohighlight">\(\beta\)</span> if they start out unknown; the quantum state of any system is not
+directly observable.</p>
+<p>So, what can we figure out from the quantum state? Rather than somehow measuring
+the amplitudes, there are other ways of getting useful information out of a
+qbit. An important process is called the <em>measurement in the computational
+basis</em>, which is a fundamental primitive in quantum computing. We will explain
+this with a single qbit, and later generalize to multi-qbit systems.</p>
+<p>Suppose a qbit is in the state <span class="math notranslate nohighlight">\(\alpha \ket{0} + \beta \ket{1}\)</span>. When you
+measure this qbit in the computational basis it gives you a classical bit of
+information: the outcome 0 with probability <span class="math notranslate nohighlight">\(|\alpha|^2\)</span>, and the outcome
+1 with probability <span class="math notranslate nohighlight">\(|\beta|^2\)</span>. The way quantum computation works is that
+we manipulate the quantum state using a series of quantum gates, and the at the
+end of the computation we do a measurement to read out the result of the
+computation. If our quantum computer is just a single qbit, then the result will
+be a single classical bit; if it’s multiple qbits, then the measurement result
+will be multiple classical bits. A fundamental fact about this measurement
+process is that it disturbs the state of the quantum system. After the
+measurement, if you get the outcome 0 then the state of the qbit afterwards (the
+“posterior state”) is the computational basis state <span class="math notranslate nohighlight">\(\ket{0}\)</span>. Likewise
+for outcome 1. After the measurement, there is no trace of <span class="math notranslate nohighlight">\(\alpha\)</span> or
+<span class="math notranslate nohighlight">\(\beta\)</span>, so you can’t get any more information about them; in some sense,
+they are a kind of hidden information.</p>
+<p>TODO: “What does it mean for a matrix to be unitary?”</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="formal-languages.html" title="previous chapter">Formal Languages and Compilers</a></li>
+      <li>Next: <a href="physics/cinematics.html" title="next chapter">Cinematica</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/quantum-computing.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
