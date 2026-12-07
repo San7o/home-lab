@@ -1,5 +1,5 @@
-Foundations of mathematics
-==========================
+Base concepts
+=============
 
 Set theory
 ~~~~~~~~~~

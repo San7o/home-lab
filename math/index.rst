@@ -22,6 +22,7 @@ Continuous Mathematics:
    linear-algebra
 
 - TODO: Real Analysis
+- TODO: Abstract algebra
 - TODO: more linear algebra concepts
 
 Probability:
@@ -31,7 +32,6 @@ Probability:
 
    probability-theory
    probability-distributions
-   bayesian-curve-fitting
 
 - TODO: information theory
 
@@ -41,6 +41,7 @@ Machine learning and optimization:
    :maxdepth: 2
 
    optimization
+   bayesian-curve-fitting
    machine-learning
 
 Theoretical computer science:
