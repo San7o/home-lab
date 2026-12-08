@@ -61,6 +61,7 @@ Physics:
 .. toctree::
    :maxdepth: 2
 
+   scientific-method
    physics/cinematics
    physics/dynamics
    physics/work
