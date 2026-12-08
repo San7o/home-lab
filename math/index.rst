@@ -20,10 +20,12 @@ Continuous Mathematics:
    :maxdepth: 2
 
    linear-algebra
+   abstract-algebra
 
 - TODO: Real Analysis
-- TODO: Abstract algebra
-- TODO: more linear algebra concepts
+- TODO: Numerical Analysis
+- TODO: more linear algebra
+- TODO: more abstract algebra
 
 Probability:
 

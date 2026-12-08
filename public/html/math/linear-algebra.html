@@ -14,8 +14,8 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Probability Theory" href="probability-theory.html" />
-    <link rel="prev" title="Foundations of mathematics" href="foundations.html" />
+    <link rel="next" title="Abstract Algebra" href="abstract-algebra.html" />
+    <link rel="prev" title="Beautiful Proofs" href="beautiful-proofs.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
   
@@ -37,68 +37,78 @@
 <h1>Linear Algebra<a class="headerlink" href="#linear-algebra" title="Link to this heading">¶</a></h1>
 <p>Linear algebra is the study of vectors and certain rules to manipulate
 vectors.</p>
-<section id="groups">
-<h2>Groups<a class="headerlink" href="#groups" title="Link to this heading">¶</a></h2>
-<p>Consider a set <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> and an operation
-<span class="math notranslate nohighlight">\(\otimes : \mathcal{G} \times
-\mathcal{G} \to \mathcal{G}\)</span> defined on <span class="math notranslate nohighlight">\(\mathcal{G}\)</span>. Then
-<span class="math notranslate nohighlight">\(G := (\mathcal{G},
-\otimes)\)</span> is called a group if the following hold:</p>
+<section id="systems-of-linear-equations">
+<h2>Systems of linear equations<a class="headerlink" href="#systems-of-linear-equations" title="Link to this heading">¶</a></h2>
+<p>We start our discussion by studying systems of linear equations. The problem is
+to calculate, if possible, a common solution for a system of <cite>m</cite> linear
+algebraic equations of <cite>n</cite> unknowns</p>
+<div class="math notranslate nohighlight">
+\[a_{11}x_1 + a_{12} x_2 + ... + a_{1n}x_n = b_1\]</div>
+<div class="math notranslate nohighlight">
+\[a_{21}x_1 + a_{22} x_2 + ... + a_{2n}x_n = b_2\]</div>
+<div class="math notranslate nohighlight">
+\[...\]</div>
+<div class="math notranslate nohighlight">
+\[a_{m1}x_1 + a_{m2} x_2 + ... + a_{mn}x_n = b_m\]</div>
+<p>Such systems of equations can have three distinct possibilities for the set of
+solutions:</p>
 <ul class="simple">
-<li><p>Closure of <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> under <span class="math notranslate nohighlight">\(\otimes\)</span>:</p></li>
+<li><p>Unique solution: there is one and only one set of values for the <span class="math notranslate nohighlight">\(x_i\)</span>’s
+that satisfies all equations simultaneously</p></li>
+<li><p>No solution: there is no set of values for the <span class="math notranslate nohighlight">\(x_i\)</span>’s that satisfies
+all equations simultaneously</p></li>
+<li><p>Infinitely many solutions: there are infinitely many different sets of values
+for the <span class="math notranslate nohighlight">\(x_i\)</span>’s that satisfy all equations simultaneously</p></li>
 </ul>
-<div class="math notranslate nohighlight">
-\[\forall x,y \in \mathcal{G} : x \otimes y \in \mathcal{G}\]</div>
+<p>If we take the system as a list of rows <span class="math notranslate nohighlight">\(E_1, E_2, ..., E_m\)</span>, we can apply
+three elementary operations that result in an equivalent system:</p>
 <ul class="simple">
-<li><p>Associativity:</p></li>
+<li><p>Interchange the <span class="math notranslate nohighlight">\(i^{th}\)</span> and <span class="math notranslate nohighlight">\(j^{th}\)</span> equations</p></li>
+<li><p>Replace the <span class="math notranslate nohighlight">\(i^{th}\)</span> equation by a nonzero multiple of itself</p></li>
+<li><p>Replace the <span class="math notranslate nohighlight">\(j^{th}\)</span> equation by a combination of itself plus a multiple
+of the <span class="math notranslate nohighlight">\(i^{th}\)</span> equation</p></li>
 </ul>
-<div class="math notranslate nohighlight">
-\[\forall x,y,z \in \mathcal{G} : (x \otimes y) \otimes z = x \otimes (y \otimes z)\]</div>
+<p>For a <em>square system</em>, that is a system with <cite>n</cite> equations and <cite>n</cite> unknowns
+there is a unique solution. A possible algorithm for solving these types of
+systems is called Gaussian elimination: at each step, we take the non zero item
+at the left of a row, called the <em>pivot position</em>, and eliminate all terms below
+using the three elementary positions; then move to the next row and one to the
+right to find the next pivot (thereby creating a diagonal staircase of non-zero
+values, also known as <em>triangularization</em>); at the end, you can substitute from
+the last row to its previous to find all variables, known as <em>back
+substitution</em>.</p>
+<p>We can represent a system of equations with a matrix. A matrix have <em>size</em>
+<span class="math notranslate nohighlight">\(m \times n\)</span> meaning that it has <cite>m</cite> rows and <cite>n</cite> columns. Whenever <cite>m=n</cite>,
+the matrix is called a <em>square matrix</em>, otherwise it is said to be
+<em>rectangular</em>. Matrices consisting of a single row or single column are called
+<em>row vectors</em> or <em>column vectors</em> respectively.</p>
+<p>An <span class="math notranslate nohighlight">\(m \times n\)</span> matrix <cite>E</cite> with rows <span class="math notranslate nohighlight">\(E_{i*}\)</span> and columns
+<span class="math notranslate nohighlight">\(E_{*j}\)</span> is said to be in <em>row echelon form</em> provided the following two
+conditions hold:</p>
 <ul class="simple">
-<li><p>Neutral element:</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(E_{i*}\)</span> consists entirely of zeros, then all rows below
+<span class="math notranslate nohighlight">\(E_{*j}\)</span> are also entirely zero; i.e., all zero rows are at the bottom</p></li>
+<li><p>If the first nonzero entry in <span class="math notranslate nohighlight">\(E_{i*}\)</span> lies in the <span class="math notranslate nohighlight">\(j^{th}\)</span>
+position, then all entries below the <span class="math notranslate nohighlight">\(i^{th}\)</span> position in columns
+<span class="math notranslate nohighlight">\(E_{*1}, E_{*2}, ..., E_{*j}\)</span> are zero.</p></li>
 </ul>
-<div class="math notranslate nohighlight">
-\[\exists e \in \mathcal{G}\ \forall x \in \mathcal{G} : x \otimes e = x \text{ and } e \otimes x = x\]</div>
+<p>Suppose <span class="math notranslate nohighlight">\(A_{m \times n}\)</span> is reduced by row operations to an echelon form
+<cite>E</cite>. The <em>rank</em> of <cite>A</cite> is defined to be the number of pivots, or of nonzero rows
+in <cite>E</cite>, or of basic columns in <cite>A</cite>, where the <em>basic columns</em> of <cite>A</cite> are defined
+to be those columns in <cite>A</cite> that contain the pivotal positions.</p>
+<p>Let <span class="math notranslate nohighlight">\(A_{m \times n}\)</span> be the coefficient matrix for a homogeneous (all
+solutions of the equations are 0) system of <cite>m</cite> linear equations in <cite>n</cite>
+unknowns, and <cite>rank(A) = r</cite>. The unknowns that correspond to the positions of
+the basic columns (the pivotal positions) are called <em>basic variables</em>, and the
+unknowns  corresponding to the positions of the nonbasic columns are called the
+<em>free variables</em>. There are exactly <cite>r</cite> basic variables, and <cite>n - r</cite> free
+variables. If <cite>A</cite> were non-homogeneous, then the system possesses an unique
+solutions if and only if any of the following is true:</p>
 <ul class="simple">
-<li><p>Inverse element:</p></li>
+<li><p><cite>rank(A) = n</cite></p></li>
+<li><p>there are no free variables</p></li>
+<li><p>the associated homogeneous system possesses only the trivial solution</p></li>
 </ul>
-<div class="math notranslate nohighlight">
-\[\forall x \in \mathcal{G}\ \exists y \in \mathcal{G} : x \otimes y = e \text{ and } y \otimes x = e,\]</div>
-<p>where <span class="math notranslate nohighlight">\(e\)</span> is the neutral element. We often write <span class="math notranslate nohighlight">\(x^{-1}\)</span> to
-denote the inverse element of <span class="math notranslate nohighlight">\(x\)</span>.</p>
-</section>
-<section id="vector-space">
-<h2>Vector Space<a class="headerlink" href="#vector-space" title="Link to this heading">¶</a></h2>
-<p>A real-valued vector space <span class="math notranslate nohighlight">\(V = (\mathcal{V}, +, \cdot)\)</span> is a set
-<span class="math notranslate nohighlight">\(\mathcal{V}\)</span> with two operations</p>
-<div class="math notranslate nohighlight">
-\[+: \mathcal{V} \times \mathcal{V} \to \mathcal{V}\]</div>
-<div class="math notranslate nohighlight">
-\[\cdot : \mathbb{R} \times \mathcal{V} \to \mathcal{V}\]</div>
-<p>where</p>
-<ul class="simple">
-<li><p><span class="math notranslate nohighlight">\((\mathcal{V}, +)\)</span> is an Abelian group.</p></li>
-<li><p>Distributivity:</p>
-<ul>
-<li><p><span class="math notranslate nohighlight">\(\forall \lambda \in \mathbb{R}, x,y \in \mathcal{V} : \lambda \cdot (x+y) =
-\lambda \cdot x + \lambda \cdot y\)</span></p></li>
-<li><p><span class="math notranslate nohighlight">\(\forall \lambda,\psi \in \mathbb{R}, x \in \mathcal{V} : (\lambda+\psi)
-\cdot x = \lambda \cdot x + \psi \cdot x\)</span></p></li>
-</ul>
-</li>
-<li><p>Associativity (outer operation):
-<span class="math notranslate nohighlight">\(\forall \lambda,\psi \in \mathbb{R}, x \in
-\mathcal{V} : \lambda \cdot (\psi \cdot x) = (\lambda\psi) \cdot x\)</span></p></li>
-<li><p>Neutral element with respect to the outer operation:
-<span class="math notranslate nohighlight">\(\forall x \in
-\mathcal{V} : 1 \cdot x = x\)</span></p></li>
-</ul>
-<p>The elements <span class="math notranslate nohighlight">\(x \in V\)</span> are called vectors. The neutral element of
-<span class="math notranslate nohighlight">\((\mathcal{V},
-+)\)</span> is the zero vector <span class="math notranslate nohighlight">\(0 = [0,\ldots,0]^\top\)</span>, and the inner
-operation <span class="math notranslate nohighlight">\(+\)</span> is called vector addition. The elements
-<span class="math notranslate nohighlight">\(\lambda \in \mathbb{R}\)</span> are called scalars and the outer
-operation <span class="math notranslate nohighlight">\(\cdot\)</span> is a multiplication by scalars.</p>
 </section>
 <section id="matrices">
 <h2>Matrices<a class="headerlink" href="#matrices" title="Link to this heading">¶</a></h2>
@@ -117,6 +127,37 @@ a rectangular scheme consisting of <span class="math notranslate nohighlight">\(
 <h3>Matrix addition<a class="headerlink" href="#matrix-addition" title="Link to this heading">¶</a></h3>
 <p>The sum of two matrices <span class="math notranslate nohighlight">\(A \in \mathbb{R}^{m\times n}\)</span> is defined
 as the element-wise sum.</p>
+<p>If <cite>A</cite> and <cite>B</cite> are <span class="math notranslate nohighlight">\(m \times n\)</span> matrices, the <em>sum</em> of <cite>A</cite> and <cite>B</cite> is
+defined to be the <span class="math notranslate nohighlight">\(m\times n\)</span> matrix <cite>A+B</cite> obtained by summing entries
+elements-wise. That is:</p>
+<div class="math notranslate nohighlight">
+\[[A + B]_{ij} = [A]_{ij} + [B]_{ij}, for\ each\ i\ and\ j\]</div>
+<p>For <span class="math notranslate nohighlight">\(m \times n\)</span> matrices <cite>A</cite>, <cite>B</cite> and <cite>C</cite>, the following properties hold:</p>
+<ul class="simple">
+<li><p>Closure property: <span class="math notranslate nohighlight">\(A+B\)</span> is again an <span class="math notranslate nohighlight">\(m\times n\)</span> matrix</p></li>
+<li><p>Associative property: <span class="math notranslate nohighlight">\((A+B) + C = A + (B +C)\)</span></p></li>
+<li><p>Commutative property: <span class="math notranslate nohighlight">\(A + B = B + A\)</span></p></li>
+<li><p>Additive identity: The <span class="math notranslate nohighlight">\(m\times n\)</span> matrix <cite>0</cite> consisting of all zeros has
+the property that <cite>A + 0 = A</cite></p></li>
+<li><p>Additive inverse: The <span class="math notranslate nohighlight">\(m\times n\)</span> matrix <span class="math notranslate nohighlight">\((-A)\)</span> has the property
+that <span class="math notranslate nohighlight">\(A + (- A) = 0\)</span></p></li>
+</ul>
+</section>
+<section id="scalar-multiplication">
+<h3>Scalar multiplication<a class="headerlink" href="#scalar-multiplication" title="Link to this heading">¶</a></h3>
+<p>The product of a scalar <span class="math notranslate nohighlight">\(\alpha\)</span> times a matrix <cite>A</cite>, dented by
+<span class="math notranslate nohighlight">\(\alpha A\)</span>, is defined ti be the matrix obtained by multiplying each entry
+of <cite>A</cite> by <span class="math notranslate nohighlight">\(\alpha\)</span>. That is, <span class="math notranslate nohighlight">\([\alpha A]_{ij} = \alpha [A]_{ij}\)</span> for
+each <cite>i</cite> and <cite>j</cite>.</p>
+<p>For <span class="math notranslate nohighlight">\(m\times n\)</span> matrices <cite>A</cite> and <cite>B</cite> and for scalars <span class="math notranslate nohighlight">\(\alpha\)</span> and
+<span class="math notranslate nohighlight">\(\beta\)</span>, the following properties hold:</p>
+<ul class="simple">
+<li><p>Closure property: <span class="math notranslate nohighlight">\(\alpha A\)</span> is again an <span class="math notranslate nohighlight">\(m\times n\)</span> matrix</p></li>
+<li><p>Associative property: <span class="math notranslate nohighlight">\((\alpha \beta) A = \alpha (\beta A)\)</span></p></li>
+<li><p>Distributive property: <span class="math notranslate nohighlight">\(\alpha(A + B) = \alpha A + \alpha B\)</span>,
+<span class="math notranslate nohighlight">\((\alpha + \beta)A = \alpha A + \beta A\)</span></p></li>
+<li><p>Identity property: <span class="math notranslate nohighlight">\(1 A = A\)</span></p></li>
+</ul>
 </section>
 <section id="matrix-multiplication">
 <h3>Matrix multiplication<a class="headerlink" href="#matrix-multiplication" title="Link to this heading">¶</a></h3>
@@ -168,12 +209,69 @@ n\)</span>-matrix containing 1 on the diagonal and 0 everywhere else.</p>
 <p>For <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{m\times n}\)</span> the matrix
 <span class="math notranslate nohighlight">\(B\in \mathbb{R}^{n\times m}\)</span> with <span class="math notranslate nohighlight">\(b_{ij} = a_{ji}\)</span> is
 called the <em>transpose</em> of A. We write <span class="math notranslate nohighlight">\(B = A^T\)</span>.</p>
+<p>The <em>transpose</em> of <span class="math notranslate nohighlight">\(A_{m\times n}\)</span> is defined to be the <span class="math notranslate nohighlight">\(n\times m\)</span>
+matrix <span class="math notranslate nohighlight">\(A^T\)</span> obtained by interchanging rows and columns in <cite>A</cite>. More
+precisely, if <span class="math notranslate nohighlight">\(A = [a_{ij}]\)</span>, then <span class="math notranslate nohighlight">\([A^T]_{ij} = a_{ji}\)</span>.</p>
+<p>For all matrices, <span class="math notranslate nohighlight">\((A^T)^T = A\)</span>.</p>
+</section>
+<section id="conjugate-transpose">
+<h3>Conjugate Transpose<a class="headerlink" href="#conjugate-transpose" title="Link to this heading">¶</a></h3>
+<p>For <span class="math notranslate nohighlight">\(A = [a_{ij}]\)</span>, the <em>conjugate matrix</em> is defined to be <span class="math notranslate nohighlight">\(\bar{A}
+= [\bar{a}_{ij}]\)</span>, and the <em>conjugate transpose</em> of <cite>A</cite> is defined to be
+<span class="math notranslate nohighlight">\(\bar{A}^T = \bar{A^T}\)</span>, which is sometimes denoted with <span class="math notranslate nohighlight">\(A^*\)</span>.</p>
+<p>If <cite>A</cite> and <cite>B</cite> are two matrices of the same shape, and if <span class="math notranslate nohighlight">\(\alpha\)</span> is a
+scalar, then each of the following statements is true:</p>
+<div class="math notranslate nohighlight">
+\[(A + B)^T = A^T + B^T\]</div>
+<div class="math notranslate nohighlight">
+\[(A + B)^* = A^* + B^*\]</div>
+<div class="math notranslate nohighlight">
+\[(\alpha A)^T = \alpha A^T\]</div>
+<div class="math notranslate nohighlight">
+\[(\alpha A)^* = \bar{\alpha} A^*\]</div>
 </section>
 <section id="symmetric-matrix">
 <h3>Symmetric matrix<a class="headerlink" href="#symmetric-matrix" title="Link to this heading">¶</a></h3>
-<p>A matrix <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{n\times n}\)</span> is <em>symmetric</em> if
-<span class="math notranslate nohighlight">\(A=A^T\)</span>.</p>
+<p>A square matrix <span class="math notranslate nohighlight">\(A\in \mathbb{R}^{n\times n}\)</span> is said to be <em>symmetric</em>
+whenever <span class="math notranslate nohighlight">\(A=A^T\)</span>.</p>
 </section>
+</section>
+<section id="linearity">
+<h2>Linearity<a class="headerlink" href="#linearity" title="Link to this heading">¶</a></h2>
+<p>TODO</p>
+</section>
+<section id="vector-space">
+<h2>Vector Space<a class="headerlink" href="#vector-space" title="Link to this heading">¶</a></h2>
+<p>A real-valued vector space <span class="math notranslate nohighlight">\(V = (\mathcal{V}, +, \cdot)\)</span> is a set
+<span class="math notranslate nohighlight">\(\mathcal{V}\)</span> with two operations</p>
+<div class="math notranslate nohighlight">
+\[+: \mathcal{V} \times \mathcal{V} \to \mathcal{V}\]</div>
+<div class="math notranslate nohighlight">
+\[\cdot : \mathbb{R} \times \mathcal{V} \to \mathcal{V}\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((\mathcal{V}, +)\)</span> is an Abelian group.</p></li>
+<li><p>Distributivity:</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\forall \lambda \in \mathbb{R}, x,y \in \mathcal{V} : \lambda \cdot (x+y) =
+\lambda \cdot x + \lambda \cdot y\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\forall \lambda,\psi \in \mathbb{R}, x \in \mathcal{V} : (\lambda+\psi)
+\cdot x = \lambda \cdot x + \psi \cdot x\)</span></p></li>
+</ul>
+</li>
+<li><p>Associativity (outer operation):
+<span class="math notranslate nohighlight">\(\forall \lambda,\psi \in \mathbb{R}, x \in
+\mathcal{V} : \lambda \cdot (\psi \cdot x) = (\lambda\psi) \cdot x\)</span></p></li>
+<li><p>Neutral element with respect to the outer operation:
+<span class="math notranslate nohighlight">\(\forall x \in
+\mathcal{V} : 1 \cdot x = x\)</span></p></li>
+</ul>
+<p>The elements <span class="math notranslate nohighlight">\(x \in V\)</span> are called vectors. The neutral element of
+<span class="math notranslate nohighlight">\((\mathcal{V},
++)\)</span> is the zero vector <span class="math notranslate nohighlight">\(0 = [0,\ldots,0]^\top\)</span>, and the inner
+operation <span class="math notranslate nohighlight">\(+\)</span> is called vector addition. The elements
+<span class="math notranslate nohighlight">\(\lambda \in \mathbb{R}\)</span> are called scalars and the outer
+operation <span class="math notranslate nohighlight">\(\cdot\)</span> is a multiplication by scalars.</p>
 </section>
 <section id="eigenvalues-and-eigenvectors">
 <h2>Eigenvalues and Eigenvectors<a class="headerlink" href="#eigenvalues-and-eigenvectors" title="Link to this heading">¶</a></h2>
@@ -193,7 +291,7 @@ respect to the <em>eigenvalue</em> <span class="math notranslate nohighlight">\(
 spectrum(T)\)</span> then the set <span class="math notranslate nohighlight">\(V_{\lambda}\)</span> is called <em>eigenspace</em> and
 is defined as follows:</p>
 <div class="math notranslate nohighlight">
-\[V_{\lambda} = \{ v\in T\ |\ T(v)=\lambda v \}\]</div>
+\[V_{\lambda} = \{ v\in T\ \|\ T(v)=\lambda v \}\]</div>
 <p>Notice that from the definition of eigenvalue follows:</p>
 <div class="math notranslate nohighlight">
 \[Tv_0 - \lambda v_0 = 0\]</div>
@@ -234,17 +332,21 @@ its eigenvectors.</p>
 <li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
@@ -259,8 +361,8 @@ its eigenvectors.</p>
 <ul>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="index.html">Mathematics and Physics</a><ul>
-      <li>Previous: <a href="foundations.html" title="previous chapter">Foundations of mathematics</a></li>
-      <li>Next: <a href="probability-theory.html" title="next chapter">Probability Theory</a></li>
+      <li>Previous: <a href="beautiful-proofs.html" title="previous chapter">Beautiful Proofs</a></li>
+      <li>Next: <a href="abstract-algebra.html" title="next chapter">Abstract Algebra</a></li>
   </ul></li>
   </ul></li>
 </ul>

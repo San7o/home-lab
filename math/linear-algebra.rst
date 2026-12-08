@@ -4,36 +4,241 @@ Linear Algebra
 Linear algebra is the study of vectors and certain rules to manipulate
 vectors.
 
-Groups
-~~~~~~
+Systems of linear equations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Consider a set :math:`\mathcal{G}` and an operation
-:math:`\otimes : \mathcal{G} \times
-\mathcal{G} \to \mathcal{G}` defined on :math:`\mathcal{G}`. Then
-:math:`G := (\mathcal{G},
-\otimes)` is called a group if the following hold:
+We start our discussion by studying systems of linear equations. The problem is
+to calculate, if possible, a common solution for a system of `m` linear
+algebraic equations of `n` unknowns
 
--  Closure of :math:`\mathcal{G}` under :math:`\otimes`:
+.. math:: a_{11}x_1 + a_{12} x_2 + ... + a_{1n}x_n = b_1
+.. math:: a_{21}x_1 + a_{22} x_2 + ... + a_{2n}x_n = b_2
+.. math:: ...
+.. math:: a_{m1}x_1 + a_{m2} x_2 + ... + a_{mn}x_n = b_m
 
-.. math:: \forall x,y \in \mathcal{G} : x \otimes y \in \mathcal{G}
+Such systems of equations can have three distinct possibilities for the set of
+solutions:
 
--  Associativity:
+* Unique solution: there is one and only one set of values for the :math:`x_i`'s
+  that satisfies all equations simultaneously
 
-.. math:: \forall x,y,z \in \mathcal{G} : (x \otimes y) \otimes z = x \otimes (y \otimes z)
+* No solution: there is no set of values for the :math:`x_i`'s that satisfies
+  all equations simultaneously
 
--  Neutral element:
+* Infinitely many solutions: there are infinitely many different sets of values
+  for the :math:`x_i`'s that satisfy all equations simultaneously
 
-.. math:: \exists e \in \mathcal{G}\ \forall x \in \mathcal{G} : x \otimes e = x \text{ and } e \otimes x = x
+If we take the system as a list of rows :math:`E_1, E_2, ..., E_m`, we can apply
+three elementary operations that result in an equivalent system:
 
--  Inverse element:
+* Interchange the :math:`i^{th}` and :math:`j^{th}` equations
 
-.. math:: \forall x \in \mathcal{G}\ \exists y \in \mathcal{G} : x \otimes y = e \text{ and } y \otimes x = e,
+* Replace the :math:`i^{th}` equation by a nonzero multiple of itself
 
-where :math:`e` is the neutral element. We often write :math:`x^{-1}` to
-denote the inverse element of :math:`x`.
+* Replace the :math:`j^{th}` equation by a combination of itself plus a multiple
+  of the :math:`i^{th}` equation
+
+For a *square system*, that is a system with `n` equations and `n` unknowns
+there is a unique solution. A possible algorithm for solving these types of
+systems is called Gaussian elimination: at each step, we take the non zero item
+at the left of a row, called the *pivot position*, and eliminate all terms below
+using the three elementary positions; then move to the next row and one to the
+right to find the next pivot (thereby creating a diagonal staircase of non-zero
+values, also known as *triangularization*); at the end, you can substitute from
+the last row to its previous to find all variables, known as *back
+substitution*.
+
+We can represent a system of equations with a matrix. A matrix have *size*
+:math:`m \times n` meaning that it has `m` rows and `n` columns. Whenever `m=n`,
+the matrix is called a *square matrix*, otherwise it is said to be
+*rectangular*. Matrices consisting of a single row or single column are called
+*row vectors* or *column vectors* respectively.
+
+An :math:`m \times n` matrix `E` with rows :math:`E_{i*}` and columns
+:math:`E_{*j}` is said to be in *row echelon form* provided the following two
+conditions hold:
+
+* If :math:`E_{i*}` consists entirely of zeros, then all rows below
+  :math:`E_{*j}` are also entirely zero; i.e., all zero rows are at the bottom
+
+* If the first nonzero entry in :math:`E_{i*}` lies in the :math:`j^{th}`
+  position, then all entries below the :math:`i^{th}` position in columns
+  :math:`E_{*1}, E_{*2}, ..., E_{*j}` are zero.
+
+Suppose :math:`A_{m \times n}` is reduced by row operations to an echelon form
+`E`. The *rank* of `A` is defined to be the number of pivots, or of nonzero rows
+in `E`, or of basic columns in `A`, where the *basic columns* of `A` are defined
+to be those columns in `A` that contain the pivotal positions.
+
+Let :math:`A_{m \times n}` be the coefficient matrix for a homogeneous (all
+solutions of the equations are 0) system of `m` linear equations in `n`
+unknowns, and `rank(A) = r`. The unknowns that correspond to the positions of
+the basic columns (the pivotal positions) are called *basic variables*, and the
+unknowns  corresponding to the positions of the nonbasic columns are called the
+*free variables*. There are exactly `r` basic variables, and `n - r` free
+variables. If `A` were non-homogeneous, then the system possesses an unique
+solutions if and only if any of the following is true:
+
+* `rank(A) = n`
+
+* there are no free variables
+
+* the associated homogeneous system possesses only the trivial solution
+
+Matrices
+^^^^^^^^
+
+Matrix Definition
+~~~~~~~~~~~~~~~~~
+
+Let :math:`m, n \in \mathbb{N}`, a real-valued :math:`(m, n)` *matrix*
+:math:`A` is an :math:`m \cdot n` tuple of elements
+:math:`a_{ij},\ i=1, ..., m,\ j=1, ..., n` which is ordered according to
+a rectangular scheme consisting of :math:`m` rows and :math:`n` columns.
+
+By convention, :math:`(1, n)`-matrices are called *rows* and
+:math:`(m, 1)`-matrices are called *columns*.
+
+:math:`\mathbb{R}^{m\times n}` is the set of all real-valued
+:math:`(m, n)`-matrices.
+
+Matrix addition
+~~~~~~~~~~~~~~~
+
+The sum of two matrices :math:`A \in \mathbb{R}^{m\times n}` is defined
+as the element-wise sum.
+
+If `A` and `B` are :math:`m \times n` matrices, the *sum* of `A` and `B` is
+defined to be the :math:`m\times n` matrix `A+B` obtained by summing entries
+elements-wise. That is:
+
+.. math:: [A + B]_{ij} = [A]_{ij} + [B]_{ij}, for\ each\ i\ and\ j
+
+For :math:`m \times n` matrices `A`, `B` and `C`, the following properties hold:
+
+* Closure property: :math:`A+B` is again an :math:`m\times n` matrix
+
+* Associative property: :math:`(A+B) + C = A + (B +C)`
+
+* Commutative property: :math:`A + B = B + A`
+
+* Additive identity: The :math:`m\times n` matrix `0` consisting of all zeros has
+  the property that `A + 0 = A`
+
+* Additive inverse: The :math:`m\times n` matrix :math:`(-A)` has the property
+  that :math:`A + (- A) = 0`
+
+Scalar multiplication
+~~~~~~~~~~~~~~~~~~~~~
+
+The product of a scalar :math:`\alpha` times a matrix `A`, dented by
+:math:`\alpha A`, is defined ti be the matrix obtained by multiplying each entry
+of `A` by :math:`\alpha`. That is, :math:`[\alpha A]_{ij} = \alpha [A]_{ij}` for
+each `i` and `j`.
+
+For :math:`m\times n` matrices `A` and `B` and for scalars :math:`\alpha` and
+:math:`\beta`, the following properties hold:
+
+* Closure property: :math:`\alpha A` is again an :math:`m\times n` matrix
+
+* Associative property: :math:`(\alpha \beta) A = \alpha (\beta A)`
+
+* Distributive property: :math:`\alpha(A + B) = \alpha A + \alpha B`,
+  :math:`(\alpha + \beta)A = \alpha A + \beta A`
+
+* Identity property: :math:`1 A = A`
+
+Matrix multiplication
+~~~~~~~~~~~~~~~~~~~~~
+
+For matrices :math:`A\in \mathbb{R}^{m\times n}`,
+:math:`B\in \mathbb{R}^{n\times k}`, the elements :math:`c_{ij}` of the
+product :math:`C = AB \in \mathbb{R}^{m\times k}` are computed as:
+
+.. math:: c_{ij} = \sum_{l=1}^n a_{il}b_{lj} \qquad i=1, ..., m \qquad j=1, ..., k
+
+Identity matrix
+~~~~~~~~~~~~~~~
+
+In :math:`\mathbb{R}^{n\times n}`, we define the *identity matrix* as
+the :math:`n\times
+n`-matrix containing 1 on the diagonal and 0 everywhere else.
+
+Properties
+~~~~~~~~~~
+
+Here are some properties of matrices:
+
+-  associativity:
+   :math:`\forall A \in \mathbb{R}^{m\times n},B\in \mathbb{R}^{n\times p}, C\in \mathbb{R}^{p\times q}`:
+
+   .. math:: (AB)C = A(BC)
+
+-  distributivity:
+   :math:`\forall A \in \mathbb{R}^{m\times n},B\in \mathbb{R}^{n\times p}, C\in \mathbb{R}^{p\times q}`:
+
+   .. math:: (A+B)C = AC + BC
+
+   .. math:: A(C+D) = AC + AD
+
+-  Multiplication with the identity matrix:
+   :math:`\forall A \in \mathbb{R}^{m\times n}`:
+
+   .. math:: I_m A = AI_n = A
+
+Inverse matrix
+~~~~~~~~~~~~~~
+
+Consider a square matrix :math:`A\in \mathbb{R}^{n\times n}`. Let matrix
+:math:`B\in
+\mathbb{R}^{n\times n}` have the property that :math:`AB = I_n = BA`.
+:math:`B` is called the *inverse* of :math:`A` and is denoted by
+:math:`A^{-1}`.
+
+Transpose matrix
+~~~~~~~~~~~~~~~~
+
+For :math:`A\in \mathbb{R}^{m\times n}` the matrix
+:math:`B\in \mathbb{R}^{n\times m}` with :math:`b_{ij} = a_{ji}` is
+called the *transpose* of A. We write :math:`B = A^T`.
+
+The *transpose* of :math:`A_{m\times n}` is defined to be the :math:`n\times m`
+matrix :math:`A^T` obtained by interchanging rows and columns in `A`. More
+precisely, if :math:`A = [a_{ij}]`, then :math:`[A^T]_{ij} = a_{ji}`.
+
+For all matrices, :math:`(A^T)^T = A`.
+
+Conjugate Transpose
+~~~~~~~~~~~~~~~~~~~
+
+For :math:`A = [a_{ij}]`, the *conjugate matrix* is defined to be :math:`\bar{A}
+= [\bar{a}_{ij}]`, and the *conjugate transpose* of `A` is defined to be
+:math:`\bar{A}^T = \bar{A^T}`, which is sometimes denoted with :math:`A^*`.
+
+If `A` and `B` are two matrices of the same shape, and if :math:`\alpha` is a
+scalar, then each of the following statements is true:
+
+.. math:: (A + B)^T = A^T + B^T
+
+.. math:: (A + B)^* = A^* + B^*
+
+.. math:: (\alpha A)^T = \alpha A^T
+
+.. math:: (\alpha A)^* = \bar{\alpha} A^*
+
+Symmetric matrix
+~~~~~~~~~~~~~~~~
+
+A square matrix :math:`A\in \mathbb{R}^{n\times n}` is said to be *symmetric*
+whenever :math:`A=A^T`.
+
+Linearity
+^^^^^^^^^
+
+TODO
 
 Vector Space
-~~~~~~~~~~~~
+^^^^^^^^^^^^
 
 A real-valued vector space :math:`V = (\mathcal{V}, +, \cdot)` is a set
 :math:`\mathcal{V}` with two operations
@@ -69,91 +274,8 @@ operation :math:`+` is called vector addition. The elements
 :math:`\lambda \in \mathbb{R}` are called scalars and the outer
 operation :math:`\cdot` is a multiplication by scalars.
 
-Matrices
-~~~~~~~~
-
-Matrix Definition
-^^^^^^^^^^^^^^^^^
-
-Let :math:`m, n \in \mathbb{N}`, a real-valued :math:`(m, n)` *matrix*
-:math:`A` is an :math:`m \cdot n` tuple of elements
-:math:`a_{ij},\ i=1, ..., m,\ j=1, ..., n` which is ordered according to
-a rectangular scheme consisting of :math:`m` rows and :math:`n` columns.
-
-By convention, :math:`(1, n)`-matrices are called *rows* and
-:math:`(m, 1)`-matrices are called *columns*.
-
-:math:`\mathbb{R}^{m\times n}` is the set of all real-valued
-:math:`(m, n)`-matrices.
-
-Matrix addition
-^^^^^^^^^^^^^^^
-
-The sum of two matrices :math:`A \in \mathbb{R}^{m\times n}` is defined
-as the element-wise sum.
-
-Matrix multiplication
-^^^^^^^^^^^^^^^^^^^^^
-
-For matrices :math:`A\in \mathbb{R}^{m\times n}`,
-:math:`B\in \mathbb{R}^{n\times k}`, the elements :math:`c_{ij}` of the
-product :math:`C = AB \in \mathbb{R}^{m\times k}` are computed as:
-
-.. math:: c_{ij} = \sum_{l=1}^n a_{il}b_{lj} \qquad i=1, ..., m \qquad j=1, ..., k
-
-Identity matrix
-^^^^^^^^^^^^^^^
-
-In :math:`\mathbb{R}^{n\times n}`, we define the *identity matrix* as
-the :math:`n\times
-n`-matrix containing 1 on the diagonal and 0 everywhere else.
-
-Properties
-^^^^^^^^^^
-
-Here are some properties of matrices:
-
--  associativity:
-   :math:`\forall A \in \mathbb{R}^{m\times n},B\in \mathbb{R}^{n\times p}, C\in \mathbb{R}^{p\times q}`:
-
-   .. math:: (AB)C = A(BC)
-
--  distributivity:
-   :math:`\forall A \in \mathbb{R}^{m\times n},B\in \mathbb{R}^{n\times p}, C\in \mathbb{R}^{p\times q}`:
-
-   .. math:: (A+B)C = AC + BC
-
-   .. math:: A(C+D) = AC + AD
-
--  Multiplication with the identity matrix:
-   :math:`\forall A \in \mathbb{R}^{m\times n}`:
-
-   .. math:: I_m A = AI_n = A
-
-Inverse matrix
-^^^^^^^^^^^^^^
-
-Consider a square matrix :math:`A\in \mathbb{R}^{n\times n}`. Let matrix
-:math:`B\in
-\mathbb{R}^{n\times n}` have the property that :math:`AB = I_n = BA`.
-:math:`B` is called the *inverse* of :math:`A` and is denoted by
-:math:`A^{-1}`.
-
-Transpose matrix
-^^^^^^^^^^^^^^^^
-
-For :math:`A\in \mathbb{R}^{m\times n}` the matrix
-:math:`B\in \mathbb{R}^{n\times m}` with :math:`b_{ij} = a_{ji}` is
-called the *transpose* of A. We write :math:`B = A^T`.
-
-Symmetric matrix
-^^^^^^^^^^^^^^^^
-
-A matrix :math:`A\in \mathbb{R}^{n\times n}` is *symmetric* if
-:math:`A=A^T`.
-
 Eigenvalues and Eigenvectors
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Let’s look at Eigenvalues and Eigenvectors now. I will use the great
 book “Algebra Lineare” by Marco Abate as my reference. Eigenvectors are
@@ -173,7 +295,7 @@ The set of *eigenvalues* is called the *spectrum* of :math:`T`. If
 spectrum(T)` then the set :math:`V_{\lambda}` is called *eigenspace* and
 is defined as follows:
 
-.. math:: V_{\lambda} = \{ v\in T\ |\ T(v)=\lambda v \}
+.. math:: V_{\lambda} = \{ v\in T\ \|\ T(v)=\lambda v \}
 
 Notice that from the definition of eigenvalue follows:
 
