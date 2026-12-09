@@ -22,8 +22,8 @@ Continuous Mathematics:
    linear-algebra
    abstract-algebra
 
-- TODO: Real Analysis
-- TODO: Numerical Analysis
+- TODO: real Analysis
+- TODO: numerical Analysis
 - TODO: more linear algebra
 - TODO: more abstract algebra
 
@@ -36,6 +36,7 @@ Probability:
    probability-distributions
 
 - TODO: information theory
+- TODO: game theory
 
 Machine learning and optimization:
 
@@ -56,7 +57,7 @@ Theoretical computer science:
    quantum-computing
 
 - TODO: theory of computation
-- TODO: bisimulation relation
+- TODO: programming language semantics
 
 Physics:
 
