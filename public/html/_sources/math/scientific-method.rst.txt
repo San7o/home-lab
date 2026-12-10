@@ -9,7 +9,7 @@ To look for a new law, we go through the following process:
 
 2. Compute the consequences (implication)
 
-3. Compare the consequences with natures / observation / experience
+3. Compare the consequences with nature / observation / experience
 
 If the last step disagrees with experiment, the guess is wrong. A phylosopher
 may argue that it impossible to factually prove facts about nature, for example,

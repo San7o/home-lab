@@ -14,7 +14,7 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Cinematica" href="physics/cinematics.html" />
+    <link rel="next" title="Scientific Method" href="scientific-method.html" />
     <link rel="prev" title="Formal Languages and Compilers" href="formal-languages.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
@@ -55,7 +55,7 @@ fancy notation for the vector:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\ket{\phi} = \alpha \ket{0} + \beta \ket{1} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}\end{split}\]</div>
 <p>Where <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are known as <em>amplitudes</em> subject to a
-<em>normalization constraint</em> <span class="math notranslate nohighlight">\(|\aplha|^2 + |\beta|^2 = 1\)</span>. This linear
+<em>normalization constraint</em> <span class="math notranslate nohighlight">\(|\alpha|^2 + |\beta|^2 = 1\)</span>. This linear
 combination is often called a <em>superposition</em> of <span class="math notranslate nohighlight">\(\ket{0}\)</span> and
 <span class="math notranslate nohighlight">\(\ket{1}\)</span>. In general, <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are complex
 numbers, so the two-dimensional vector is in a complex space.</p>
@@ -98,19 +98,19 @@ by itself we get the identity matrix:</p>
 <p>Now we introduce a new gate that involves quantum effects, the <em>Hadamard</em> gate.
 Denoting the gate by <span class="math notranslate nohighlight">\(H\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[H \kat{0} = \frac{\kat{0} + \kat{1}}{\sqrt{2}}\]</div>
+\[H \ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}\]</div>
 <div class="math notranslate nohighlight">
-\[H \kat{1} = \frac{\kat{0} - \kat{1}}{\sqrt{2}}\]</div>
+\[H \ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}}\]</div>
 <p>More generally:</p>
 <div class="math notranslate nohighlight">
-\[H (\alpha \kat{0} + \beta \kat{1}) = \alpha (\frac{\kat{0} + \kat{1}}{\sqrt{2}}) + \beta ( \frac{\kat{0} - \kat{1}}{\sqrt{2}} )\]</div>
+\[H (\alpha \ket{0} + \beta \ket{1}) = \alpha (\frac{\ket{0} + \ket{1}}{\sqrt{2}}) + \beta ( \frac{\ket{0} - \ket{1}}{\sqrt{2}} )\]</div>
 <p>Or, written in another way:</p>
 <div class="math notranslate nohighlight">
-\[H ( \alpha \kat{0} + \beta \kat{1} ) = \frac{\alpha + \beta}{\sqrt{2}}
-\kat{0} + \frac{\alpha - \beta}{\sqrt{2}} \kat{1}\]</div>
+\[H ( \alpha \ket{0} + \beta \ket{1} ) = \frac{\alpha + \beta}{\sqrt{2}}
+\ket{0} + \frac{\alpha - \beta}{\sqrt{2}} \ket{1}\]</div>
 <p>His matrix representation:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}H = \frac{1}{\sqrt} \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}\end{split}\]</div>
+\[\begin{split}H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}\end{split}\]</div>
 <p>Using to <span class="math notranslate nohighlight">\(H\)</span> gates one after the other results in the empty wire.</p>
 </section>
 </section>
@@ -185,18 +185,21 @@ they are a kind of hidden information.</p>
 <li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="foundations.html">Foundations of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
@@ -212,7 +215,7 @@ they are a kind of hidden information.</p>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="index.html">Mathematics and Physics</a><ul>
       <li>Previous: <a href="formal-languages.html" title="previous chapter">Formal Languages and Compilers</a></li>
-      <li>Next: <a href="physics/cinematics.html" title="next chapter">Cinematica</a></li>
+      <li>Next: <a href="scientific-method.html" title="next chapter">Scientific Method</a></li>
   </ul></li>
   </ul></li>
 </ul>

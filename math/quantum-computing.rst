@@ -26,7 +26,7 @@ The qbit vector is a linear combination of these two basis:
 .. math:: \ket{\phi} = \alpha \ket{0} + \beta \ket{1} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}
 
 Where :math:`\alpha` and :math:`\beta` are known as *amplitudes* subject to a
-*normalization constraint* :math:`|\aplha|^2 + |\beta|^2 = 1`. This linear
+*normalization constraint* :math:`|\alpha|^2 + |\beta|^2 = 1`. This linear
 combination is often called a *superposition* of :math:`\ket{0}` and
 :math:`\ket{1}`. In general, :math:`\alpha` and :math:`\beta` are complex
 numbers, so the two-dimensional vector is in a complex space.
@@ -78,22 +78,22 @@ The Hadamard gate
 Now we introduce a new gate that involves quantum effects, the *Hadamard* gate.
 Denoting the gate by :math:`H`:
 
-.. math:: H \kat{0} = \frac{\kat{0} + \kat{1}}{\sqrt{2}}
+.. math:: H \ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}
 
-.. math:: H \kat{1} = \frac{\kat{0} - \kat{1}}{\sqrt{2}}
+.. math:: H \ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}}
 
 More generally:
 
-.. math:: H (\alpha \kat{0} + \beta \kat{1}) = \alpha (\frac{\kat{0} + \kat{1}}{\sqrt{2}}) + \beta ( \frac{\kat{0} - \kat{1}}{\sqrt{2}} )
+.. math:: H (\alpha \ket{0} + \beta \ket{1}) = \alpha (\frac{\ket{0} + \ket{1}}{\sqrt{2}}) + \beta ( \frac{\ket{0} - \ket{1}}{\sqrt{2}} )
 
 Or, written in another way:
 
-.. math:: H ( \alpha \kat{0} + \beta \kat{1} ) = \frac{\alpha + \beta}{\sqrt{2}}
-   \kat{0} + \frac{\alpha - \beta}{\sqrt{2}} \kat{1}
+.. math:: H ( \alpha \ket{0} + \beta \ket{1} ) = \frac{\alpha + \beta}{\sqrt{2}}
+   \ket{0} + \frac{\alpha - \beta}{\sqrt{2}} \ket{1}
 
 His matrix representation:
 
-.. math:: H = \frac{1}{\sqrt} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+.. math:: H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
 
 Using to :math:`H` gates one after the other results in the empty wire.
 
