@@ -14,7 +14,7 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The map of Mathematics and Physics" href="maps.html" />
+    <link rel="next" title="Books" href="books.html" />
     <link rel="prev" title="Resize VM Partition" href="../sysadmin/resize-vm-partition.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
@@ -36,6 +36,11 @@
   <section id="mathematics-and-physics">
 <h1>Mathematics and Physics<a class="headerlink" href="#mathematics-and-physics" title="Link to this heading">¶</a></h1>
 <p>Here is a collection of my notes on mathematics and physics, organized by area.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="books.html">Books</a></li>
+</ul>
+</div>
 <p>Mathematical foundations:</p>
 <div class="toctree-wrapper compound">
 <ul>
@@ -58,6 +63,7 @@
 </ul>
 </div>
 <ul class="simple">
+<li><p>TODO: formal logic</p></li>
 <li><p>TODO: proof techniques</p></li>
 </ul>
 <p>Continuous Mathematics:</p>
@@ -80,6 +86,7 @@
 <ul class="simple">
 <li><p>TODO: real Analysis</p></li>
 <li><p>TODO: numerical Analysis</p></li>
+<li><p>TODO: signal processing</p></li>
 <li><p>TODO: more linear algebra</p></li>
 <li><p>TODO: more abstract algebra</p></li>
 </ul>
@@ -113,6 +120,12 @@
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#learning-the-parameters-of-a-gaussian">Learning the Parameters of a Gaussian</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#students-t-distribution">Student’s t-Distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#beyond-the-gaussian">Beyond the Gaussian</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="information-theory.html">Information theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html#entropy">Entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html#joint-and-conditional-entropy">Joint and Conditional Entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html#relative-entropy-and-mutual-information">Relative entropy and mutual information</a></li>
 </ul>
 </li>
 </ul>
@@ -196,11 +209,18 @@
 <li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#measuring-a-qbit">Measuring a qbit</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="category-theory.html">Category Theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html#morphisms">Morphisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html#functors">Functors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html#monads">Monads</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <ul class="simple">
 <li><p>TODO: theory of computation</p></li>
 <li><p>TODO: programming language semantics</p></li>
+<li><p>TODO: category theory</p></li>
 </ul>
 <p>Physics:</p>
 <div class="toctree-wrapper compound">
@@ -285,8 +305,28 @@
 <li class="toctree-l2"><a class="reference internal" href="physics/electronics.html#resistivity-and-conductivity">Resistivity and Conductivity</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="physics/radio-wave-fundamentals.html">Radio Wave Fundamentals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-system-components">RF System Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-signal-propagation">RF Signal Propagation</a></li>
+</ul>
+</li>
 </ul>
 </div>
+<ul class="simple">
+<li><p>TODO: electromagnetism</p></li>
+<li><p>TODO: fluid mechanics</p></li>
+<li><p>TODO: optics and waves</p></li>
+<li><p>TODO: chemistry</p></li>
+<li><p>TODO: materials science</p></li>
+<li><p>TODO: special and general relativity</p></li>
+<li><p>TODO: quantum mechanics</p></li>
+<li><p>TODO: control systems</p></li>
+</ul>
+<p>Misc:</p>
+<ul class="simple">
+<li><p>TODO: topology</p></li>
+<li><p>TODO: economics modeling</p></li>
+</ul>
 </section>
 
 
@@ -311,6 +351,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Mathematics and Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="books.html">Books</a></li>
 <li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
@@ -318,18 +359,21 @@
 <li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html">Information theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html">Category Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html">Radio Wave Fundamentals</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
@@ -341,7 +385,7 @@
 <ul>
   <li><a href="../index.html">Documentation overview</a><ul>
       <li>Previous: <a href="../sysadmin/resize-vm-partition.html" title="previous chapter">Resize VM Partition</a></li>
-      <li>Next: <a href="maps.html" title="next chapter">The map of Mathematics and Physics</a></li>
+      <li>Next: <a href="books.html" title="next chapter">Books</a></li>
   </ul></li>
 </ul>
 </div>

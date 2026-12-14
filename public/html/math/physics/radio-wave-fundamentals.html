@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Radio Wave Fundamentals &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Misc" href="../../misc/index.html" />
+    <link rel="prev" title="Electronics" href="electronics.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="radio-wave-fundamentals">
+<h1>Radio Wave Fundamentals<a class="headerlink" href="#radio-wave-fundamentals" title="Link to this heading">¶</a></h1>
+<p>Wireless communication standards like WiFi uses radio waves to transmit
+information. A radio wave is a type of electromagnetic signal that can carry
+information through the air over relatively long distances. Sometimes readio
+waves are referred to as radio frequency (RF) signals.</p>
+<p>Radio waves can be characterized by amplitude, frequency and phase.</p>
+<ul class="simple">
+<li><p>The <em>amplitude</em> of a radio wave indicates its strength, and is measured in
+Watts (the unit of power) or in dBm units (decibels references to 1 mW). You
+can convert between one measure and the other with the following formula:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[dBm = 10 \log_{10}(mW)\]</div>
+<div class="math notranslate nohighlight">
+\[mW = 10^{(dBm / 10)}\]</div>
+<ul class="simple">
+<li><p>The <em>frequency</em> of a radio wave is the number of times per second that the
+signal repeats itself, and is measured in Hertz (Hz) which is the number of
+cycles occurring each second. 802.11 WLANs use radio waves having frequencies
+of 2.4 GHz and 5 GHz. Theoretically, higher-frequency signals propagate over a
+shorter range than lower-frequency signals. In practice, this may not be
+always the case.</p></li>
+<li><p>The <em>phase</em> of a radio wave corresponds to how far the signal is offset from a
+reference point. By convention, each cycle of the signal spans 360 degrees, so
+phase is measured in degrees.</p></li>
+</ul>
+<section id="rf-system-components">
+<h2>RF System Components<a class="headerlink" href="#rf-system-components" title="Link to this heading">¶</a></h2>
+<p>RF systems are composed of receivers and transmitters. Both parties have a
+transceiver and an antenna; the transmission medium is primarily air, but there
+might be obstacles such as walls and furniture.</p>
+<section id="rf-transceiver">
+<h3>RF Transceiver<a class="headerlink" href="#rf-transceiver" title="Link to this heading">¶</a></h3>
+<p>The RF <em>transceiver</em> consists of a transmitter and a receiver. The transmitter
+transmits the radio wave on one end of the system, and the receiver receives the
+radio wave on the other side of the system.</p>
+<p>A transmitter first <em>modulates</em> electrical digital signals that represent
+information (data bits, 1s and 0s) into radio waves at the desired frequency,
+which are amplified by an <em>amplifier</em> and propagated in the space via an
+antenna.</p>
+<p>At the destination, a receiver detects the relatively weak RF signal, amplifies
+it, and demodulates it into data types applicable to the destination computer.
+The radio wave at the receiver must have amplitude that is above the receiver
+sensitivity of the receiver, or he will not be able to decode it. The minimum
+receiver sensitivity depends on the data rate.</p>
+</section>
+<section id="rf-modulation">
+<h3>RF Modulation<a class="headerlink" href="#rf-modulation" title="Link to this heading">¶</a></h3>
+<p>RF modulation transforms digital data, such as binary 1s and 0s, from the
+network into an RF signal suitable for transmission through the air. This
+involves converting the digital signal representing the data into an analog
+signal. To represent the data, the modulation signal varies the carrier signal
+in a manner that represents the data. This can be done in different ways.</p>
+<ul class="simple">
+<li><p><em>Amplitude-Shift Keying</em> (ASK): use amplitude modulation of the signal to
+represent the data. This does not work very well with RF systems because there
+are signals (noise) present inside buildings and outdoors that alter the
+amplitude of the radio wave, which causes the receiver to demodulate the
+signal incorrectly.</p></li>
+<li><p><em>Frequency-Shift Keying</em> (FSK): use changes to the frequency of the carrier
+signal to represent data. The receiver can detect this shift in frequency and
+demodulate the results as a 0 data bit. As a result, FSK avoids the impacts of
+common noise that exhibits shifts in amplitude.</p></li>
+<li><p><em>Phase-Shift Kaying</em> (PSK): use signal phase to represent data, while the
+frequency remains constant. The data can correspond to a specific positive or
+negative amount relative to a reference. As with FSK, PSK is mostly immune to
+common noise that is based on shifts in amplitude.</p></li>
+<li><p><em>Quadrature Amplitude Modulation</em> (QAM): use both the amplitude and phase of
+the carrier to represent patterns of data, often referred to as symbol. THe
+advantage of QAM is the capability of representing large groups of bits as a
+single amplitude and phase combination. In fact, some QAM-based systems make
+use of 64 different phase and amplitude combinations, resulting in the
+representation of 6 data bits per symbol.</p></li>
+</ul>
+</section>
+<section id="spread-spectrum">
+<h3>Spread Spectrum<a class="headerlink" href="#spread-spectrum" title="Link to this heading">¶</a></h3>
+<p>After modulating the digital signal into an analog carrier signal using FSK, PSK
+or QAM, some WLAN transceivers spread the modulated carrier over a wider
+spectrum to comply with regulatory rules. This process, called <em>spread
+spectrum</em>, significantly reduces the possibility of outward and inward
+interference. This was developed originally for the military, to prevent Nazis
+from listening to radio communication.</p>
+<p>Spread spectrum radio components use either direct sequence of frequency hopping
+for spreading the signal.</p>
+<ul class="simple">
+<li><p><em>Direct sequence</em> modulates a radio carrier by a digital code with a bit rage
+much higher than the information signal bandwidth. For example, the code
+<cite>00010011100</cite> may represent just the bit <cite>1</cite>. This increase in the number of
+bits sent to represent the data effectively spreads the signal across a wider
+portion of the frequency spectrum.</p></li>
+<li><p><em>Frequency hopping</em> changes the radio carrier from one frequency to another
+within a specific range. The sequence of changes should look random, but the
+receiver must know which frequency to listen to at a particular time.</p></li>
+</ul>
+</section>
+<section id="orthogonal-frequency-division-multiplexing">
+<h3>Orthogonal Frequency-Division Multiplexing<a class="headerlink" href="#orthogonal-frequency-division-multiplexing" title="Link to this heading">¶</a></h3>
+<p>Instead of using spread spectrum, higher-speed WLANs make use of orthogonal
+frequency-division multiplexing (OFDM). OFDM divides a signal modulated with
+FSK, PSK, or QAM across multiple sub-carriers occupying a specific channel.
+Multiple sub-channels provide parallel transmission. This is extremely
+efficient, and has been used since ADSL for telephony.</p>
+</section>
+</section>
+<section id="rf-signal-propagation">
+<h2>RF Signal Propagation<a class="headerlink" href="#rf-signal-propagation" title="Link to this heading">¶</a></h2>
+<p>A radio wave propagates fairly freely through the air and with some resistance
+through obstacles, such as walls and furniture.</p>
+<section id="attenuation">
+<h3>Attenuation<a class="headerlink" href="#attenuation" title="Link to this heading">¶</a></h3>
+<p>As a radio signal propagates through the transmission medium, it experiences a
+decrease in amplitude (signal loss) referred to as <em>attenuation</em>.</p>
+<p>A large part of the decrease in amplitude with attenuation results from what is
+known as <em>free space loss</em> (FSL). The atmosphere causes the modulated signal to
+attenuate exponentially as the signal propagates farther away from the antenna.
+Therefore, the signal must have enough power to reach the desired distance at an
+acceptable signal level that the receiver needs for decoding purposes. The
+amplitude of a radio wave is proportional to the inverse of the square of the
+distance from the source. You can calculate the attenuation (in dB) of a radio
+signal in free space (line of sight with no obstructions) by using the following
+formula:</p>
+<div class="math notranslate nohighlight">
+\[FSL(dB) = 20 \log_{10} (d) + 20 \log_{10} (f) - 147.56\]</div>
+<p>where <span class="math notranslate nohighlight">\(d\)</span> is the distance from the transmitter in meters, and <span class="math notranslate nohighlight">\(f\)</span> is
+the frequency in Hertz. Keep in mind that this calculation is for completely
+open space, and other factors such as the shape of the room and obstacles might
+make the attenuation more or less. Also, fog, snow and smog increase the amount
+of water in the air and can cause significant attenuation.</p>
+</section>
+<section id="multipath-propagation">
+<h3>Multipath Propagation<a class="headerlink" href="#multipath-propagation" title="Link to this heading">¶</a></h3>
+<p>Multipath propagation occurs when portions of a radio wave take different paths
+when propagating from source to destination: a portion of the signal might go
+directly to the destination, and another part might bounce from a desk to the
+ceiling and the destination. As a result, some of the signal will encounter
+delay and travel longer paths to the receiver.</p>
+</section>
+<section id="noise-and-signal-to-noise-ratio">
+<h3>Noise and Signal-to-Noise Ratio<a class="headerlink" href="#noise-and-signal-to-noise-ratio" title="Link to this heading">¶</a></h3>
+<p>The capability of a receiver to make sense of the radio waves it receives
+depends on the presence of other nearby radio waves, referred to as interfering
+signals, or noise. This noise can distort the communications, making it
+difficult for the receiver to correctly understand the data being sent.</p>
+<p>In general, an average noise of <cite>-95</cite> dBm (often referred to as <em>noise floor</em>)
+exists because of the electromagnetic impacts of the atmosphere. In addtion to
+the noise floor, other electromagnetic devices, such as microwave ovens,
+cordless phones, and other wireless networks, may operate sporadically and
+increase the average noise level to <cite>-90</cite> dBm and even <cite>-80</cite> dBm in some areas.</p>
+<p>An important signal measurement is the signal-to-noise (SNR) ration, which
+provides a figure of merit for a particular radio wave. The SNR (in dB) at a
+particular point in a network is simply the signal power (in dBm) of the radio
+wave minus the noise power (in dBm) at that point. For 802.11 wireless networks,
+it is important to ensure that the SNR at the receiver is at least 15 to 20 dB
+(maybe higher for some applications) to provide a safety margin to ensure that
+noise fluctuations do not cause too many retransmissions.</p>
+</section>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../books.html">Books</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../foundations.html">Base concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../abstract-algebra.html">Abstract Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../information-theory.html">Information theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../category-theory.html">Category Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scientific-method.html">Scientific Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dynamics.html">Dinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="electronics.html">Electronics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Radio Wave Fundamentals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="electronics.html" title="previous chapter">Electronics</a></li>
+      <li>Next: <a href="../../misc/index.html" title="next chapter">Misc</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/math/physics/radio-wave-fundamentals.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

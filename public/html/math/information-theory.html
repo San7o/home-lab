@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Information theory &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=3ee29fcc" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Optimization" href="optimization.html" />
+    <link rel="prev" title="Probability distributions" href="probability-distributions.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="information-theory">
+<h1>Information theory<a class="headerlink" href="#information-theory" title="Link to this heading">¶</a></h1>
+<p>Information theory answers two fundamental questions in communication theory:
+what is the ultimate data compression and what is the ultimate transmission rate
+of communication. Information theory connects with many other areas of maths.</p>
+<section id="entropy">
+<h2>Entropy<a class="headerlink" href="#entropy" title="Link to this heading">¶</a></h2>
+<p>We first introduce the concept of <cite>entropy</cite>, which is a measure of the
+uncertainty of a random variable, or of the amount of information required on
+average to describe the random variable. Let <span class="math notranslate nohighlight">\(X\)</span> be a discrete random
+variable with alphabet <span class="math notranslate nohighlight">\(\Omega\)</span> and probability mass function <span class="math notranslate nohighlight">\(p(x)
+= Pr\{X =x\}, x\in \Omega\)</span>. We denote the probability mass function by
+<span class="math notranslate nohighlight">\(p(x)\)</span> rather than <span class="math notranslate nohighlight">\(p_X(x)\)</span> for convenience.</p>
+<p><strong>Definition</strong> The <cite>entropy</cite> <span class="math notranslate nohighlight">\(H(X)\)</span> of a discrete random variable
+<span class="math notranslate nohighlight">\(X\)</span> is defined by:</p>
+<div class="math notranslate nohighlight">
+\[H(X) = - \sum_{x \in \Omega} p(x) \log p(x)\]</div>
+<p>We also write <span class="math notranslate nohighlight">\(H(p)\)</span> for the above quantity. The log is to the base 2 and
+entropy is expressed in bits. For example, the entropy of a fair coin toss is 1
+bit. We will use the convention that <span class="math notranslate nohighlight">\(0 \log 0 = 0\)</span>.</p>
+<p>Let <span class="math notranslate nohighlight">\(X \sim p(x)\)</span>, the entropy of <span class="math notranslate nohighlight">\(X\)</span> can also be interpreted as the
+expected value of the random variable <span class="math notranslate nohighlight">\(\log \frac{1}{p(X)}\)</span>. Thus:</p>
+<div class="math notranslate nohighlight">
+\[H(X) = \mathbb{E}_p \log \frac{1}{p(X)}\]</div>
+<p>This definition of entropy is related to the definition of entropy in
+thermodynamics.</p>
+<p>We derive some immediate consequences of the definition:</p>
+<p><strong>Lemma 2.1.1</strong>: <span class="math notranslate nohighlight">\(H(X) \ge 0\)</span></p>
+<p><strong>Proof</strong>: <span class="math notranslate nohighlight">\(0 &lt; p(X) &lt; 1\)</span> implies that <span class="math notranslate nohighlight">\(\log \frac{1}{p(X)} \ge 0\)</span></p>
+<p><strong>Lemma 2.1.2</strong>: <span class="math notranslate nohighlight">\(H_b(X) = (\log_b a) H_a (X)\)</span></p>
+<p><strong>Proof</strong>: <span class="math notranslate nohighlight">\(\log_b p = \log_b a \log_a p\)</span></p>
+<p>Let <span class="math notranslate nohighlight">\(X\)</span> be a random variable having outcome <cite>1</cite> with probability <cite>p</cite>, and
+outcome <cite>1</cite> with probability <cite>1-p</cite>. If we plot a graph of <cite>p</cite> in the <cite>x</cite> axis,
+and <cite>H(p)</cite> in the <cite>y</cite> axis, then it shows a concave function (a parabola growing
+downward) with <cite>H(0) = 0</cite> and <cite>H(1) = 0</cite> because there is no uncertainty at
+these points, and maximum entropy at <cite>p = 1/2</cite> which corresponds to maximum
+uncertainty.</p>
+</section>
+<section id="joint-and-conditional-entropy">
+<h2>Joint and Conditional Entropy<a class="headerlink" href="#joint-and-conditional-entropy" title="Link to this heading">¶</a></h2>
+<p>We now extend the definition of entropy to a pair of random variables.</p>
+<p><strong>Definition</strong> The <cite>joint entropy</cite> <span class="math notranslate nohighlight">\(H(X, Y)\)</span> of a pair of discrete random
+variables <span class="math notranslate nohighlight">\((X, Y)\)</span> with a joint distribution <span class="math notranslate nohighlight">\(p(x, y)\)</span> is defined
+as:</p>
+<div class="math notranslate nohighlight">
+\[H(X, Y) = - \sum_{x \in \Omega_x} \sum_{y \in \Omega_y} p(x, y) \log
+p(x, y)\]</div>
+<p>which can also be expressed as:</p>
+<div class="math notranslate nohighlight">
+\[H(X, Y) = - \mathbb{E} \log p(X, Y)\]</div>
+<p><strong>Definition</strong> If <span class="math notranslate nohighlight">\((X, Y) \sim p(x, y)\)</span>, the <cite>conditional enttopy</cite>
+<span class="math notranslate nohighlight">\(H(Y | X)\)</span> is defined as:</p>
+<div class="math notranslate nohighlight">
+\[H(Y | X) = \sum_{x \in \Omega_x} p(x) H(Y | X = x)\]</div>
+<div class="math notranslate nohighlight">
+\[= - \sum_{x \in \Omega_x} p(x) \sum_{y\in \Omega_y} p(y | x) \log p(y
+| x)\]</div>
+<div class="math notranslate nohighlight">
+\[= - \sum_{x \in \Omega_x} \sum_{y \in \Omega_y} p(x, y) \log p(y | x)\]</div>
+<div class="math notranslate nohighlight">
+\[= - \mathbb{E} \log p(Y | X)\]</div>
+<p><strong>Theorem 2.2.1</strong>: (Chain rule)</p>
+<div class="math notranslate nohighlight">
+\[H(X, Y) = H(X) + H(Y | X)\]</div>
+<p><strong>Proof</strong>: left as an exercise</p>
+<p><strong>Corollary</strong>:</p>
+<div class="math notranslate nohighlight">
+\[H(X, Y | Z) = H(X | Z) + H(Y | X, Z)\]</div>
+<p><strong>Remark</strong> Note that <span class="math notranslate nohighlight">\(H(Y | X) \ne H(X | Y)\)</span>. However, <span class="math notranslate nohighlight">\(H(X) - H(X |
+Y) = H(Y) - H(Y | X)\)</span>.</p>
+</section>
+<section id="relative-entropy-and-mutual-information">
+<h2>Relative entropy and mutual information<a class="headerlink" href="#relative-entropy-and-mutual-information" title="Link to this heading">¶</a></h2>
+<p>The <cite>relative entropy</cite> is a measure of the distance between two distributions.
+In statistics, it arises as an expected logarithm of the likelihood ration. The
+relative entropy <span class="math notranslate nohighlight">\(D(p \| q)\)</span> is a measure of the inefficiency of assuming
+that the distribution is <span class="math notranslate nohighlight">\(q\)</span> when the true distribution is <span class="math notranslate nohighlight">\(p\)</span>. For
+example, if we knew the true distribution <span class="math notranslate nohighlight">\(p\)</span> of the random variable, we
+could construct a code with average description length <span class="math notranslate nohighlight">\(H(p)\)</span>. If,
+instead, we used the code for a distribution <span class="math notranslate nohighlight">\(q\)</span>, we would need
+<span class="math notranslate nohighlight">\(H(p) + D(q \| q)\)</span> bits on the average to describe the random variable.</p>
+<p><strong>Definition</strong> The <cite>relative entropy</cite> or <cite>Kullback-Leibler distance</cite> between two
+probability mass functions <span class="math notranslate nohighlight">\(p(x)\)</span> and <span class="math notranslate nohighlight">\(q(x)\)</span> is defined as:</p>
+<div class="math notranslate nohighlight">
+\[D(q \| q) = \sum_{x \in \Omega_x} p(x) \log \frac{p(x)}{q(x)}\]</div>
+<div class="math notranslate nohighlight">
+\[= E_p \log \frac{p(X)}{q(X)}\]</div>
+<p>This is not a true distance between distributions since it is not symmetric and
+does not satisfy the triangle inequality. Nonetheless, it is often useful to
+think of relative entropy as a “distance” between distributions.</p>
+<p>We now introduce mutual information, which is a measure of the amount of
+information that one random variable contains about another random variable. It
+is the reduction in the uncertainty of one random variable due to the knowledge
+of the other.</p>
+<p><strong>Definition</strong> Consider two random variables <span class="math notranslate nohighlight">\(X\)</span> and <span class="math notranslate nohighlight">\(Y\)</span> with a
+joint probability mass function <span class="math notranslate nohighlight">\(p(x, y)\)</span> and marginal probability mass
+functions <span class="math notranslate nohighlight">\(p(x)\)</span> and <span class="math notranslate nohighlight">\(p(y)\)</span>. The <cite>mutual information</cite> <span class="math notranslate nohighlight">\(I(X;
+Y)\)</span> is the relative entropy between the joint distribution and the product
+distribution <span class="math notranslate nohighlight">\(p(x) p(y)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = \sum_{x\in \Omega_x} \sum_{y\in \Omega_y} p(x, y) \log
+\frac{p(x, y)}{p(x)p(y)}\]</div>
+<div class="math notranslate nohighlight">
+\[= D(p(x, y) \| p(x) p(y))\]</div>
+<div class="math notranslate nohighlight">
+\[E_{p(x, y)} \log \frac{p(X, Y)}{p(X) p(Y)}\]</div>
+<p>Note that <span class="math notranslate nohighlight">\(D(p \| q) \ne D(q \| p)\)</span> in general.</p>
+<section id="relationship-between-entropy-and-mutual-information">
+<h3>Relationship between entropy and mutual information<a class="headerlink" href="#relationship-between-entropy-and-mutual-information" title="Link to this heading">¶</a></h3>
+<p>We can rewrite the definition of mutual information <span class="math notranslate nohighlight">\(I(X; Y)\)</span> as:</p>
+<div class="math notranslate nohighlight">
+\[I(X, Y) = H(X) - H(X | Y)\]</div>
+<p>Thus, the mutual information <span class="math notranslate nohighlight">\(I(X; Y)\)</span> is the reduction in the uncertainty
+of <span class="math notranslate nohighlight">\(X\)</span> due to the knowledge of <span class="math notranslate nohighlight">\(Y\)</span>.</p>
+<p>By symmetry, it also follows that:</p>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = H(Y) - H(Y | X)\]</div>
+<p>Thus, <span class="math notranslate nohighlight">\(X\)</span> says as much about <span class="math notranslate nohighlight">\(Y\)</span> as <span class="math notranslate nohighlight">\(Y\)</span> says about <span class="math notranslate nohighlight">\(X\)</span>.</p>
+<p>Since <span class="math notranslate nohighlight">\(H(X, Y) = H(X) + H(Y | X)\)</span>, we have:</p>
+<div class="math notranslate nohighlight">
+\[I(X, Y) = H(X) + H(Y) - H(X, Y)\]</div>
+<p>Finally, we note that:</p>
+<div class="math notranslate nohighlight">
+\[I(X; X) = H(X) - H(X | X) = H(X)\]</div>
+<p>Thus, the mutual information of a random variable with itself is the entropy of
+the random variable. This is the reason that entropy is sometimes referred to as
+<cite>self-information</cite>.</p>
+<p>Collecting these results, we have the following theorem.</p>
+<p><strong>Theorem 2.4.1</strong> (Mutual information and entropy)</p>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = H(X) - H(X | Y)\]</div>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = H(Y) - H(Y | X)\]</div>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = H(X) + H(Y) - H(X, Y)\]</div>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = I(Y; X)\]</div>
+<div class="math notranslate nohighlight">
+\[I(X; X) = H(X)\]</div>
+<p>The relationship with there quantities is expressed in the following Venn
+diagram:</p>
+<img alt="../_images/information-theory-venn.png" src="../_images/information-theory-venn.png" />
+</section>
+<section id="chain-rules-for-entropy-relative-entropy-and-mutual-information">
+<h3>Chain rules for Entropy, Relative Entropy and Mutual information<a class="headerlink" href="#chain-rules-for-entropy-relative-entropy-and-mutual-information" title="Link to this heading">¶</a></h3>
+<p>We now show that the entropy of a collection of random variables is the sum of
+the conditional entropies.</p>
+<p><strong>Theorem 2.5.1</strong> (Chain rule for entropy) Let <span class="math notranslate nohighlight">\(X_1, X_2, ..., X_n\)</span> be
+drawn according to <span class="math notranslate nohighlight">\(p(x_1, x_2, ..., x_n)\)</span>. Then:</p>
+<div class="math notranslate nohighlight">
+\[H(X_1, X_2, ..., X_n) = \sum_{i=1}^n H(X_i | X_{i-1}, ..., X_1)\]</div>
+<p><strong>Definition</strong> The <cite>conditional mutual information</cite> of random variables
+<span class="math notranslate nohighlight">\(X\)</span> and <span class="math notranslate nohighlight">\(Y\)</span> given <span class="math notranslate nohighlight">\(Z\)</span> is defined by</p>
+<div class="math notranslate nohighlight">
+\[I(X; Y | Z) = H(X | Z) - H(X | Y, Z)\]</div>
+<div class="math notranslate nohighlight">
+\[= \mathbb{E}_{p(x, y, z)} \log \frac{p(X, Y | Z)}{p(X | Z) p(Y | Z)}\]</div>
+<p>Mutual information also satisfies a chain rule.</p>
+<p><strong>Theorem 2.5.2</strong> (Chain rule for information)</p>
+<div class="math notranslate nohighlight">
+\[I(X_1, X_2, ..., X_n; Y) = \sum_{i=1}^n I(X_i; Y | X_{i-1}, X_{i-2},
+..., X_1)\]</div>
+<p><strong>Definition</strong> TODO: Page 50</p>
+<p>TODO</p>
+</section>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="books.html">Books</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Information theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html">Category Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html">Radio Wave Fundamentals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="probability-distributions.html" title="previous chapter">Probability distributions</a></li>
+      <li>Next: <a href="optimization.html" title="next chapter">Optimization</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/information-theory.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

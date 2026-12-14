@@ -6,6 +6,7 @@ Networking
    :caption: Contents:
 
    ccna
+   wifi
    cloud-native-data-center-networking
    firewalld
    free-dns-names

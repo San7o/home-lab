@@ -3,6 +3,11 @@ Mathematics and Physics
 
 Here is a collection of my notes on mathematics and physics, organized by area.
 
+.. toctree::
+   :maxdepth: 2
+
+   books
+
 Mathematical foundations:
 
 .. toctree::
@@ -12,7 +17,9 @@ Mathematical foundations:
    foundations
    beautiful-proofs
 
-- TODO: proof techniques
+* TODO: formal logic
+
+* TODO: proof techniques
 
 Continuous Mathematics:
 
@@ -22,10 +29,15 @@ Continuous Mathematics:
    linear-algebra
    abstract-algebra
 
-- TODO: real Analysis
-- TODO: numerical Analysis
-- TODO: more linear algebra
-- TODO: more abstract algebra
+* TODO: real Analysis
+
+* TODO: numerical Analysis
+
+* TODO: signal processing
+
+* TODO: more linear algebra
+
+* TODO: more abstract algebra
 
 Probability:
 
@@ -34,9 +46,11 @@ Probability:
 
    probability-theory
    probability-distributions
+   information-theory
 
-- TODO: information theory
-- TODO: game theory
+* TODO: information theory
+
+* TODO: game theory
 
 Machine learning and optimization:
 
@@ -55,9 +69,13 @@ Theoretical computer science:
    algorithms
    formal-languages
    quantum-computing
+   category-theory
 
-- TODO: theory of computation
-- TODO: programming language semantics
+* TODO: theory of computation
+
+* TODO: programming language semantics
+
+* TODO: category theory
 
 Physics:
 
@@ -70,3 +88,26 @@ Physics:
    physics/work
    physics/thermodynamics
    physics/electronics
+   physics/radio-wave-fundamentals
+
+* TODO: electromagnetism
+
+* TODO: fluid mechanics
+
+* TODO: optics and waves
+
+* TODO: chemistry
+
+* TODO: materials science
+
+* TODO: special and general relativity
+
+* TODO: quantum mechanics
+
+* TODO: control systems
+
+Misc:
+
+* TODO: topology
+
+* TODO: economics modeling
