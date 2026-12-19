@@ -77,6 +77,8 @@ Theoretical computer science:
 
 * TODO: category theory
 
+* TODO: control theory
+
 Physics:
 
 .. toctree::
@@ -103,8 +105,6 @@ Physics:
 * TODO: special and general relativity
 
 * TODO: quantum mechanics
-
-* TODO: control systems
 
 Misc:
 

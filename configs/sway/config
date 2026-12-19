@@ -214,3 +214,7 @@ exec --no-startup-id nm-applet
 
 # Set wallpaper background
 exec_always --no-startup-id /usr/bin/feh --bg-scale /home/santo/.config/i3/flower.png
+
+input type:keyboard {
+    xkb_options ctrl:nocaps
+}

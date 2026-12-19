@@ -2,7 +2,8 @@ Linear Algebra
 ==============
 
 Linear algebra is the study of vectors and certain rules to manipulate
-vectors.
+vectors. These notes are based on the book "Matrix Analysis and Applied Linear
+Algebra" by Carl D. Meyer.
 
 Systems of linear equations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -235,7 +236,50 @@ whenever :math:`A=A^T`.
 Linearity
 ^^^^^^^^^
 
-TODO
+A `linear` function is a particular type of function that is characterized by
+the following properties. Suppose that :math:`D` and :math:`R` are sets that
+prossess and addition operation as well as a scalar multiplication operation,
+i.e., a multiplication between scalars and set member. A function :math:`f` that
+maps points :math:`D` to points in :math:`R` is said to be a `linear function`
+whenever :math:`f` satisfies the conditions that:
+
+.. math:: f(x + y) = f(x) + f(y)
+
+and
+
+.. math:: f(\alpha x) = \alpha f(x)
+
+for every :math:`x` and :math:`y` in :math:`D` and for all scalars
+:math:`\alpha`. These two conditions may be combined by saying that :math:`f` is
+a linear function whenever:
+
+.. math:: f(\alpha x + y) = \alpha f(x) + f(y)
+
+for all scalars :math:`\alpha` and for all :math:`x, y \in D`.
+
+In other words, linearity means that a function respects addition and scaling.
+If you combine inputs first and then apply the function, you get the exact same
+result as applying the function to each piece first and the combining the,.
+
+An example of linear function is :math:`f(x) - ax`, an example of non linear
+function is :math:`f(x) = \alpha x + \beta`. Translations of linear functions
+are referred to as `affine functions`. Virtually all information concerning
+affine functions can be derived from an understanding of linear functions.
+
+In :math:`\mathbb{R}^3`, the surface described by a function of the form
+
+.. math:: f(x_1, x_2) = \alpha_1 x_1 + \alpha_2 x_2
+
+is a plane through the origin, and it is easy to verify that :math:`f` is a
+linear function. Although we cannot visualize higher dimensions with our eyes,
+it seems reasonable to suggest that a general linear function of the form
+
+$$f(x_1, x_2, ..., x_n) = \alpha_1 x_1 + \alpha_2 x_2 + ... + \alpha_n x_n$$
+
+somehow represents a "linear" or "flat" surface passing through the origin $0 =
+(0, 0, ..., 0) \in \mathbb{R}^{n+1}$.
+
+TODO: page 99
 
 Vector Space
 ^^^^^^^^^^^^

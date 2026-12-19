@@ -36,7 +36,8 @@
   <section id="linear-algebra">
 <h1>Linear Algebra<a class="headerlink" href="#linear-algebra" title="Link to this heading">¶</a></h1>
 <p>Linear algebra is the study of vectors and certain rules to manipulate
-vectors.</p>
+vectors. These notes are based on the book “Matrix Analysis and Applied Linear
+Algebra” by Carl D. Meyer.</p>
 <section id="systems-of-linear-equations">
 <h2>Systems of linear equations<a class="headerlink" href="#systems-of-linear-equations" title="Link to this heading">¶</a></h2>
 <p>We start our discussion by studying systems of linear equations. The problem is
@@ -238,7 +239,40 @@ whenever <span class="math notranslate nohighlight">\(A=A^T\)</span>.</p>
 </section>
 <section id="linearity">
 <h2>Linearity<a class="headerlink" href="#linearity" title="Link to this heading">¶</a></h2>
-<p>TODO</p>
+<p>A <cite>linear</cite> function is a particular type of function that is characterized by
+the following properties. Suppose that <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(R\)</span> are sets that
+prossess and addition operation as well as a scalar multiplication operation,
+i.e., a multiplication between scalars and set member. A function <span class="math notranslate nohighlight">\(f\)</span> that
+maps points <span class="math notranslate nohighlight">\(D\)</span> to points in <span class="math notranslate nohighlight">\(R\)</span> is said to be a <cite>linear function</cite>
+whenever <span class="math notranslate nohighlight">\(f\)</span> satisfies the conditions that:</p>
+<div class="math notranslate nohighlight">
+\[f(x + y) = f(x) + f(y)\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[f(\alpha x) = \alpha f(x)\]</div>
+<p>for every <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> in <span class="math notranslate nohighlight">\(D\)</span> and for all scalars
+<span class="math notranslate nohighlight">\(\alpha\)</span>. These two conditions may be combined by saying that <span class="math notranslate nohighlight">\(f\)</span> is
+a linear function whenever:</p>
+<div class="math notranslate nohighlight">
+\[f(\alpha x + y) = \alpha f(x) + f(y)\]</div>
+<p>for all scalars <span class="math notranslate nohighlight">\(\alpha\)</span> and for all <span class="math notranslate nohighlight">\(x, y \in D\)</span>.</p>
+<p>In other words, linearity means that a function respects addition and scaling.
+If you combine inputs first and then apply the function, you get the exact same
+result as applying the function to each piece first and the combining the,.</p>
+<p>An example of linear function is <span class="math notranslate nohighlight">\(f(x) - ax\)</span>, an example of non linear
+function is <span class="math notranslate nohighlight">\(f(x) = \alpha x + \beta\)</span>. Translations of linear functions
+are referred to as <cite>affine functions</cite>. Virtually all information concerning
+affine functions can be derived from an understanding of linear functions.</p>
+<p>In <span class="math notranslate nohighlight">\(\mathbb{R}^3\)</span>, the surface described by a function of the form</p>
+<div class="math notranslate nohighlight">
+\[f(x_1, x_2) = \alpha_1 x_1 + \alpha_2 x_2\]</div>
+<p>is a plane through the origin, and it is easy to verify that <span class="math notranslate nohighlight">\(f\)</span> is a
+linear function. Although we cannot visualize higher dimensions with our eyes,
+it seems reasonable to suggest that a general linear function of the form</p>
+<p>$$f(x_1, x_2, …, x_n) = alpha_1 x_1 + alpha_2 x_2 + … + alpha_n x_n$$</p>
+<p>somehow represents a “linear” or “flat” surface passing through the origin $0 =
+(0, 0, …, 0) in mathbb{R}^{n+1}$.</p>
+<p>TODO: page 99</p>
 </section>
 <section id="vector-space">
 <h2>Vector Space<a class="headerlink" href="#vector-space" title="Link to this heading">¶</a></h2>
@@ -331,6 +365,7 @@ its eigenvectors.</p>
 <li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="books.html">Books</a></li>
 <li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
@@ -338,18 +373,21 @@ its eigenvectors.</p>
 <li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html">Information theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html">Category Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html">Radio Wave Fundamentals</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
