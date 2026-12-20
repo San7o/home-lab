@@ -1,16 +1,9 @@
 Home Lab
 ========
 
-Scripts, configuration files and code examples are in the github repo:
-
-    https://github.com/San7o/home-lab
-
-Overview
---------
-Here is a collection of my notes. Most of my knowledge, such as how certain
-systems work together, is expressed as code and comments or documentation
-throughout my projects. The more general and architectural knowledge, which
-requires a greater explanation, is collected here in this website.
+Here is a collection of my notes. Most of my knowledge is expressed as code and
+comments or documentation throughout my projects. The more general and
+theoretical knowledge is collected here in this website.
 
 Here is how I organize my knowledge:
 
@@ -31,6 +24,10 @@ Here is how I organize my knowledge:
 - I use `mastodon <https://mastodon.social/@santo7>`_ as social media. I have
   other accounts like Linkedin, Reddit, etc, but I don't post much (yet).
 
+Scripts, configuration files and code examples are in the github repo:
+
+    https://github.com/San7o/home-lab
+
 You can email me at `giovanni.santini@proton.me <mailto:giovanni.santini@proton.me>`_
 
 Areas of interest
@@ -40,7 +37,8 @@ Areas of interest
 
 I am also very much interested in cybersecurity, virtualisation, computer
 graphics, game engines, electronics, firmware, math, physics, machine learning,
-compilers, economics, although I don't specifically specialize in these areas.
+compilers, economics, cryptography, although I don't specifically specialize in
+these areas.
 
 Notes
 -----
@@ -48,9 +46,9 @@ Notes
 .. toctree::
    :maxdepth: 2
 
+   math/index
    kerneldev/index
    networking/index
    sysadmin/index
-   math/index
    misc/index
    TODO

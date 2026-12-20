@@ -1,6 +1,8 @@
 The map of Mathematics and Physics
 ==================================
 
+An high level visualization of the main mathematics and physics areas.
+
 Map of mathematics
 ------------------
 

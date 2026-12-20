@@ -61,7 +61,7 @@ Machine learning and optimization:
    bayesian-curve-fitting
    machine-learning
 
-Theoretical computer science:
+Computer Science:
 
 .. toctree::
    :maxdepth: 2
@@ -69,6 +69,7 @@ Theoretical computer science:
    algorithms
    formal-languages
    quantum-computing
+   process-algebra/process-algebra
    category-theory
 
 * TODO: theory of computation
