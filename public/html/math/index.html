@@ -14,7 +14,7 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The map of Mathematics and Physics" href="maps.html" />
+    <link rel="next" title="Base concepts" href="foundations.html" />
     <link rel="prev" title="Home Lab" href="../index.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
@@ -39,11 +39,6 @@
 <p>Mathematical foundations:</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="maps.html#map-of-mathematics">Map of mathematics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="maps.html#map-of-physics">Map of physics</a></li>
-</ul>
-</li>
 <li class="toctree-l1"><a class="reference internal" href="foundations.html">Base concepts</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html#set-theory">Set theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html#relations">Relations</a></li>
@@ -51,11 +46,22 @@
 <li class="toctree-l2"><a class="reference internal" href="foundations.html#cardinality">Cardinality</a></li>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html#distance-functions">Distance functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html#continuous-functions">Continuous functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="foundations.html#basic-combinatorics">Basic Combinatorics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html#basic-combinatorics">Basic Combinatorics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="foundations.html#fundamental-counting-principle">Fundamental Counting Principle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="foundations.html#permutations">Permutations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="foundations.html#combinations">Combinations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="foundations.html#selections-with-repetition">Selections with Repetition</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limits-of-formal-systems.html">Limits of Formal Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="maps.html#map-of-mathematics">Map of mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html#map-of-physics">Map of physics</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <ul class="simple">
@@ -67,7 +73,19 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="linear-algebra.html#systems-of-linear-equations">Systems of linear equations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html#matrices">Matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html#matrices">Matrices</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#matrix-definition">Matrix Definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#matrix-addition">Matrix addition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#scalar-multiplication">Scalar multiplication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#matrix-multiplication">Matrix multiplication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#identity-matrix">Identity matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#properties">Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#inverse-matrix">Inverse matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#transpose-matrix">Transpose matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#conjugate-transpose">Conjugate Transpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html#symmetric-matrix">Symmetric matrix</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="linear-algebra.html#linearity">Linearity</a></li>
 <li class="toctree-l2"><a class="reference internal" href="linear-algebra.html#vector-space">Vector Space</a></li>
 <li class="toctree-l2"><a class="reference internal" href="linear-algebra.html#eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</a></li>
@@ -90,15 +108,41 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="probability-theory.html">Probability Theory</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#basic-definitions">Basic Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#the-two-rules-of-probability">The two rules of probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#basic-definitions">Basic Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#sample-space">Sample space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#sigma-algebra">Sigma algebra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#probability-measure">Probability measure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#probability-space">Probability space</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#the-two-rules-of-probability">The two rules of probability</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#the-sum-rule">The sum rule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#the-product-rule">The product rule</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html#bayes-theorem">Bayes Theorem</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html#stochastic-independence">Stochastic Independence</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#random-variable">Random Variable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#distribution-function">Distribution Function</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#continuous-and-discrete-random-variables">Continuous and Discrete Random Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#random-variable">Random Variable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#probability-of-a-random-variable">Probability of a random variable</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#distribution-function">Distribution Function</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#cdf">CDF</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#continuous-and-discrete-random-variables">Continuous and Discrete Random Variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#discrete-case-pmf">Discrete case (PMF)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#continuous-case-pdf">Continuous Case (PDF)</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html#notable-random-variables">Notable Random Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#expected-value">Expected Value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html#expected-value">Expected Value</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#discrete-case">Discrete case</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#continuous-case">Continuous case</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#properties">Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-theory.html#notable-formulas">Notable formulas</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html#variance">Variance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html#covariance">Covariance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html#standardization">Standardization</a></li>
@@ -107,21 +151,60 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="probability-distributions.html">Probability distributions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#bernoulli-distribution">Bernoulli Distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#bernoulli-distribution">Bernoulli Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#likelihood">Likelihood</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#binomial-distribution">Binomial distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#beta-distributions">Beta distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#multinomial-distribution">Multinomial distribution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#dirichlet-distribution">Dirichlet Distribution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#gaussian-distribution">Gaussian Distribution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#learning-the-parameters-of-a-gaussian">Learning the Parameters of a Gaussian</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#students-t-distribution">Student’s t-Distribution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#beyond-the-gaussian">Beyond the Gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#multinomial-distribution">Multinomial distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#log-likelihood">Log likelihood</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#dirichlet-distribution">Dirichlet Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#key-discovery">Key discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#gaussian-distribution">Gaussian Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#properties">Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#the-standard-normal-distribution-function">The standard normal distribution function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#the-multivariate-gaussian-distribution">The Multivariate Gaussian Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#the-covariance-matrix">The covariance Matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#conditional-gaussian-distributions">Conditional Gaussian Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#bayes-theorem-for-gaussian-variables">Bayes theorem for Gaussian Variables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#learning-the-parameters-of-a-gaussian">Learning the Parameters of a Gaussian</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#log-likelihood-1">Log likelihood</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#sequential-estimation">Sequential Estimation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#robbins-monro-algorithm">Robbins-Monro algorithm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#general-likelihood-estimation-algorithm">General likelihood estimation algorithm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#example-unknown-mean">Example: unknown mean</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#example-unknown-precision">Example: Unknown precision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#exercise-unknown-mean-and-precision">Exercise: Unknown Mean and Precision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#multivariate-conjugate-priors">Multivariate Conjugate Priors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#students-t-distribution">Student’s t-Distribution</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#estimating-the-paramiters-of-a-t-distribution">Estimating the paramiters of a t-Distribution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html#beyond-the-gaussian">Beyond the Gaussian</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#periodic-variables">Periodic variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#von-mises-distribution">Von Mises Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="probability-distributions.html#mixtures-of-gaussians">Mixtures of Gaussians</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="information-theory.html">Information theory</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="information-theory.html#entropy">Entropy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="information-theory.html#joint-and-conditional-entropy">Joint and Conditional Entropy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="information-theory.html#relative-entropy-and-mutual-information">Relative entropy and mutual information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html#relative-entropy-and-mutual-information">Relative entropy and mutual information</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="information-theory.html#relationship-between-entropy-and-mutual-information">Relationship between entropy and mutual information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="information-theory.html#chain-rules-for-entropy-relative-entropy-and-mutual-information">Chain rules for Entropy, Relative Entropy and Mutual information</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -129,6 +212,229 @@
 <ul class="simple">
 <li><p>TODO: information theory</p></li>
 <li><p>TODO: game theory</p></li>
+</ul>
+<p>Computer Science:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="computability.html">Computability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="computability.html#fundamental-limitations-of-programs">Fundamental Limitations of Programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computability.html#turing-machines-and-undecidability">Turing Machines and Undecidability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computability.html#structure-of-a-turing-machine">Structure of a Turing Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computability.html#church-turing-thesis">Church-Turing thesis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="computability.html#decidable-and-undecidable-problems">Decidable and Undecidable Problems</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="complexity.html">Complexity</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#analisi-di-algoritmi">Analisi di algoritmi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#modelli-di-calcolo">Modelli di calcolo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#notazione-asintotica">Notazione asintotica</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#dualita">Dualità</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#eliminazione-delle-costanti">Eliminazione delle costanti</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#sommatoria">Sommatoria</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#prodotto">Prodotto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#simmetria">Simmetria</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#transitivita">Transitività</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#proprieta-dei-logaritmi">Proprietà dei logaritmi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#classificazione-delle-funzioni">Classificazione delle funzioni</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#ricorrenze">Ricorrenze</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#analisi-per-livelli">Analisi per livelli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#sostituzione">Sostituzione</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#master-theorem">Master Theorem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#ricorrenze-lineari-di-ordine-costante">Ricorrenze lineari di ordine costante</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#complessita-problemi-vs-algoritmi">Complessità problemi vs algoritmi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#tipologia-dellinput">Tipologia dell’input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="complexity.html#analisi-ammortizzata">Analisi ammortizzata</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#contatore-binario">Contatore Binario</a></li>
+<li class="toctree-l3"><a class="reference internal" href="complexity.html#vettori-dinamici">Vettori Dinamici</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="np-completeness.html">NP-completeness theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#riduzioni">Riduzioni</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#colorazione-di-grafi">Colorazione di grafi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#sudoku">Sudoku</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#insieme-indipendente">Insieme indipendente</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#copertura-di-vertici">Copertura di vertici</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#sat">SAT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#sat-1">3-SAT</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#classi-p-pspace">Classi P, PSPACE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#classi-np">Classi NP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#problemi-np-completi">Problemi NP-Completi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#teorema-di-cook-levin">Teorema di Cook-Levin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#problemi-np-completi-classici">Problemi NP-Completi Classici</a></li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html#tecniche-risolutive-per-problemi-intrattabili">Tecniche risolutive per problemi intrattabili</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#algoritmi-pseudo-polinomiali">Algoritmi pseudo-polinomiali</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#algoritmi-di-approssimazione">Algoritmi di approssimazione</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#algoritmi-euristici">Algoritmi euristici</a></li>
+<li class="toctree-l3"><a class="reference internal" href="np-completeness.html#algoritmi-branch-bound">Algoritmi branch &amp; bound</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#generative-grammars">Generative Grammars</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#context-free-grammars">Context Free Grammars</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#top-down-parsing">Top-Down Parsing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#regular-languages">Regular Languages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#lexical-analysis">Lexical Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#semantic-analysis">Semantic Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#intermediate-code-generation">Intermediate Code Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="process-algebra/process-algebra.html">Process Algebra</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html#regular-expressions">Regular Expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#trace-equivalence">Trace equivalence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html#process-expressions">Process Expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#operational-semantics">Operational semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#inference-rules">Inference rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#operational-semantics-table">Operational Semantics Table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#isomorphic-models">Isomorphic models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#simulation">Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#bisimulation">Bisimulation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html#lotos">Lotos</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#operators">Operators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-algebra/process-algebra.html#operational-semantics-1">Operational semantics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#ordinamento">Ordinamento</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#selection-sort">Selection Sort</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#insertion-sort">Insertion sort</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#merge-sort">Merge sort</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#alberi">Alberi</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#alberi-binari">Alberi Binari</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#alberi-binari-di-ricerca">Alberi binari di ricerca</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#abr-bilanciati">ABR Bilanciati</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#hashing">Hashing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#funzioni-hash">Funzioni hash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#funzioni-hash-1">Funzioni hash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#creare-una-funzione-hash">Creare una funzione hash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#gestione-collisioni">Gestione Collisioni</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#insiemi-e-dizionari">Insiemi e Dizionari</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#grafi">Grafi</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#api-grafi-dinamici">API Grafi dinamici</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#bfs">BFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#dfs">DFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#componenti-connesse">Componenti connesse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#ciclo">Ciclo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#ordinamento-topologico">Ordinamento topologico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#componenti-fortemente-connesse">Componenti fortemente connesse</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#strutture-dati-speciali">Strutture dati speciali</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#code-con-priorita">Code con priorità</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#insiemi-disgiunti">Insiemi disgiunti</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#divide-et-impera">Divide et Impera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#torri-di-hanoi">Torri di Hanoi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#quicksort">Quicksort</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#algoritmo-di-strassen">Algoritmo di Strassen</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#dynamic-programming">Dynamic Programming</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#domino">Domino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#hateville">Hateville</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#zaino">Zaino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#zaino-senza-limiti">Zaino senza limiti</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#sottosequenza-comune-massimale">Sottosequenza comune massimale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#string-matching-approssimato">String matching approssimato</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#prodotto-di-catena-di-matrici">Prodotto di catena di matrici</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#insieme-indipendente-di-intervalli-pesati">Insieme indipendente di intervalli pesati</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#shortest-path">Shortest Path</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#sorgente-singola">Sorgente singola</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#teorema-di-bellman">Teorema di Bellman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#algoritmo-generico">Algoritmo Generico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#sorgente-multipla">Sorgente multipla</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#floyd-warshall">Floyd-Warshall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#greedy">Greedy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#insieme-indipendente-di-intervalli">Insieme indipendente di intervalli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#resto">Resto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#scheduling">Scheduling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#zaino-frazionario">Zaino frazionario</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#compressione-di-huffman">Compressione di Huffman</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#alberi-di-copertura-di-peso-minimo">Alberi di copertura di peso minimo</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#disjoint-sets">Disjoint sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#implementazione-su-liste">Implementazione su liste</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#implementazione-su-alberi">Implementazione su alberi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#euristiche-1">Euristiche</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#backtracking">Backtracking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#enumerazione">Enumerazione</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#local-search">Local search</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#definizioni">Definizioni</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#problema">Problema</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#flusso-aggiuntivo-ford-fulkerson">Flusso Aggiuntivo - Ford Fulkerson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#dimostrazione-formale">Dimostrazione formale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#limite-superiore-complessita">Limite superiore Complessità</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#problema-job-assignment">Problema - Job Assignment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#algoritmi-probabilistici">Algoritmi Probabilistici</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#algoritmi-montecarlo">Algoritmi Montecarlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#algoritmi-las-vegas">Algoritmi Las Vegas</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html#ordinamento-ii">Ordinamento II</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#counting-sort">Counting Sort</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#pigeonhole-sort">Pigeonhole Sort</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#bucket-sort">Bucket Sort</a></li>
+<li class="toctree-l3"><a class="reference internal" href="algorithms.html#proprieta-degli-algoritmi-di-ordinamento">Proprietà degli algoritmi di ordinamento</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#qbits">Qbits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#quantum-gates">Quantum gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quantum-computing.html#quantum-not-gate">Quantum NOT gate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quantum-computing.html#the-hadamard-gate">The Hadamard gate</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#y-and-z-gates">Y and Z gates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#measuring-a-qbit">Measuring a qbit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="category-theory.html">Category Theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html#morphisms">Morphisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html#functors">Functors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html#monads">Monads</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<ul class="simple">
+<li><p>TODO: programming language semantics</p></li>
+<li><p>TODO: category theory</p></li>
+<li><p>TODO: control theory</p></li>
 </ul>
 <p>Machine learning and optimization:</p>
 <div class="toctree-wrapper compound">
@@ -144,103 +450,136 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="machine-learning.html">Machine Learning</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#introduction">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#the-k-nearest-neighbors-algorithm">The K-nearest neighbors algorithm</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#linear-models">Linear Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#beyond-binary-classification">Beyond Binary Classification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#decision-trees">Decision Trees</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#gradient-descent">Gradient Descent</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#support-vector-machines">Support Vector Machines</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#optimization-problems">Optimization Problems</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#regularization">Regularization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#unsupervised-learning-1">Unsupervised Learning</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#clustering">Clustering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#neural-networks">Neural Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#deep-generative-models">Deep Generative Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#diffusion-models">Diffusion models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#reinforcement-learning-1">Reinforcement Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#introduction">Introduction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#the-learning-pipeline">The Learning pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#types-of-problem">Types of problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#types-of-learning">Types of learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#loss-and-error-function">Loss and Error function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#features">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#generalization">Generalization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#learning-process">Learning process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#underfitting-and-overfitting">Underfitting and Overfitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#how-to-improve-generalization">How to improve generalization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#parametric-vs-non-parametric-models">Parametric vs Non-parametric Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#bias">Bias</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#the-k-nearest-neighbors-algorithm">The K-nearest neighbors algorithm</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#how-do-we-measure-distance">How do we measure distance?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#decision-boundaries">Decision Boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#choosing-k">Choosing K</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#lazy-learner-vs-eager-learner">Lazy Learner vs Eager Learner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#curse-of-dimensionality">Curse of Dimensionality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#computational-cost">Computational Cost</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#linear-models">Linear Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#training-a-linear-model">Training a linear model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#beyond-binary-classification">Beyond Binary Classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#multi-class-classification">Multi-class classification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#one-vs-all-ova">One vs All (OVA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#all-vs-all-ava">All vs All (AVA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#ova-vs-ava">Ova vs Ava</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#macroaveraging-vs-microaveraging">Macroaveraging vs Microaveraging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#decision-trees">Decision Trees</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#classification-and-regression">Classification and Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#train-a-decision-tree">Train a decision tree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#overfitting">Overfitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#limitations">Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#comparison-to-knn">Comparison to KNN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#improvement-to-decision-trees-random-forests">Improvement to decision trees: Random Forests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#gradient-descent">Gradient Descent</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#model-based-machine-learning">Model-Based Machine Learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#loss-functions">Loss Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#gradient-descent-1">Gradient Descent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#gradient">Gradient</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#support-vector-machines">Support Vector Machines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#large-margin-classifiers">Large margin classifiers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#maximizing-the-margin">Maximizing the margin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#soft-margin-classification">Soft margin classification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#optimization-problems">Optimization Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#cases-of-optimization-problems">Cases of optimization problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#solving-quadratic-problems-lagrange-multipliers">Solving quadratic problems - Lagrange multipliers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#non-linear-svm-kernel-trick">Non linear SVM - Kernel Trick</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#regularization">Regularization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#regularizer">Regularizer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#common-regularizers">Common regularizers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#using-gradient-descent">Using Gradient Descent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#logistic-regression">Logistic Regression</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#unsupervised-learning-1">Unsupervised Learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#principal-component-analysis">Principal Component Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#recap-linear-algebra">Recap: Linear algebra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#back-to-pca">Back to PCA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#principal-component-analysis-using-eigenvalue-decomposition">Principal Component Analysis using eigenvalue decomposition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#pca-using-singular-value-decomposition">PCA using Singular Value Decomposition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#kernel-pca-kpca">Kernel PCA (KPCA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#other-dimensionality-reduction-techniques">Other dimensionality reduction techniques</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#limitations-1">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#clustering">Clustering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#k-means-clustering">K-means clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#expectation-maximization">Expectation Maximization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#spectral-clustering">Spectral Clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#hierarchical-clustering">Hierarchical Clustering</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#neural-networks">Neural Networks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#training-with-backpropagation">Training with backpropagation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#example">Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#convolutional-neural-networks">Convolutional Neural Networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#other-neural-networks">Other neural networks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#deep-generative-models">Deep Generative Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#definitions">Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#density-estimation">Density Estimation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#autoencoders">Autoencoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#variational-autoencoders-vae">Variational AutoEncoders (VAE)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#issues-with-vae">Issues with VAE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#generative-adversial-networks-gan">Generative Adversial Networks (GAN)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#diffusion-models">Diffusion models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#denoising-diffusion">Denoising diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#forward-process">Forward Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#generation-process">Generation Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#noising-schedule">Noising schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#connection-to-vae-gans">Connection to VAE, GANs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#training-parametrisation">Training Parametrisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#u-net">U-NET</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#generative-trilemma">Generative Trilemma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#diffusion-gans">Diffusion GANs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#latent-space-diffusion-models">Latent-space diffusion models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#text-to-image-clip-openai">Text-to-image: CLIP (OpenAI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#diffusion-usages">Diffusion usages</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html#reinforcement-learning-1">Reinforcement Learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#markov-decision-process">Markov Decision Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#loop">Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#value-based-methods">Value Based Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="machine-learning.html#policy-gradient-methods">Policy Gradient Methods</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
 </div>
-<p>Computer Science:</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="computability.html">Computability</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="computability.html#fundamental-limitations-of-programs">Fundamental Limitations of Programs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="computability.html#turing-machines-and-undecidability">Turing Machines and Undecidability</a></li>
-<li class="toctree-l2"><a class="reference internal" href="computability.html#structure-of-a-turing-machine">Structure of a Turing Machine</a></li>
-<li class="toctree-l2"><a class="reference internal" href="computability.html#church-turing-thesis">Church-Turing thesis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="computability.html#decidable-and-undecidable-problems">Decidable and Undecidable Problems</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="complexity.html">Complexity</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#analisi-di-algoritmi">Analisi di algoritmi</a></li>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#modelli-di-calcolo">Modelli di calcolo</a></li>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#notazione-asintotica">Notazione asintotica</a></li>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#ricorrenze">Ricorrenze</a></li>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#complessita-problemi-vs-algoritmi">Complessità problemi vs algoritmi</a></li>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#tipologia-dellinput">Tipologia dell’input</a></li>
-<li class="toctree-l2"><a class="reference internal" href="complexity.html#analisi-ammortizzata">Analisi ammortizzata</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#generative-grammars">Generative Grammars</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#context-free-grammars">Context Free Grammars</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#top-down-parsing">Top-Down Parsing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#regular-languages">Regular Languages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#lexical-analysis">Lexical Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#semantic-analysis">Semantic Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formal-languages.html#intermediate-code-generation">Intermediate Code Generation</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="process-algebra/process-algebra.html">Process Algebra</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html#regular-expressions">Regular Expressions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html#process-expressions">Process Expressions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html#lotos">Lotos</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#ordinamento">Ordinamento</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#alberi">Alberi</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#hashing">Hashing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#grafi">Grafi</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#strutture-dati-speciali">Strutture dati speciali</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#divide-et-impera">Divide et Impera</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#dynamic-programming">Dynamic Programming</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#shortest-path">Shortest Path</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#greedy">Greedy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#disjoint-sets">Disjoint sets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#backtracking">Backtracking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#teoria-dellnp-completezza">Teoria dell’NP-completezza</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#riduzioni">Riduzioni</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#tecniche-risolutive-per-problemi-intrattabili">Tecniche risolutive per problemi intrattabili</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#local-search">Local search</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#algoritmi-probabilistici">Algoritmi Probabilistici</a></li>
-<li class="toctree-l2"><a class="reference internal" href="algorithms.html#ordinamento-ii">Ordinamento II</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#qbits">Qbits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#quantum-gates">Quantum gates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#y-and-z-gates">Y and Z gates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html#measuring-a-qbit">Measuring a qbit</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="category-theory.html">Category Theory</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="category-theory.html#morphisms">Morphisms</a></li>
-<li class="toctree-l2"><a class="reference internal" href="category-theory.html#functors">Functors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="category-theory.html#monads">Monads</a></li>
-</ul>
-</li>
-</ul>
-</div>
-<ul class="simple">
-<li><p>TODO: extract complexity and NP problems from algorithms</p></li>
-<li><p>TODO: programming language semantics</p></li>
-<li><p>TODO: category theory</p></li>
-<li><p>TODO: control theory</p></li>
-</ul>
 <p>Physics:</p>
 <div class="toctree-wrapper compound">
 <ul>
@@ -248,34 +587,81 @@
 <li class="toctree-l1"><a class="reference internal" href="physics/cinematics.html">Cinematica</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#vettori">Vettori</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-rettilineo-uniforme">Moto rettilineo uniforme</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-rettilineo-uniformemente-accelerato">Moto rettilineo uniformemente accelerato</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-rettilineo-uniformemente-accelerato">Moto rettilineo uniformemente accelerato</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#equazione-della-velocita">Equazione della velocità</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#equazione-dello-spazio">Equazione dello spazio</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-parabolico">Moto Parabolico</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-armonico">Moto armonico</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-circolare">Moto circolare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-armonico">Moto armonico</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#periodo-del-moto-armonico">Periodo del moto armonico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#velocita-e-accelerazione-del-moto-armonico">Velocità e accelerazione del moto armonico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#equazione-differenziale-del-moto-armonico">Equazione differenziale del moto armonico</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#moto-circolare">Moto circolare</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#coordinate-polari">Coordinate polari</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#accelerazione-nel-moto-circolare">Accelerazione nel moto circolare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#moto-circolare-uniforme">Moto Circolare Uniforme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/cinematics.html#accelerazione-centrifuga">Accelerazione centrifuga</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html#definizioni-importanti">Definizioni importanti</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="physics/dynamics.html">Dinamica</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#statica">Statica</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#leggi-della-dinamica">Leggi della dinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#leggi-della-dinamica">Leggi della dinamica</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#prima-legge-della-dinamica-legge-di-inerzia">Prima legge della dinamica - Legge di inerzia</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#seconda-legge-della-dinamica-legge-di-newton">Seconda legge della dinamica - Legge di Newton</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#terza-legge-della-dinamica-principio-di-azione-reazione">Terza legge della dinamica - Principio di Azione Reazione</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#quantita-di-moto-e-impulso">Quantità di moto e impulso</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#moto-del-pendolo">Moto del pendolo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#moto-del-pendolo">Moto del pendolo</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#velocita-angolare-del-pendolo">Velocità angolare del pendolo</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#forza-elastica">Forza elastica</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#attrito">Attrito</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#legge-di-gravitazione-universale">Legge di gravitazione universale</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#centro-di-massa">Centro di massa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#attrito">Attrito</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#caso-statica">Caso statica</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#caso-dinamica">Caso dinamica</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#legge-di-gravitazione-universale">Legge di gravitazione universale</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#forza-di-gravita-sulla-terra">Forza di gravita’ sulla terra</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#centro-di-massa">Centro di massa</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/dynamics.html#legge-della-conservazione-della-quantita-di-moto">Legge della conservazione della quantità di moto</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#il-sistema-di-riferimento">Il sistema di riferimento</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html#forze-esterne-ed-apparenti">Forze esterne ed apparenti</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="physics/work.html#lavoro-di-una-forza">Lavoro di una forza</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html#lavoro-di-una-forza">Lavoro di una forza</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#definizione">Definizione</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#tipi-di-lavoro">Tipi di lavoro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#analisi-dimensionale">Analisi dimensionale</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html#lavoro-della-forza-peso">Lavoro della forza peso</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html#teorema-dellenergia-cinetica-o-delle-forze-vive">Teorema dell’energia cinetica o delle forze vive</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/work.html#forze-conservative-e-non-conservative">Forze conservative e non conservative</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html#forze-conservative-e-non-conservative">Forze conservative e non conservative</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#caso-peso">Caso peso</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#caso-attrito">Caso attrito</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#caso-molla">Caso molla</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html#teorema-di-conservazione-dellenergia-meccanica">Teorema di conservazione dell’energia meccanica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/work.html#potenza">Potenza</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/work.html#urti">Urti</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html#urti">Urti</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#urto-elastico">Urto elastico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/work.html#urto-anelastico">Urto Anelastico</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a><ul>
@@ -288,15 +674,38 @@
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#principio-0-della-termodinamica">Principio 0 della termodinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#primo-principio-della-termodinamica">Primo principio della termodinamica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#convenzione-dei-segni">Convenzione dei segni</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#alcune-definizioni">Alcune Definizioni</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#alcune-definizioni">Alcune Definizioni</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#sistema-termodinamico">Sistema termodinamico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#stato-termodinamico-e-variabili-termodinamiche">Stato termodinamico e variabili termodinamiche</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#equilibrio-termodinamico">Equilibrio termodinamico</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#trasformazione-termodinamica">Trasformazione termodinamica</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#tipologie-di-ambienti">Tipologie di ambienti</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#modi-di-trasmissione-del-calore">Modi di trasmissione del calore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#modi-di-trasmissione-del-calore">Modi di trasmissione del calore</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#conduzione">Conduzione</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#convezione">Convezione</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#irraggiamento-e-legge-di-stefan-boltzmann">Irraggiamento e legge di Stefan-Boltzmann</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#cambiamenti-di-stato">Cambiamenti di stato</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#gas-ideali">Gas Ideali</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#gas-ideali">Gas Ideali</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#prima-legge-di-gay-lussac-isocore">Prima Legge di Gay Lussac (isocore)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#seconda-legge-di-gay-lussac-isobare">Seconda Legge di Gay Lussac (isobare)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#legge-di-boyle">Legge di Boyle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#legge-di-avogadro">Legge di Avogadro</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#equazione-di-stato-dei-gas-perfetti">Equazione di stato dei gas perfetti</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#lavoro-dei-gas-ideali">Lavoro dei Gas (ideali)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#esperimento-dellespansione-libera-di-un-gas">Esperimento dell’espansione libera di un gas</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#trasformazioni-notevoli">Trasformazioni notevoli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#trasformazioni-notevoli">Trasformazioni notevoli</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#isobara">Isobara</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#isocora">Isocora</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#isoterma">Isoterma</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#adiabatica">Adiabatica</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#relazione-di-mayer">Relazione di Mayer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#espressioni-analitiche">Espressioni Analitiche</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#macchina-termica">Macchina Termica</a></li>
@@ -304,11 +713,20 @@
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#ciclo-di-carnot">Ciclo di Carnot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#ciclo-di-otto">Ciclo di Otto</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#sistema-reversibile-definizione">Sistema Reversibile Definizione</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#seconda-legge-della-termodinamica">Seconda legge della termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#seconda-legge-della-termodinamica">Seconda legge della termodinamica</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#enunciato-di-kelvin-plank">Enunciato di Kelvin-Plank</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#enunciato-di-clausius">Enunciato di Clausius</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#teorema-di-carnot">Teorema di Carnot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#teorema-di-carnot">Teorema di Carnot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#corollario">Corollario</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#teorema-di-clausius">Teorema di Clausius</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#entropia">Entropia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#entropia">Entropia</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/thermodynamics.html#corollario-1">Corollario</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#teorema-dellentropia">Teorema dell’Entropia</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#processi-irreversibili">Processi Irreversibili</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html#diagrammi-t-s">Diagrammi T S</a></li>
@@ -325,8 +743,19 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="physics/radio-wave-fundamentals.html">Radio Wave Fundamentals</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-system-components">RF System Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-signal-propagation">RF Signal Propagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-system-components">RF System Components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-transceiver">RF Transceiver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-modulation">RF Modulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#spread-spectrum">Spread Spectrum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#orthogonal-frequency-division-multiplexing">Orthogonal Frequency-Division Multiplexing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html#rf-signal-propagation">RF Signal Propagation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#attenuation">Attenuation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#multipath-propagation">Multipath Propagation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics/radio-wave-fundamentals.html#noise-and-signal-to-noise-ratio">Noise and Signal-to-Noise Ratio</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -371,25 +800,26 @@
 <h3>Navigation</h3>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Mathematics and Physics</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="limits-of-formal-systems.html">Limits of Formal Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="information-theory.html">Information theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="computability.html">Computability</a></li>
 <li class="toctree-l2"><a class="reference internal" href="complexity.html">Complexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="np-completeness.html">NP-completeness theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html">Process Algebra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="category-theory.html">Category Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
 <li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
@@ -412,7 +842,7 @@
 <ul>
   <li><a href="../index.html">Documentation overview</a><ul>
       <li>Previous: <a href="../index.html" title="previous chapter">Home Lab</a></li>
-      <li>Next: <a href="maps.html" title="next chapter">The map of Mathematics and Physics</a></li>
+      <li>Next: <a href="foundations.html" title="next chapter">Base concepts</a></li>
   </ul></li>
 </ul>
 </div>

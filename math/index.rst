@@ -6,12 +6,12 @@ Here is a collection of my notes on mathematics and physics, organized by area.
 Mathematical foundations:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
 
-   maps
    foundations
    beautiful-proofs
    limits-of-formal-systems
+   maps
 
 * TODO: formal logic
 
@@ -20,7 +20,7 @@ Mathematical foundations:
 Continuous Mathematics:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
 
    linear-algebra
    abstract-algebra
@@ -38,7 +38,7 @@ Continuous Mathematics:
 Probability:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
 
    probability-theory
    probability-distributions
@@ -48,29 +48,19 @@ Probability:
 
 * TODO: game theory
 
-Machine learning and optimization:
-
-.. toctree::
-   :maxdepth: 2
-
-   optimization
-   bayesian-curve-fitting
-   machine-learning
-
 Computer Science:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
 
    computability
    complexity
+   np-completeness
    formal-languages
    process-algebra/process-algebra
    algorithms
    quantum-computing
    category-theory
-
-* TODO: extract complexity and NP problems from algorithms
 
 * TODO: programming language semantics
 
@@ -78,10 +68,19 @@ Computer Science:
 
 * TODO: control theory
 
+Machine learning and optimization:
+
+.. toctree::
+   :maxdepth: 3
+
+   optimization
+   bayesian-curve-fitting
+   machine-learning
+
 Physics:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
 
    scientific-method
    physics/cinematics
@@ -108,7 +107,7 @@ Physics:
 Misc:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
 
    books
 
