@@ -313,7 +313,7 @@ productions of the form
 
 -  :math:`A \rightarrow \epsilon`
 
-Regular grammars are accepted by non tereministic and tererministic
+Regular grammars are accepted by non deterministic and deterministic
 finite state automata.
 
 | **[regular expressions]** Fixed an alphabet :math:`A` and a number of

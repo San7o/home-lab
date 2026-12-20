@@ -3,11 +3,6 @@ Mathematics and Physics
 
 Here is a collection of my notes on mathematics and physics, organized by area.
 
-.. toctree::
-   :maxdepth: 2
-
-   books
-
 Mathematical foundations:
 
 .. toctree::
@@ -66,13 +61,14 @@ Computer Science:
 .. toctree::
    :maxdepth: 2
 
+   computability
    algorithms
    formal-languages
    quantum-computing
    process-algebra/process-algebra
    category-theory
 
-* TODO: theory of computation
+* TODO: extract complexity and NP problems from algorithms
 
 * TODO: programming language semantics
 
@@ -108,6 +104,11 @@ Physics:
 * TODO: quantum mechanics
 
 Misc:
+
+.. toctree::
+   :maxdepth: 2
+
+   books
 
 * TODO: topology
 

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Computability &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../_static/micro-style.css?v=8b90d590" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Algorithms and Data Structures" href="algorithms.html" />
+    <link rel="prev" title="Machine Learning" href="machine-learning.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="computability">
+<h1>Computability<a class="headerlink" href="#computability" title="Link to this heading">¶</a></h1>
+<p>An <cite>algorithm</cite> is a step-by-step procedure for solving a problem. To be
+<cite>effective</cite>, an algorithm must complete in a finite number of steps and use a
+finite amount or resources (such as memory). To be <cite>useful</cite>, an algorithm must
+complete in a <cite>reasonable</cite> number of steps and use a reasonable amount of
+resources.</p>
+<p>How do we know whether we have found the best algorithm to solve a problem? The
+time complexity of <cite>known</cite> algorithms can be compared, but what about algorithms
+we have not thought of? Are there problems for which there is no algorithm that
+can solve them? These are difficult questions.</p>
+<p>Assume that the input to an algorithm is a member of a set <cite>W</cite> of al possible
+inputs, and the output is a member of a set <cite>Z</cite> of all possible outputs. The
+algorithm computes a function <span class="math notranslate nohighlight">\(f: W \rightarrow Z\)</span>. The function
+<span class="math notranslate nohighlight">\(f\)</span>, a mathematical object, is the <cite>problem</cite> to be solved, and the
+algorithm is the <cite>mechanism</cite> by which the problem is solved.</p>
+<p>There are interesting questions. Is there a function of the form <span class="math notranslate nohighlight">\(f: W
+\rightarrow Z\)</span> for which there is no algorithm that can compute the function for
+all inputs <span class="math notranslate nohighlight">\(w \in W\)</span>? This is a computability question. Given a particular
+function <span class="math notranslate nohighlight">\(f: W \rightarrow Z\)</span>, is there a lower bound on the time
+complexity of an algorithm to compute the function? This is a complexity
+question.</p>
+<p>If <cite>W</cite> is a finite set, then the answer to the first question is clearly no.
+Given a particular function <span class="math notranslate nohighlight">\(f: W \rightarrow Z\)</span>, one algorithm that will
+always work uses a lookup table listing <span class="math notranslate nohighlight">\(f(w)\)</span> for all <span class="math notranslate nohighlight">\(w\in W\)</span>.
+Given an input <span class="math notranslate nohighlight">\(w\in W\)</span>, this algorithm simply looks up the answer in the
+table. This is a constant-time algorithm; it requires only one step, a table
+lookup. Hence, this algorithm provides the answer to the second question, which
+is that if <cite>W</cite> is a finite set, then the lowest time complexity is constant
+time.</p>
+<p>The above questions become particularly interesting when the set <cite>W</cite> of possible
+inputs is infinite. We will focus on <cite>decision problems</cite>, where <span class="math notranslate nohighlight">\(Z =
+\{YES, NO\}\)</span>, a set with only two elements. A decision problem seeks a yes or no
+answer for each <span class="math notranslate nohighlight">\(w\in W\)</span>. The simplest infinite set of possible inputs is
+<span class="math notranslate nohighlight">\(W = \mathbb{N}\)</span>, the natural numbers. Hence, we will next consider
+fundamental limits on decision problems of the form <span class="math notranslate nohighlight">\(f: \mathbb{N}
+\rightarrow \{YES, NO\}\)</span>. We will see next that for such problems, the answer to
+the first question above is yes. There are functions of this form that are not
+computable.</p>
+<section id="fundamental-limitations-of-programs">
+<h2>Fundamental Limitations of Programs<a class="headerlink" href="#fundamental-limitations-of-programs" title="Link to this heading">¶</a></h2>
+<p>One way to describe an algorithm is to give a computer program. A computer
+program is always representable as a member of the set <span class="math notranslate nohighlight">\(\{0, 1\}^*\)</span>, i.e.,
+the set of finite sequences of bits. A programming language is a subset of
+<span class="math notranslate nohighlight">\(\{0, 1\}^*\)</span>. It turns out that not all decision problems can be solved by
+computer programs.</p>
+<p><strong>Proposition B.1</strong> No programming language can express a program for each and
+every function of the form <span class="math notranslate nohighlight">\(f: \mathbb{N} \rightarrow \{YES, NO\}\)</span>.</p>
+<p><strong>Proof</strong> To prove this proposition, it is enough to show that there are
+strictly more functions of the form <span class="math notranslate nohighlight">\(f: \mathbb{N} \rightarrow \{YES,
+NO\}\)</span> than there are programs in a programming language. It is sufficient to
+show that the set <span class="math notranslate nohighlight">\(\{YES, NO\}^\mathbb{N}\)</span> is strictly larger than the set
+<span class="math notranslate nohighlight">\(\{0, 1\}^*\)</span>, because a programming language is a subset of <span class="math notranslate nohighlight">\(\{0,
+1\}^*\)</span>. This can be done with a variant of <cite>Cantor’s diagonal argument</cite>, which
+goes as follows.</p>
+<p>First, note that the members of the set <span class="math notranslate nohighlight">\(\{0, 1\}^*\)</span> can be listed in
+order. Specifically, we list them in the order of binary numbers,</p>
+<div class="math notranslate nohighlight">
+\[\lambda, 0, 1, 00, 01, 10, 11, 000, 001, 010, 011, ...\]</div>
+<p>where <span class="math notranslate nohighlight">\(\lambda\)</span> is the empty sequence. This list is infinite, but it
+includes all members of the set <span class="math notranslate nohighlight">\(\{0, 1\}^*\)</span>. Because the members of the
+set can be so listed, the set <span class="math notranslate nohighlight">\(\{0, 1\}^*\)</span> is said to be <cite>countable</cite> or
+<cite>countably infinite</cite>.</p>
+<p>For any programming language, every program that can be written will appear
+somewhere in the list written above. Assume that first such program in the list
+realizes the decision function <span class="math notranslate nohighlight">\(f_1: \mathbb{N} \rightarrow \{YES, NO\}\)</span>,
+the second one in the list realizes <span class="math notranslate nohighlight">\(f_2: \mathbb{N} \rightarrow \{YES,
+NO\}\)</span>, etc. We can now construct a function <span class="math notranslate nohighlight">\(g: \mathbb{N} \rightarrow
+\{YES, NO\}\)</span> that is not computed by any program in the list. Specifically, let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}g(i) = \begin{cases} YES &amp; if\ f_i(i)= NO \\ NO &amp; if\ f_i(i) = YES \end{cases}\end{split}\]</div>
+<p>for all <span class="math notranslate nohighlight">\(i \in \mathbb{N}\)</span>. This function <cite>g</cite> differs from every function
+<span class="math notranslate nohighlight">\(f_i\)</span> in the list, and hence it is not included in the list. Thus, there
+is no computer program in the language that computes function <cite>g</cite>.</p>
+<div class="math notranslate nohighlight">
+\[\square\]</div>
+<p>This theorem tells us that programs, and hence algorithms, are not capable of
+solving all decision problems. We next explore the class of problems they can
+solve, known as <cite>effectively computable</cite> functions. We do this using Turing
+machines.</p>
+</section>
+<section id="turing-machines-and-undecidability">
+<h2>Turing Machines and Undecidability<a class="headerlink" href="#turing-machines-and-undecidability" title="Link to this heading">¶</a></h2>
+<p>In 1936, Alan Turing proposed a model for computation that is now called the
+<cite>Turing Machine</cite>. A Turing machine is similar to a finite-state machine, but
+with an unlimited amount of memory. This memory had the form of an infinite tape
+that the Turing machine can read from and write to. The machine comprises a
+finite-state machine (FSM) controller, a read / write head, and an infinite tape
+organized as a sequence of cells. Each cell contains a value drawn from a finite
+set <span class="math notranslate nohighlight">\(\Sigma\)</span> or the special value <span class="math notranslate nohighlight">\(\square\)</span>., which indicated an
+<cite>empty cell</cite>. The FSM acts as a control for the read / write head by producing
+outputs that move the read / write head over the tape.</p>
+<p>The tape is initialized with an <cite>input string</cite>, which is an element of the set
+<span class="math notranslate nohighlight">\(\Sigma^*\)</span> of finite sequences of elements of <span class="math notranslate nohighlight">\(\Sigma\)</span>, followed by
+an infinite sequence of empty cells. The Turing machine starts in the initial
+state of the FSM with the read / write head on the left end of the tape. At each
+reaction, the FSM receives as input the value from the current cell under the
+read / write head. It produces an output that specifies the new value of that
+cell and a command to move the head left or right.</p>
+<p>The control FSM of the Turing machine has two final states: an <cite>accepting state</cite>
+accept and a <cite>rejecting state</cite> reject. If the Turing machine reaches accept or
+reject after a finite number of reactions, then it is said to <cite>terminate</cite>, and
+the execution is called a <cite>halting computation</cite>. If it terminates in <cite>accept</cite>,
+then the execution is called an <cite>accepting computation</cite>, otherwise it is a
+<cite>rejecting computation</cite>. It is also possible for a Turing machine to reach
+neither accept nor reject, meaning that is does not halt. When a Turing machine
+does not halt, we say that it <cite>loops</cite>.</p>
+<p>When the control FSM is <cite>deterministic</cite>, we say that the Turing machine is also
+deterministic. Given an input string <span class="math notranslate nohighlight">\(w\in \Sigma^*\)</span>, a deterministic
+Turing machine <span class="math notranslate nohighlight">\(D\)</span> will exhibit a unique computation. Therefore, given an
+input string <span class="math notranslate nohighlight">\(w\in \Sigma^*\)</span>, a deterministic Turing machine <span class="math notranslate nohighlight">\(D\)</span>
+will either halt or not, and if it halts, it will either accept <cite>w</cite> or reject
+it.</p>
+</section>
+<section id="structure-of-a-turing-machine">
+<h2>Structure of a Turing Machine<a class="headerlink" href="#structure-of-a-turing-machine" title="Link to this heading">¶</a></h2>
+<p>More formally, each deterministic Turing machine can be represented by a pair
+<span class="math notranslate nohighlight">\(D = (\Sigma, M)\)</span>, where <span class="math notranslate nohighlight">\(\Sigma\)</span> is a finite set of symbols and
+<span class="math notranslate nohighlight">\(M\)</span> is any FSM with the following properties:</p>
+<ul class="simple">
+<li><p>a finite set <span class="math notranslate nohighlight">\(States_M\)</span> of states that includes two final states accept
+and reject;</p></li>
+<li><p>an output port <cite>read</cite> of type <span class="math notranslate nohighlight">\(\Sigma\)</span>;</p></li>
+<li><p>an output port <cite>write</cite> of type <span class="math notranslate nohighlight">\(\Sigma\)</span>; and</p></li>
+<li><p>an output port <cite>move</cite> of type <span class="math notranslate nohighlight">\(\{L, R\}\)</span>.</p></li>
+</ul>
+<p>As with any FSM, it also must have an initial state <span class="math notranslate nohighlight">\(s_0\)</span> and a transition
+function <span class="math notranslate nohighlight">\(update_M\)</span>. If the read / write head is over a cell containing
+<span class="math notranslate nohighlight">\(\square\)</span>, then the input to the read port of the FSM will be absent. If
+at a reaction the write output of the FSM is absent, then the cell under the
+read / write head will be erased, setting its contents to <span class="math notranslate nohighlight">\(\square\)</span>.</p>
+<p>A Turing machine described by <span class="math notranslate nohighlight">\(D = (\Sigma, M)\)</span> is a synchronous
+composition of two machines, the FSM <span class="math notranslate nohighlight">\(M\)</span> and a tape <span class="math notranslate nohighlight">\(T\)</span>. The tape
+<span class="math notranslate nohighlight">\(T\)</span>  is distinctly not an FSM, since it does not have finite state.</p>
+<p>Let <span class="math notranslate nohighlight">\(\Sigma = \{0, 1\}\)</span>. Then any input string <span class="math notranslate nohighlight">\(w\in \Sigma^*\)</span> can
+be interpreted as a binary encoding of a natural number in <span class="math notranslate nohighlight">\(\mathbb{N}\)</span>.
+Thus, a Turing machine implements a <cite>partial function</cite> of the form <span class="math notranslate nohighlight">\(f:
+\mathbb{N} \rightarrow \{accept, reject\}\)</span>. This function is partial because for
+some <span class="math notranslate nohighlight">\(n\in \mathbb{N}\)</span>, the machine may loop. Since a Turing machine is a
+program, it is incapable of realizing all functions of the form <span class="math notranslate nohighlight">\(f:
+\mathbb{N} \rightarrow \{accept, reject\}\)</span> as demonstrated before. This
+limitation manifests itself as looping.</p>
+</section>
+<section id="church-turing-thesis">
+<h2>Church-Turing thesis<a class="headerlink" href="#church-turing-thesis" title="Link to this heading">¶</a></h2>
+<p>A principle that lies at the heart of computer science, known as the
+Church-Turing thesis, asserts that every effectively computable function can be
+realized by a Turing machine. Our intuitive notion of computation, as expressed
+in today’s computers, is equivalent to the Turing machine model of computation
+in this sense. Computers can realize exactly the functions that can be realized
+by Turing machines: no more, no less. This connection between the information
+notion of an algorithm and the precise Turing machine model of computation is
+not a theorem; it cannot be proved. It is a principle that underlies what we
+mean by computation.</p>
+</section>
+<section id="decidable-and-undecidable-problems">
+<h2>Decidable and Undecidable Problems<a class="headerlink" href="#decidable-and-undecidable-problems" title="Link to this heading">¶</a></h2>
+<p>Turing machines, as described here, are designed to solve decision problems,
+which only have a YES or NO answer. The input string to a Turing machine
+represents the encoding of a <cite>problem instance</cite>. If the Turing machine accepts,
+it is viewed as a YES answer, and if it rejects, it is viewed as a NO answer.
+There is the third possibility that the Turing machine might loop.</p>
+<p>Recall that a decision problem is a function <span class="math notranslate nohighlight">\(f: W\rightarrow \{YES,
+NO\}\)</span>. For a Turing machine, the domain is a set <span class="math notranslate nohighlight">\(W \subseteq \Sigma^*\)</span> of
+finite sequences of symbols from the set <span class="math notranslate nohighlight">\(\Sigma\)</span>. A problem instance is a
+particular <span class="math notranslate nohighlight">\(w \in W\)</span>, for which the “answer” to the problem is either
+<span class="math notranslate nohighlight">\(f(w) = YES\)</span> or <span class="math notranslate nohighlight">\(f(w) = NO\)</span>. Let <span class="math notranslate nohighlight">\(Y \subseteq W\)</span> denote the
+set of all YES instances of problem <span class="math notranslate nohighlight">\(f\)</span>. That is,</p>
+<div class="math notranslate nohighlight">
+\[Y = \{w \in W | f(w) = YES\}\]</div>
+<p>Given a decision problem <span class="math notranslate nohighlight">\(f\)</span>, a Turing machine <span class="math notranslate nohighlight">\(D = (\Sigma, M)\)</span> is
+called a <cite>decision procedure</cite> for <span class="math notranslate nohighlight">\(f\)</span> if <span class="math notranslate nohighlight">\(D\)</span> accepts every string
+<span class="math notranslate nohighlight">\(w\in Y\)</span>, and <span class="math notranslate nohighlight">\(D\)</span> rejects every <span class="math notranslate nohighlight">\(w\in W \backslash Y\)</span>. Note
+that a decision procedure always halts for any input string <span class="math notranslate nohighlight">\(w \in W\)</span>.</p>
+<p>A problem <span class="math notranslate nohighlight">\(f\)</span> is said to be <cite>decidable</cite> (or <cite>solvable</cite>) if there exists a
+Turing machine that is a decision procedure for <span class="math notranslate nohighlight">\(f\)</span>. Otherwise, we say
+that the problem is <cite>undecidable</cite> (or <cite>unsolvable</cite>). For an undecidable problem
+<span class="math notranslate nohighlight">\(f\)</span>, there is no Turing machine that terminates with the correct answer
+<span class="math notranslate nohighlight">\(f(w)\)</span> for all input strings <span class="math notranslate nohighlight">\(w\in W\)</span>.</p>
+<p>One of the important philosophical results of the 20th century mathematics and
+computer science is the existence of problems that are undecidable. One of the
+first problems to be proved undecidable is the so-called <cite>halting problem</cite> for
+Turing machines. This problem can be stated as follows:</p>
+<p>Given a Turing machine <span class="math notranslate nohighlight">\(D=(\Sigma, M)\)</span> initialized with input string
+<span class="math notranslate nohighlight">\(w\in \Sigma^*\)</span> on its tape, decide whether or not <span class="math notranslate nohighlight">\(M\)</span> will halt.</p>
+<p><strong>Proposition B.2.</strong> (Turing 1936) The halting problem is undecidable.</p>
+<p><strong>Proof</strong> This is a decision problem <span class="math notranslate nohighlight">\(h: W' \rightarrow \{YES, NO\}\)</span>,
+where <span class="math notranslate nohighlight">\(W'\)</span> denotes the set of all Turing machines and their inputs. The
+proposition can be proved using a variant of Cantor’s diagonal argument.</p>
+<p>It is sufficient to prove the theorem for the subset of Turing machine with
+binary tape symbols, <span class="math notranslate nohighlight">\(\Sigma = \{0, 1\}\)</span>. Moreover, we can assume without
+loss of generality that every Turing machine in this set can be represented by a
+finite sequence of binary digits (bits), so:</p>
+<div class="math notranslate nohighlight">
+\[W' = \Sigma^* \times \Sigma^*\]</div>
+<p>Assume further that every finite sequence of bits represents a Turing machine.
+The form of the decision problem becomes:</p>
+<div class="math notranslate nohighlight">
+\[h: \Sigma^* \times \Sigma^* \rightarrow \{YES, NO\}\]</div>
+<p>We seek a procedure to determine the value of <span class="math notranslate nohighlight">\(h(D, w)\)</span>, where <span class="math notranslate nohighlight">\(D\)</span>
+is a finite sequence of bits representing a Turing machine and <span class="math notranslate nohighlight">\(w\)</span> is a
+finite sequence of bits representing an input to the Turing machine. The answer
+<span class="math notranslate nohighlight">\(h(D, W)\)</span> will be YES if the Turing machine <span class="math notranslate nohighlight">\(D\)</span> halts with input
+<span class="math notranslate nohighlight">\(w\)</span> and NO if it loops.</p>
+<p>Consider the set of all effectively computable functions of the form:</p>
+<div class="math notranslate nohighlight">
+\[f: \Sigma^* \times \Sigma^* \rightarrow \{YES, NO\}\]</div>
+<p>These function can be given by a Turing machine (by the Church-Turing thesis).
+and hence the set of such functions can be enumerated <span class="math notranslate nohighlight">\(f_0, f_1, f_2,
+...\)</span>. We will show that the halting problem is not on this list. That is, there
+is no <span class="math notranslate nohighlight">\(f_i\)</span> such that <span class="math notranslate nohighlight">\(h = f_i\)</span>.</p>
+<p>Consider a sequence of Turing machines <span class="math notranslate nohighlight">\(D_0, D_1, ...\)</span> where <span class="math notranslate nohighlight">\(D_i\)</span>
+is the sequence of bits representing the <cite>i</cite>-th Turing machine, and <span class="math notranslate nohighlight">\(D_i\)</span>
+halts if <span class="math notranslate nohighlight">\(f_i(D_i,  D_i) = NO\)</span> and loops otherwise. Since <span class="math notranslate nohighlight">\(f_i\)</span> is a
+computable function, we can clearly construct such a Turing machine. Not one of
+the computable functions in the list <span class="math notranslate nohighlight">\(f_0, f_1, f_2, ...\)</span> can possibly
+equal to the function <span class="math notranslate nohighlight">\(h\)</span>, because every function <span class="math notranslate nohighlight">\(f_i\)</span> in the list
+gives the wrong answer for input <span class="math notranslate nohighlight">\((D_i, D_i)\)</span>. If Turing machine
+<span class="math notranslate nohighlight">\(D_i\)</span> halts on input <span class="math notranslate nohighlight">\(w = D_i\)</span>, function <span class="math notranslate nohighlight">\(f_i\)</span> evaluates to
+<span class="math notranslate nohighlight">\(f_i(D_i, D_i) = NO\)</span>, whereas <span class="math notranslate nohighlight">\(h(D_i, D_i) = YES\)</span>. Since no function
+in the list <span class="math notranslate nohighlight">\(f_0, f_1, f_2, ...\)</span> of computable functions works, the
+function <span class="math notranslate nohighlight">\(h\)</span> is not computable.</p>
+<div class="math notranslate nohighlight">
+\[\square\]</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Mathematics and Physics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="maps.html">The map of Mathematics and Physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="foundations.html">Base concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="abstract-algebra.html">Abstract Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information-theory.html">Information theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Computability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process-algebra/process-algebra.html">Process Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="category-theory.html">Category Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scientific-method.html">Scientific Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/cinematics.html">Cinematica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/dynamics.html">Dinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/electronics.html">Electronics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics/radio-wave-fundamentals.html">Radio Wave Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="books.html">Books</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TODO.html">TODO</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">Mathematics and Physics</a><ul>
+      <li>Previous: <a href="machine-learning.html" title="previous chapter">Machine Learning</a></li>
+      <li>Next: <a href="algorithms.html" title="next chapter">Algorithms and Data Structures</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../_sources/math/computability.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
