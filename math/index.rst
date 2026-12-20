@@ -63,10 +63,11 @@ Computer Science:
    :maxdepth: 2
 
    computability
-   algorithms
+   complexity
    formal-languages
-   quantum-computing
    process-algebra/process-algebra
+   algorithms
+   quantum-computing
    category-theory
 
 * TODO: extract complexity and NP problems from algorithms
