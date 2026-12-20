@@ -1,5 +1,5 @@
 How to root a Samsung Galaxy J5 (2016)
-=====================================
+======================================
 
 Index:
 
@@ -43,7 +43,7 @@ Probably you will also lose your device's warranty.
 You have been warned :-)
 
 1. Boot a custom recovery image
-------------------------------
+-------------------------------
 
 We need to download a custom recovery image for your phone model. There are many
 good alternatives, I used TWRP and it can be downloaded from the official

@@ -117,9 +117,7 @@ To explain how a material's "chemistry" affects its resistance, regardless of
 the dimensions of the material, we adopt the concept of resistivity. We define
 Resistivity as:
 
-.. math::
-
-   \rho = R \frac{A}{L}
+.. math:: \rho = R \frac{A}{L}
 
 Where :math:`A` is the cross sectional area, :math:`L` is the length of a wire,
 and :math:`R` is the overall resistance of the material, as measured across its
@@ -145,7 +143,7 @@ large number of metals obeys the following equation:
 
    \rho = \rho_0 [ 1 + \alpha (T - T_0 ) ]
 
-where :math:`\rho` is the calculated resistivity based on a set reference
+Where :math:`\rho` is the calculated resistivity based on a set reference
 resistivity :math:`\rho_0` and temperature :math:`T_0`. Alpha :math:`\alpha` is
 called the *temperature coefficient of resistivity.
 
