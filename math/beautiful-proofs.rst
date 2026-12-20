@@ -38,9 +38,3 @@ Other cool things:
 * Russell's paradox: what about the set of all sets that do not contain
   themselves? This led to the formalization of zet theory by Zermelo, "the Z" in
   "ZFC".
-
-* what about "this theorem is unprovable" (Gothel)? Math is `incomplete`! There
-  are true statements that cannot be proven from axioms. Gothel later
-  demonstrated that math is `inconsistent` too.
-
-* Due to Turing, math is also `undecidable`!

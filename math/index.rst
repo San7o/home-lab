@@ -11,6 +11,7 @@ Mathematical foundations:
    maps
    foundations
    beautiful-proofs
+   limits-of-formal-systems
 
 * TODO: formal logic
 
