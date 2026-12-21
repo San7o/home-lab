@@ -1,16 +1,6 @@
 Books
 =====
 
-Wireless networking:
-
-* Designing and Deploying 802.11 Wireless Networks - Jim Geier
-
-* 802.11 Wireless Networks The Definitive Guide - Matthew Gast
-
-* Digital Communications - John G. Proakis, Masoud Salehi
-
-* Understanding Digital Signal Processing - Richard G. Lyons
-
 Formal verification:
 
 * Mathematics in Lean - Jeremy Avigad, Patrick Massot
@@ -65,6 +55,20 @@ Operating Systems:
 
 * Windows Internals, Part 1 and 2 - Pavel Yosifovich, Alex Ionescu, Mark E.
   Russinovich, and David A. Solomon
+
+Wireless networking:
+
+* Designing and Deploying 802.11 Wireless Networks - Jim Geier
+
+* 802.11 Wireless Networks The Definitive Guide - Matthew Gast
+
+* Digital Communications - John G. Proakis, Masoud Salehi
+
+* Understanding Digital Signal Processing - Richard G. Lyons
+
+HPC:
+
+* Introduction to High Performance Computing for Scientists and Engineers - Horst Simon
 
 Physics:
 

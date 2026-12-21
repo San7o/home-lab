@@ -17,6 +17,8 @@ Mathematical foundations:
 
 * TODO: proof techniques
 
+* TODO: number theory
+
 Continuous Mathematics:
 
 .. toctree::
@@ -63,6 +65,8 @@ Computer Science:
    category-theory
 
 * TODO: programming language semantics
+
+* TODO: basics of parallel computing
 
 * TODO: category theory
 
