@@ -70,6 +70,8 @@ HPC:
 
 * Introduction to High Performance Computing for Scientists and Engineers - Horst Simon
 
+* Programming Massively Parallel Processors: A Hands-on Approach - David B. Kirk
+
 Physics:
 
 * Fisica I - P.Mazzoldi, M. Nigro, C. Voci

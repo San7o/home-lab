@@ -15,7 +15,7 @@ CORE="git curl gcc clang rustc"
 BROWSER=firefox-esr
 EDITOR="emacs neovim"
 WM="sway kitty dmenu i3status lm-sensors grim slurp ranger"
-UTILS="gh brightnessctl xwayland network-manager pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils pavucontrol xdg-utils"
+UTILS="gh brightnessctl xwayland network-manager pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils pavucontrol xdg-utils tmux"
 
 set -e
 
@@ -27,7 +27,7 @@ fi
 sudo usermod -aG sudo $USER
 sudo apt update
 sudo apt --fix-broken install
-sudo apt install $CORE $UTILS $WM $EDITOR $BROWSER
+sudo apt install -y $CORE $UTILS $WM $EDITOR $BROWSER
 
 sudo systemctl enable NetworkManager
 
