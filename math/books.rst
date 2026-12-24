@@ -76,6 +76,11 @@ Physics:
 
 * Fisica I - P.Mazzoldi, M. Nigro, C. Voci
 
+* Physics from Symmetry - Jakob Schwichtenberg
+
+* A Student's Guide to Rotational Motion - Effrosyni Seitaridou, Alfred C. K.
+  Farris
+
 Programming Language Semantics:
 
 * The Formal Semantics of Programming Languages - Glynn Winskel
