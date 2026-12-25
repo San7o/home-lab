@@ -1,7 +1,8 @@
-Mathematics and Physics
-=======================
+Mathematics, Physics, CS, Engineering
+=====================================
 
-Here is a collection of my notes on mathematics and physics, organized by area.
+Here is a collection of my notes on mathematics, physics, computer science and
+engineering, organized by area.
 
 Mathematical foundations:
 
@@ -107,6 +108,13 @@ Physics:
 * TODO: special and general relativity
 
 * TODO: quantum mechanics
+
+Engineering:
+
+.. toctree::
+   :maxdepth: 3
+
+   spacecraft-design
 
 Misc:
 
