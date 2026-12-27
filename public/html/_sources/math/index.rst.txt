@@ -1,8 +1,10 @@
 Mathematics, Physics, CS, Engineering
 =====================================
 
-Here is a collection of my notes on mathematics, physics, computer science and
-engineering, organized by area.
+Here is a collection of my notes on the greatest products of human ingenuity:
+mathematics, physics, computer science and engineering, organized by area. I
+think that whomever masters these areas would be dangerously capable to shape
+the future of humankind.
 
 Mathematical foundations:
 
@@ -115,6 +117,7 @@ Engineering:
    :maxdepth: 3
 
    spacecraft-design
+   systems-engineering
 
 Misc:
 

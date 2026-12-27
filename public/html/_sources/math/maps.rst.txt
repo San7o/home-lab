@@ -1,18 +1,32 @@
-The map of Mathematics and Physics
-==================================
+Maps
+====
 
-An high level visualization of the main mathematics and physics areas.
+An high level visualization of different areas of human knowledge.
 
-Map of mathematics
+Map of Mathematics
 ------------------
 
 .. image:: ../images/map-of-mathematics.png
 
-On order of dependencies:
+In order of dependencies:
 
 .. image:: ../images/math-theories-ordered.png
 
-Map of physics
+Map of Physics
 --------------
 
 .. image:: ../images/map-of-physics.png
+
+Map of Computer Science
+-----------------------
+
+.. image:: ../images/map-of-computer-science.jpeg
+
+In order of dependencies:
+
+.. image:: ../images/map-of-computer-science-dependencies.jpeg
+
+Map of Engineering
+------------------
+
+TODO

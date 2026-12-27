@@ -1,7 +1,7 @@
 Home Lab
 ========
 
-Here is a collection of my notes. Most of my knowledge is expressed as code and
+Here is a collection of my notes. Most of my knowledge is compressed as code and
 comments or documentation throughout my projects. The more general and
 theoretical knowledge is collected here in this website.
 

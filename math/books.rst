@@ -88,3 +88,9 @@ Programming Language Semantics:
 Game theory:
 
 * A course in Game Theory - Martin J. Osborne, Ariel Rubinstein
+
+Misc:
+
+* Complexity: A Guided Tour - Melanie Mitchell
+
+* A New kind of Science - Stephen Wolfram
