@@ -20,6 +20,8 @@ Map of Physics
 Map of Computer Science
 -----------------------
 
+.. image:: ../images/map-of-computer-science-drawio.png
+
 .. image:: ../images/map-of-computer-science.jpeg
 
 In order of dependencies:
