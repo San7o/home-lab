@@ -91,6 +91,7 @@ Physics:
 
    scientific-method
    physics/cinematics
+   physics/rotations
    physics/dynamics
    physics/work
    physics/thermodynamics

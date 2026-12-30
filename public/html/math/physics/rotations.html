@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Rotations &#8212; Notes  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/micro-style.css?v=8b90d590" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Dinamica" href="dynamics.html" />
+    <link rel="prev" title="Cinematica" href="cinematics.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="rotations">
+<h1>Rotations<a class="headerlink" href="#rotations" title="Link to this heading">¶</a></h1>
+<p>Notes from “A Student’s Guide to Rotational Motion”.</p>
+<section id="rotational-kinematics">
+<h2>Rotational Kinematics<a class="headerlink" href="#rotational-kinematics" title="Link to this heading">¶</a></h2>
+<section id="rotational-motion-with-constant-speed">
+<h3>Rotational Motion with Constant Speed<a class="headerlink" href="#rotational-motion-with-constant-speed" title="Link to this heading">¶</a></h3>
+<p>First of all, some definitions.</p>
+<ul>
+<li><p>A <cite>rigid body</cite> is a solid object in which the intermolecular forces are so
+strong that when external forces are exerted, the deformation is small enough
+to be neglected. For a rigid body, therefore, the distance between any two
+points of the object will not change over time.</p></li>
+<li><p><cite>Rotational motion about a fixed axis of rotation</cite>: This is a type of motion
+in which an object moves about an axis that does not change its orientation
+(direction) in space. Even if the axis of rotation moves linearly, it is
+considered fixed with respect to rotational motion as long as its orientation
+is not changing. There are two types of rotational motion:</p>
+<ul class="simple">
+<li><p>Orbital rotational motion</p></li>
+<li><p>Spin rotational motion</p></li>
+</ul>
+<p>It is possible for an object to exhibit both orbital and spin rotational
+motion as is the case of the Earth, for example, which executes orbital motion
+around the sun while also spinning about its own axis every 24 hours, on
+average.</p>
+</li>
+</ul>
+<p>Rotational motion cannot be quantified without specifying a rotation axis, as it
+provides a reference for the physical quantities of rotational motion.</p>
+<p>Let’s consider a point mass that moves in a circle and travels equal arc lengths
+at equal time intervals (i.e., the speed remains constant). In this motion, the
+linear velocity <span class="math notranslate nohighlight">\(\vec{v}\)</span> has constant magnitude, but its direction
+changes. The velocity vector is always tangent to the trajectory and it points
+in the direction of motion.</p>
+<p>Since the particle is moving with constant speed, its average speed is the same
+as its instantaneous speed. If the particle travels and arc length <span class="math notranslate nohighlight">\(S\)</span> in
+a time interval <span class="math notranslate nohighlight">\(\delta t\)</span>, then the speed (average or instantaneous) will
+be the arc length divided by the time interval:</p>
+<div class="math notranslate nohighlight">
+\[v = \frac{S}{\delta t} = \frac{S}{t_2 - t_1}\]</div>
+<p>During one period <span class="math notranslate nohighlight">\(T\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[v = \frac{S}{\delta t} = \frac{2\pi r}{T} = 2 \pi r f\]</div>
+<p>Notice that the speed depends on the radius <span class="math notranslate nohighlight">\(r\)</span> which is the distance from
+the center of the rotating mass. Considering this, how does one describe the
+speed of the disk? Since it depends on a point, should we pick a point on the
+rim of the disk? Or at the midpoint? Such a choice will imply that there is a
+point on the disk that is special to us, and we will have to find such a
+special point for all rotating objects of different shapes!</p>
+<p>We observe that all points need to traverse through an angle <span class="math notranslate nohighlight">\(\delta
+\theta\)</span>, which represents a better way of describing the disk’s displacement
+during rotation than does the traversed arc length. If the disk is rigid, then
+all its points will have the same angular displacement during the same time
+interval, even though they did not travel equal arc lengths.</p>
+<p>We can measure angular displacement in radians. The angle <span class="math notranslate nohighlight">\(\theta\)</span> in
+radians is given by the ratio:</p>
+<div class="math notranslate nohighlight">
+\[\theta = \frac{S}{r} \Rightarrow S = r\theta\]</div>
+<p>The magnitude of the <cite>average angular velocity</cite> <span class="math notranslate nohighlight">\(\omega_{avg}\)</span> is an
+object’s angular displacement <span class="math notranslate nohighlight">\(\delta \theta\)</span> that occurs within a time
+interval <span class="math notranslate nohighlight">\(\delta t\)</span> divided by this time interval <span class="math notranslate nohighlight">\(\delta t\)</span>:</p>
+<p>This is a vector quantity with the SI unit of radians per second [rad/s] and
+direction pointing along the axis of rotation of the object. The direction at
+any moment is given by the right-hand rule. The right-hand rule says that if we
+grasp the axis of rotation with our right hand so that our four fingers curl the
+direction of rotation of the object, then our extended thumb points in the
+direction of the angular velocity vector.</p>
+<p>By definition, we also see that if <span class="math notranslate nohighlight">\(\delta t\)</span> is equal to 1 period (i.e.,
+<span class="math notranslate nohighlight">\(\delta t = T\)</span>), then <span class="math notranslate nohighlight">\(\delta \theta\)</span> will be equal to <span class="math notranslate nohighlight">\(2\pi\)</span>
+[rad]. Thus,</p>
+<div class="math notranslate nohighlight">
+\[\omega_{avg} = \frac{\delta \theta}{\delta t} = \frac{2\pi}{T} = 2 \pi
+f\]</div>
+<p>If <span class="math notranslate nohighlight">\(\vec{\omega}_{avg}\)</span> is a vector, this may look like that also
+<span class="math notranslate nohighlight">\(\vec{\theta}\)</span> is a vector, whose magnitude is the angular position
+:math”:<cite>theta</cite> and whose direction runs parallel to the axis of rotation.
+However, just because a quantity has a defined magnitude and direction does not
+mean it is a vector. For example, vectors obey the commutative property:
+<span class="math notranslate nohighlight">\(\vec{a} + \vec{b} = \vec{b} + \vec{a}\)</span> which does not hold for rotation
+in general (unless they are about the same axis). However, if the rotation
+angles are small (i.e., infinitesimal), the rotation is almost planar, and
+planar displacements commute. Therefore, though <span class="math notranslate nohighlight">\(\theta\)</span> is not a vector,
+<span class="math notranslate nohighlight">\(\delta \vec{\theta}\)</span> is! This allows us to define the concept of the
+<cite>instantaneous angular velocity</cite> <span class="math notranslate nohighlight">\(\vec{\omega}\)</span> in a way that does justice
+to what we know about vectors and maintains the analogy with translational
+motion:</p>
+<div class="math notranslate nohighlight">
+\[\vec{\omega} = \frac{d \vec{\theta}}{d t}\]</div>
+<p>If the points of a rigid object execute circular motion about the axis of
+rotation, <span class="math notranslate nohighlight">\(d\vec{\theta}\)</span> is the same for all points, and this so is
+<span class="math notranslate nohighlight">\(\vec{\omega}\)</span>, and it does not depend on the radius <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<p>If the instantaneous angular velocity <span class="math notranslate nohighlight">\(\vec{\omega}\)</span> is constant, then it
+will be equal to the average angular velocity <span class="math notranslate nohighlight">\(\vec{\omega}_{avg}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\omega_{avg} = omega \Rightarrow \frac{\delta \theta}{\delta t} =
+\frac{d \delta}{d t}\]</div>
+<p>We choose the direction of <span class="math notranslate nohighlight">\(d\vec{\theta}\)</span> to be long the axis of rotation
+because, as any rotating point is moving in a plane, we can use the normal
+vector of the plane to indicate that motion.</p>
+<p>Now a bit more rigorously. Let’s examine a point <span class="math notranslate nohighlight">\(P\)</span> on a rotating disk.
+We define the position vector <span class="math notranslate nohighlight">\(\vec{r}\)</span> to be the vector that goes from
+the axis or rotation to the point; then the magnitude of <span class="math notranslate nohighlight">\(\vec{r}\)</span> is the
+radius of the circle that this point transcribes. The angular velocity vector
+can be defined as:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = \vec{\omega} \times \vec{r}\]</div>
+<p>Recall that the cross product is defined by the formula:</p>
+<div class="math notranslate nohighlight">
+\[a \times b = \| a \| \| b \| \sin(\theta) n\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is a unit vector perpendicular to the plane containing <span class="math notranslate nohighlight">\(a\)</span>
+and <span class="math notranslate nohighlight">\(b\)</span> with the direction following the right-hand rule. The cross
+product can also be expressed as the determinant of a special <span class="math notranslate nohighlight">\(3\times 3\)</span>
+matrix with rows <span class="math notranslate nohighlight">\((i, j, k), a, b\)</span>.</p>
+<p>In addition, we can see that if we substitute the definition for <span class="math notranslate nohighlight">\(\vec{v}
+= \frac{d\vec{S}}{dt}\)</span> and <span class="math notranslate nohighlight">\(\vec{\omega} = \frac{d\vec{\theta}}{dt}\)</span> and
+cancel <span class="math notranslate nohighlight">\(dt\)</span> from both sides of the equation, we get:</p>
+<div class="math notranslate nohighlight">
+\[\vec{v} = \vec{\omega} \times \vec{r}\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow \frac{d\vec{S}}{dt} = \frac{d\vec{\theta}}{dt} \times
+\vec{r}\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow d\vec{S} = d\vec{\theta} \times \vec{r}\]</div>
+<p>Considering rotations about fixed axes, <span class="math notranslate nohighlight">\(\vec{w}\)</span> is perpendicular to
+<span class="math notranslate nohighlight">\(\vec{r}\)</span>, and for the magnitude <span class="math notranslate nohighlight">\(v\)</span> we get:</p>
+<div class="math notranslate nohighlight">
+\[v = \omega r \sin \phi = \omega r \sin (\frac{\pi}{2}) = \omega r\]</div>
+<p>It is worth noting that this equation can also be obtained by combining the
+relations <span class="math notranslate nohighlight">\(v = \frac{2\pi r}{T}\)</span> and <span class="math notranslate nohighlight">\(\frac{2\pi}{T}\)</span>. In a similar
+way, <span class="math notranslate nohighlight">\(d \vec{\theta}\)</span> is perpendicular to <span class="math notranslate nohighlight">\(\vec{r}\)</span>. Then:</p>
+<div class="math notranslate nohighlight">
+\[dS = r d\theta \sin \phi = r d\theta \sin (\frac{\pi}{2}) = rd\theta\]</div>
+</section>
+<section id="acceleration-in-rotational-motion">
+<h3>Acceleration in Rotational Motion<a class="headerlink" href="#acceleration-in-rotational-motion" title="Link to this heading">¶</a></h3>
+<section id="centripetal-acceleration">
+<h4>Centripetal Acceleration<a class="headerlink" href="#centripetal-acceleration" title="Link to this heading">¶</a></h4>
+<p>Consider a point mass moving around a circle with constant linear speed. In this
+case, there is no linear acceleration, however, the linear velocity vector is
+changing.</p>
+<p>Average acceleration is defined as:</p>
+<div class="math notranslate nohighlight">
+\[\vec{a}_{avg} = \frac{\delta \vec{v}}{\delta t}\]</div>
+<p>Let’s assume that at time <span class="math notranslate nohighlight">\(t_i\)</span> the particle is at point <span class="math notranslate nohighlight">\(A\)</span> and has
+velocity <span class="math notranslate nohighlight">\(\vec{v}_{initial} = \vec{v}_A\)</span> while at time <span class="math notranslate nohighlight">\(t_f\)</span> the
+particle is at point <span class="math notranslate nohighlight">\(B\)</span> and had velocity <span class="math notranslate nohighlight">\(\vec{v}_{final} =
+\vec{v}_B\)</span>. Then if we perform vector subtraction:</p>
+<div class="math notranslate nohighlight">
+\[\delta \vec{v} = \vec{v}_{final} - \vec{v}_{initial} = \vec{v}_B -
+\vec{v}_A\]</div>
+<p>we will find that the resulting vector <span class="math notranslate nohighlight">\(\delta \vec{v}\)</span> has a direction
+that is pointing toward the center of the circle. Since <span class="math notranslate nohighlight">\(\delta t\)</span> is a
+positive scalar, the equation of the acceleration shows that the acceleration
+will also be pointing towards the center of the circle. For this reason, this
+acceleration is aclled <cite>centripetal</cite> acceleration. If we take the limit as
+<span class="math notranslate nohighlight">\(\delta t\)</span> goes to zero we obtain the instantaneous acceleration.
+Naturally, if the velocity’s direction is changing at a constant rate, the
+magnitude of the average centripetal acceleration will be the same as the
+magnitude of the instantaneous centripetal acceleration.</p>
+<p>We now study the magnitude of the centripetal acceleration. If we have two
+velocity vectors <span class="math notranslate nohighlight">\(\vec{v}_A\)</span> and <span class="math notranslate nohighlight">\(\vec{v}_B\)</span> of equal magnitude, and
+their difference <span class="math notranslate nohighlight">\(\delta v\)</span>, it forms a triangle with two equal sides.
+This is similar to the triangle <cite>OAB</cite> where <cite>O</cite> is the center of the circle,
+since they have two similar edges and the same angle in between. So:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\delta v}{v} = \frac{AB}{r}\]</div>
+<p>At the limit as <span class="math notranslate nohighlight">\(\delta t\)</span> goes to zero, the arc length <span class="math notranslate nohighlight">\(S\)</span> and the
+chord length <span class="math notranslate nohighlight">\(AB\)</span> are equal, and the equation becomes:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dv}{v} = \frac{S}{r}\]</div>
+<p>Dividing both sides by <span class="math notranslate nohighlight">\(dt\)</span> and using the relations <span class="math notranslate nohighlight">\(a =
+\frac{dv}{dt}\)</span> and <span class="math notranslate nohighlight">\(v = \frac{S}{dt}\)</span>, we obtain the magnitude of the
+centripetal acceleration <span class="math notranslate nohighlight">\(a_c\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{dv}{dt \cdot v} = \frac{S}{dt \cdot r} \Rightarrow \frac{a}{v} =
+\frac{v}{r}\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow a \rightarrow a_c = \frac{v^2}{r}\]</div>
+<p>The centripetal acceleration vector is always directed radially inward toward
+the center of the circle. If an object is moving in a circular trajectory, the
+centripetal acceleration is <cite>always</cite> present, even if the mass is moving at
+constant speed. The centripetal acceleration is due to the change in the
+<cite>direction</cite> of the linear velocity vector.</p>
+<p>Because of Newton’s Second Law, the centripetal acceleration is the result of
+some net forces <span class="math notranslate nohighlight">\(\sum \vec{F}\)</span>, in particular the magnitude of the
+centripetal force <span class="math notranslate nohighlight">\(\sum \vec{F}_c\)</span> is given by:</p>
+<div class="math notranslate nohighlight">
+\[\sum F_c = ma_c = m \frac{v^2}{r}\]</div>
+</section>
+<section id="angular-acceleration">
+<h4>Angular Acceleration<a class="headerlink" href="#angular-acceleration" title="Link to this heading">¶</a></h4>
+<p>If there is also a component of the net force on the object in the direction
+tangent to the circle, then based on Newton’s Second Law, this component will
+provide a tangential acceleration <span class="math notranslate nohighlight">\(\vec{\alpha}_t\)</span>.</p>
+<p>We define <cite>average angular acceleration</cite> <span class="math notranslate nohighlight">\(\vec{\alpha}_{avg}\)</span> to be the
+change in an object’s angular velocity <span class="math notranslate nohighlight">\(\delta \vec{\omega}\)</span> over a time
+interval <span class="math notranslate nohighlight">\(\delta t\)</span> divided by the time interval <span class="math notranslate nohighlight">\(\delta t\)</span> measured
+in [<span class="math notranslate nohighlight">\(rad/s^2\)</span>]:</p>
+<div class="math notranslate nohighlight">
+\[\vec{\alpha}_{avg} = \frac{\vec{\omega}_{final} -
+\vec{\omega}_{initial}}{t_{final} - t_{initial}} = \frac{\delta \vec{\omega}}{\delta t}\]</div>
+<p>The <cite>instantaneous angular acceleration</cite> can be found by taking the limit as
+<span class="math notranslate nohighlight">\(\delta t\)</span> goes to 0:</p>
+<div class="math notranslate nohighlight">
+\[\vec{\alpha} = \lim_{\delta t \rightarrow 0} \vec{\alpha}_{avg} =
+\lim_{\delta t \rightarrow 0} \frac{\delta \vec{\omega}}{\delta t} =
+\frac{d\vec{\omega}}{dt}\]</div>
+<p>Similarly with velocity, if <span class="math notranslate nohighlight">\(\vec{\alpha}\)</span> and <span class="math notranslate nohighlight">\(\vec{\omega}\)</span> have
+the same direction then the object is speeding up rotationally, but if they have
+opposite directions, the object is slowing down rotationally. In addition, if
+the angular acceleration is constant, then the instantaneous angular
+acceleration is equal to the average angular acceleration:</p>
+<div class="math notranslate nohighlight">
+\[\vec{\alpha}_{avg} = \vec{\alpha}\]</div>
+<div class="math notranslate nohighlight">
+\[\Rightarrow \frac{\delta \vec{v}}{\delta t} = \frac{d \vec{v}}{d t}\]</div>
+<p>Additionally, we can find the relationship between angular acceleration
+<span class="math notranslate nohighlight">\(\alpha\)</span> and tangential acceleration <span class="math notranslate nohighlight">\(a_t\)</span> with:</p>
+<div class="math notranslate nohighlight">
+\[a_t = \frac{dv}{dt} = \frac{d(\omega r)}{dt} = \frac{d\omega}{dt}r +
+\omega \frac{dr}{dt} = \alpha r\]</div>
+</section>
+<section id="total-acceleration">
+<h4>Total Acceleration<a class="headerlink" href="#total-acceleration" title="Link to this heading">¶</a></h4>
+<p>If a rotating object speeds up or slows down, it has a tangential acceleration.
+However, since it is also moving in a circle, it has a centripetal acceleration.
+They have the same units and can be added as vectors to obtain the total
+acceleration of the object. They are perpendicular to each other, and the
+magnitude will be given by the Pythagorean theorem:</p>
+<div class="math notranslate nohighlight">
+\[a_{tot} = \sqrt{a_t^2 + a_c^2}\]</div>
+<p>while the direction can be found via the equation:</p>
+<div class="math notranslate nohighlight">
+\[\tan \theta = \frac{a_t}{a_c}\]</div>
+</section>
+</section>
+</section>
+<section id="torque-and-static-equilibrium">
+<h2>Torque and Static Equilibrium<a class="headerlink" href="#torque-and-static-equilibrium" title="Link to this heading">¶</a></h2>
+<p>TODO</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Notes</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Mathematics, Physics, CS, Engineering</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../foundations.html">Base concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../beautiful-proofs.html">Beautiful Proofs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../limits-of-formal-systems.html">Limits of Formal Systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maps.html">Maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../abstract-algebra.html">Abstract Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../probability-theory.html">Probability Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../probability-distributions.html">Probability distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../information-theory.html">Information theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../computability.html">Computability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../complexity.html">Complexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../np-completeness.html">NP-completeness theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../formal-languages.html">Formal Languages and Compilers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../process-algebra/process-algebra.html">Process Algebra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../algorithms.html">Algorithms and Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quantum-computing.html">Quantum Computing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../category-theory.html">Category Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../optimization.html">Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bayesian-curve-fitting.html">Bayesian curve fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning.html">Machine Learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scientific-method.html">Scientific Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cinematics.html">Cinematica</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dynamics.html">Dinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="work.html">Lavoro ed Energia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermodynamics.html">Termodinamica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="electronics.html">Electronics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radio-wave-fundamentals.html">Radio Wave Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spacecraft-design.html">Akin’s Laws of Spacecraft Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../systems-engineering.html">Systems Engineering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../books.html">Books</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../kerneldev/index.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sysadmin/index.html">Sysadmin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../misc/index.html">Misc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../questions.html">Questions</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Mathematics, Physics, CS, Engineering</a><ul>
+      <li>Previous: <a href="cinematics.html" title="previous chapter">Cinematica</a></li>
+      <li>Next: <a href="dynamics.html" title="next chapter">Dinamica</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="../../_sources/math/physics/rotations.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
