@@ -3,6 +3,113 @@ Rotations
 
 Notes from "A Student's Guide to Rotational Motion".
 
+Summary
+-------
+
+.. list-table:: Comparison of Linear and Rotational Motion
+   :header-rows: 1
+   :widths: 25 37 38
+
+   * - Physical quantity
+     - Linear motion
+     - Rotational motion
+   * - Position
+     - Linear position, :math:`x`
+     - Angular position, :math:`\theta`
+   * - Displacement
+     - Linear displacement, :math:`\Delta x`
+     - Angular displacement, :math:`\Delta \theta`
+   * - Space
+     - Distance, :math:`s` (m)
+     - Angle, :math:`\theta` (rad)
+   * - Velocity
+     - Linear velocity, :math:`v = \frac{dx}{dt}` (m/s)
+     - Angular velocity, :math:`\omega = \frac{d\theta}{dt}` (rad/s)
+   * - Acceleration
+     - Linear acceleration, :math:`a = \frac{dv}{dt}` (m/s²)
+     - Angular acceleration, :math:`\alpha = \frac{d\omega}{dt}` (rad/s²)
+   * - Constant acceleration equation
+     - :math:`v = v_0 + at`
+     - :math:`\omega = \omega_0 + \alpha t`
+   * - Position equation
+     - :math:`x = x_0 + v_0t + \frac{1}{2}at^2`
+     - :math:`\theta = \theta_0 + \omega_0t + \frac{1}{2}\alpha t^2`
+   * - Velocity-position equation
+     - :math:`v^2 = v_0^2 + 2a(x-x_0)`
+     - :math:`\omega^2 = \omega_0^2 + 2\alpha(\theta-\theta_0)`
+   * - Mass / inertia
+     - Inertial mass, :math:`m` (kg)
+     - Moment of inertia, :math:`I` (kg·m²)
+   * - Newton's second law
+     - :math:`F = ma`
+     - :math:`\tau = I\alpha`
+   * - Force / torque
+     - Force, :math:`F` (N)
+     - Torque, :math:`\tau = rF\sin\phi` (N·m)
+   * - Work
+     - :math:`W = Fs\cos\phi` (J)
+     - :math:`W = \tau\theta` (J), for constant torque
+   * - Kinetic energy
+     - :math:`E_k = \frac{1}{2}mv^2`
+     - :math:`E_k = \frac{1}{2}I\omega^2`
+   * - Potential energy
+     - :math:`E_p = mgh` (gravitational)
+     - :math:`E_p = \frac{1}{2}k_\theta\theta^2` (torsional spring)
+   * - Total mechanical energy
+     - :math:`E = \frac{1}{2}mv^2 + E_p`
+     - :math:`E = \frac{1}{2}I\omega^2 + E_p`
+   * - Power
+     - :math:`P = Fv` (W)
+     - :math:`P = \tau\omega` (W)
+   * - Momentum
+     - Linear momentum, :math:`p = mv` (kg·m/s)
+     - Angular momentum, :math:`L = I\omega` (kg·m²/s)
+   * - Impulse
+     - :math:`J = F\Delta t = \Delta p` (N·s)
+     - Angular impulse, :math:`J_\theta = \tau\Delta t = \Delta L` (N·m·s)
+   * - Conservation of momentum
+     - :math:`p = \text{constant}` (if net external force is zero)
+     - :math:`L = \text{constant}` (if net external torque is zero)
+   * - Equilibrium condition
+     - :math:`\sum F = 0`
+     - :math:`\sum \tau = 0`
+   * - Friction
+     - Linear friction force, :math:`F_f = \mu N`
+     - Friction torque, :math:`\tau_f = rF_f`
+   * - Spring force
+     - Hooke's law, :math:`F = -kx`
+     - Torsional spring, :math:`\tau = -k_\theta\theta`
+   * - Frequency
+     - :math:`f = \frac{1}{T}` (Hz)
+     - :math:`f = \frac{1}{T}` (Hz)
+   * - Period
+     - :math:`T = \frac{1}{f}` (s)
+     - :math:`T = \frac{1}{f} = \frac{2\pi}{\omega}` (s)
+   * - Relation to radius
+     - Tangential displacement, :math:`s`
+     - :math:`s = r\theta`
+   * - Tangential velocity
+     - :math:`v`
+     - :math:`v = r\omega`
+   * - Tangential acceleration
+     - :math:`a`
+     - :math:`a_t = r\alpha`
+   * - Centripetal acceleration
+     - Not applicable to purely rectilinear motion
+     - :math:`a_c = r\omega^2 = \frac{v^2}{r}`
+   * - Centripetal force
+     - Not applicable to purely rectilinear motion
+     - :math:`F_c = \frac{mv^2}{r} = mr\omega^2`
+   * - Radius of gyration
+     - Not applicable
+     - :math:`I = mk^2`
+   * - Parallel-axis theorem
+     - Not applicable
+     - :math:`I = I_{\mathrm{cm}} + md^2`
+   * - Angular frequency
+     - Not applicable
+     - :math:`\omega = 2\pi f`
+
 Rotational Kinematics
 ----------------------
 
