@@ -42,14 +42,14 @@ in the direction of motion.
 
 Since the particle is moving with constant speed, its average speed is the same
 as its instantaneous speed. If the particle travels and arc length :math:`S` in
-a time interval :math:`\delta t`, then the speed (average or instantaneous) will
+a time interval :math:`\Delta t`, then the speed (average or instantaneous) will
 be the arc length divided by the time interval:
 
-.. math:: v = \frac{S}{\delta t} = \frac{S}{t_2 - t_1}
+.. math:: v = \frac{S}{\Delta t} = \frac{S}{t_2 - t_1}
 
 During one period :math:`T`:
 
-.. math:: v = \frac{S}{\delta t} = \frac{2\pi r}{T} = 2 \pi r f
+.. math:: v = \frac{S}{\Delta t} = \frac{2\pi r}{T} = 2 \pi r f
 
 Notice that the speed depends on the radius :math:`r` which is the distance from
 the center of the rotating mass. Considering this, how does one describe the
@@ -58,7 +58,7 @@ rim of the disk? Or at the midpoint? Such a choice will imply that there is a
 point on the disk that is special to us, and we will have to find such a
 special point for all rotating objects of different shapes!
 
-We observe that all points need to traverse through an angle :math:`\delta
+We observe that all points need to traverse through an angle :math:`\Delta
 \theta`, which represents a better way of describing the disk's displacement
 during rotation than does the traversed arc length. If the disk is rigid, then
 all its points will have the same angular displacement during the same time
@@ -70,10 +70,10 @@ radians is given by the ratio:
 .. math:: \theta = \frac{S}{r} \Rightarrow S = r\theta
 
 The magnitude of the `average angular velocity` :math:`\omega_{avg}` is an
-object's angular displacement :math:`\delta \theta` that occurs within a time
-interval :math:`\delta t` divided by this time interval :math:`\delta t`:
+object's angular displacement :math:`\Delta \theta` that occurs within a time
+interval :math:`\Delta t` divided by this time interval :math:`\Delta t`:
 
-.. maht:: \omega_{avg} = \frac{\delta \theta}{\delta t}
+.. maht:: \omega_{avg} = \frac{\Delta \theta}{\Delta t}
 
 This is a vector quantity with the SI unit of radians per second [rad/s] and
 direction pointing along the axis of rotation of the object. The direction at
@@ -82,11 +82,11 @@ grasp the axis of rotation with our right hand so that our four fingers curl the
 direction of rotation of the object, then our extended thumb points in the
 direction of the angular velocity vector.
 
-By definition, we also see that if :math:`\delta t` is equal to 1 period (i.e.,
-:math:`\delta t = T`), then :math:`\delta \theta` will be equal to :math:`2\pi`
+By definition, we also see that if :math:`\Delta t` is equal to 1 period (i.e.,
+:math:`\Delta t = T`), then :math:`\Delta \theta` will be equal to :math:`2\pi`
 [rad]. Thus,
 
-.. math:: \omega_{avg} = \frac{\delta \theta}{\delta t} = \frac{2\pi}{T} = 2 \pi
+.. math:: \omega_{avg} = \frac{\Delta \theta}{\Delta t} = \frac{2\pi}{T} = 2 \pi
    f
 
 If :math:`\vec{\omega}_{avg}` is a vector, this may look like that also
@@ -98,7 +98,7 @@ mean it is a vector. For example, vectors obey the commutative property:
 in general (unless they are about the same axis). However, if the rotation
 angles are small (i.e., infinitesimal), the rotation is almost planar, and
 planar displacements commute. Therefore, though :math:`\theta` is not a vector,
-:math:`\delta \vec{\theta}` is! This allows us to define the concept of the
+:math:`\Delta \vec{\theta}` is! This allows us to define the concept of the
 `instantaneous angular velocity` :math:`\vec{\omega}` in a way that does justice
 to what we know about vectors and maintains the analogy with translational
 motion:
@@ -112,8 +112,8 @@ rotation, :math:`d\vec{\theta}` is the same for all points, and this so is
 If the instantaneous angular velocity :math:`\vec{\omega}` is constant, then it
 will be equal to the average angular velocity :math:`\vec{\omega}_{avg}`:
 
-.. math:: \omega_{avg} = omega \Rightarrow \frac{\delta \theta}{\delta t} =
-   \frac{d \delta}{d t}
+.. math:: \omega_{avg} = omega \Rightarrow \frac{\Delta \theta}{\Delta t} =
+   \frac{d \Delta}{d t}
 
 We choose the direction of :math:`d\vec{\theta}` to be long the axis of rotation
 because, as any rotating point is moving in a plane, we can use the normal
@@ -170,35 +170,35 @@ changing.
 
 Average acceleration is defined as:
 
-.. math:: \vec{a}_{avg} = \frac{\delta \vec{v}}{\delta t}
+.. math:: \vec{a}_{avg} = \frac{\Delta \vec{v}}{\Delta t}
 
 Let's assume that at time :math:`t_i` the particle is at point :math:`A` and has
 velocity :math:`\vec{v}_{initial} = \vec{v}_A` while at time :math:`t_f` the
 particle is at point :math:`B` and had velocity :math:`\vec{v}_{final} =
 \vec{v}_B`. Then if we perform vector subtraction:
 
-.. math:: \delta \vec{v} = \vec{v}_{final} - \vec{v}_{initial} = \vec{v}_B -
+.. math:: \Delta \vec{v} = \vec{v}_{final} - \vec{v}_{initial} = \vec{v}_B -
    \vec{v}_A
 
-we will find that the resulting vector :math:`\delta \vec{v}` has a direction
-that is pointing toward the center of the circle. Since :math:`\delta t` is a
+we will find that the resulting vector :math:`\Delta \vec{v}` has a direction
+that is pointing toward the center of the circle. Since :math:`\Delta t` is a
 positive scalar, the equation of the acceleration shows that the acceleration
 will also be pointing towards the center of the circle. For this reason, this
 acceleration is aclled `centripetal` acceleration. If we take the limit as
-:math:`\delta t` goes to zero we obtain the instantaneous acceleration.
+:math:`\Delta t` goes to zero we obtain the instantaneous acceleration.
 Naturally, if the velocity's direction is changing at a constant rate, the
 magnitude of the average centripetal acceleration will be the same as the
 magnitude of the instantaneous centripetal acceleration.
 
 We now study the magnitude of the centripetal acceleration. If we have two
 velocity vectors :math:`\vec{v}_A` and :math:`\vec{v}_B` of equal magnitude, and
-their difference :math:`\delta v`, it forms a triangle with two equal sides.
+their difference :math:`\Delta v`, it forms a triangle with two equal sides.
 This is similar to the triangle `OAB` where `O` is the center of the circle,
 since they have two similar edges and the same angle in between. So:
 
-.. math:: \frac{\delta v}{v} = \frac{AB}{r}
+.. math:: \frac{\Delta v}{v} = \frac{AB}{r}
 
-At the limit as :math:`\delta t` goes to zero, the arc length :math:`S` and the
+At the limit as :math:`\Delta t` goes to zero, the arc length :math:`S` and the
 chord length :math:`AB` are equal, and the equation becomes:
 
 .. math:: \frac{dv}{v} = \frac{S}{r}
@@ -232,18 +232,18 @@ tangent to the circle, then based on Newton's Second Law, this component will
 provide a tangential acceleration :math:`\vec{\alpha}_t`.
 
 We define `average angular acceleration` :math:`\vec{\alpha}_{avg}` to be the
-change in an object's angular velocity :math:`\delta \vec{\omega}` over a time
-interval :math:`\delta t` divided by the time interval :math:`\delta t` measured
+change in an object's angular velocity :math:`\Delta \vec{\omega}` over a time
+interval :math:`\Delta t` divided by the time interval :math:`\Delta t` measured
 in [:math:`rad/s^2`]:
 
 .. math:: \vec{\alpha}_{avg} = \frac{\vec{\omega}_{final} -
-   \vec{\omega}_{initial}}{t_{final} - t_{initial}} = \frac{\delta \vec{\omega}}{\delta t}
+   \vec{\omega}_{initial}}{t_{final} - t_{initial}} = \frac{\Delta \vec{\omega}}{\Delta t}
 
 The `instantaneous angular acceleration` can be found by taking the limit as
-:math:`\delta t` goes to 0:
+:math:`\Delta t` goes to 0:
 
-.. math:: \vec{\alpha} = \lim_{\delta t \rightarrow 0} \vec{\alpha}_{avg} =
-   \lim_{\delta t \rightarrow 0} \frac{\delta \vec{\omega}}{\delta t} =
+.. math:: \vec{\alpha} = \lim_{\Delta t \rightarrow 0} \vec{\alpha}_{avg} =
+   \lim_{\Delta t \rightarrow 0} \frac{\Delta \vec{\omega}}{\Delta t} =
    \frac{d\vec{\omega}}{dt}
 
 Similarly with velocity, if :math:`\vec{\alpha}` and :math:`\vec{\omega}` have
@@ -254,7 +254,7 @@ acceleration is equal to the average angular acceleration:
 
 .. math:: \vec{\alpha}_{avg} = \vec{\alpha}
 
-.. math:: \Rightarrow \frac{\delta \vec{v}}{\delta t} = \frac{d \vec{v}}{d t}
+.. math:: \Rightarrow \frac{\Delta \vec{v}}{\Delta t} = \frac{d \vec{v}}{d t}
 
 Additionally, we can find the relationship between angular acceleration
 :math:`\alpha` and tangential acceleration :math:`a_t` with:
@@ -280,4 +280,478 @@ while the direction can be found via the equation:
 Torque and Static Equilibrium
 -----------------------------
 
-TODO
+We know from linear motion and Newton's Second Law that to get an object to
+accelerate we have to apply a force. Now we seek the equivalent of force in
+rotational motion, which we will call `torque`. Picture a mass at rest connected
+to a point with a rod; intuitively, if we apply a force to an object at an
+angle, then the object will start rotating because of the perpendicular force to
+the plane :math:`F\sin \phi`. We also observe that where the force is exerted
+does matter: the further away the same force is exerted from the axis of
+rotation, the easier it is to rotate the system. This is why the door handle is
+places the farthest possible distance from the axis of rotation.
+
+In general, the torque :math:`\vec{\tau}` due to a force is the physical
+quantity that describes the ability a force has to rotate an object. Just like
+forces cause accelerations, torques cause angular acceleration. We saw that the
+torque is related to the applied force :math:`\vec{F}`, the position vector
+pointing from the axis of rotation to the point of application of this force
+:math:`\vec{r}`, and the sine of the angle between these two vectors. We know
+that when a physical quantity is the result of two vectors which are related
+through the sine of the angle between them, the cross product is usually
+involved. Indeed, the torque due to a force is defined as:
+
+.. math:: \vec{\tau} = \vec{r} \times \vec{F}
+
+and has SI units of [Nm]. The magnitude is given by:
+
+.. math:: |\vec{\tau}| = | \vec{r} | | \vec{F} | \sin \phi
+
+Because torque is a cross product between the two vectors :math:`\vec{r}` and
+:math:`\vec{F}`, it is also a vector whose direction is given by the right-hand
+rule. We can write:
+
+.. math:: |\vec{r}| \sin \phi = d
+
+where :math:`d` corresponds to the perpendicular distance from the line of
+action of the force (i.e., the line that contains the vector :math:`\vec{F}`) to
+the axis of rotation. :math:`d` is called the moment arm (or lever arm) and
+allows us to write the magnitude of the torque as:
+
+.. math:: | \vec{tau} | = | \vec{r} | | \vec{F} | \sin \phi = | \vec{F} | d
+
+Note that when we calculate the torque, we always need to specify the axis of
+rotation. If :math:`\vec{F}` is not located in the plane perpendicular to the
+axis of rotation, then the torque about the axis of rotation is given by the
+component of the force which is perpendicular to the axis. In summary, only the
+component of the force that is perpendicular to both the axis or rotation and
+:math:`\vec{r}` can produce a torque about that axis. Since rotational motion
+can be fully described by vectors normal to the plane of rotation, we are
+reducing the two-dimensional rotational motion to a one-dimensional problem. If
+we have multiple forces, we can consider the net torque :math:`\sum \vec{\tau}`
+that is the vector sum of all the torques.
+
+When finding the torque of a force about an axis (let's assume the :math:`z`
+axis), we can either work with the force :math:`\vec{F}` directly or with the
+components :math:`\vec{F}_x` and :math:`\vec{F}_y` of the force:
+
+.. math:: \vec{\tau} = \vec{r} \times \vec{F} = \vec{r} \times (\vec{F}_x +
+   \vec{F}_y) = \vec{r} \times \vec{F}_x + \vec{r} \times \vec{F}_y =
+   \vec{\tau}_x + \vec{\tau}_y
+
+This is useful because it simplifies finding the angles with respect to the
+coordinate system.
+
+Static equilibrium of a Rigid Body
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Since we now have two types of motion to consider, translational and rotational,
+we have two types of equilibrium. In the case of translational motion, we recall
+that an object is in translational equilibrium when the net force on that object
+is equal to zero. We define rotational equilibrium in a similar way, namely,
+when the net torque on an object is zero. When the net torque on an object is
+zero, the angular acceleration of the object is zero, which means the object is
+either not rotating or rotating with constant angular velocity.
+
+For an object to be in `static equilibrium`, therefore, it has to be both in
+translational and rotational equilibrium:
+
+.. math:: \sum \vec{F} = 0
+
+.. math:: \sum \vec{\tau} = 0
+
+It is important to note that the rotational equilibrium needs to hold no matter
+the particular axis of acceleration we choose.
+
+Rotational Dynamics
+-------------------
+
+Suppose we have a mass :math:`m` attached to a road at position :math:`\vec{r}`
+from the origin origin `O`, and we apply a force :math:`\vec{F}` at an angle
+:math:`\vec{\phi}` with the position vector :math:`\vec{r}`. As discussed
+before, only the component of :math:`\vec{F}` that is perpendicular to
+:math:`\vec{r}` causes mass :math:`m` to start rotating:
+
+.. math:: \sum \vec{F} = m \vec{a} \Rightarrow | \vec{F} | \sin \phi = m |
+   \vec{a} |
+
+We can rewrite this in terms of the rotational quantities, using :math:`a = r
+\alpha`, where :math:`\alpha` is the angular acceleration:
+
+.. math:: | \vec{F} | \sin \phi = m | \vec{a} | = m | \vec{r} | | \vec{\alpha} |
+
+Multiplying both sides of this equation by :math:`| \vec{r} |`, we find that the
+left side simply becomes the magnitude of the torque due to :math:`\vec{F}`. The
+right side becomes a product of a constant, which we will call the moment of
+inertia :math:`I` of this point mass about an axis:
+
+.. math:: | \vec{F} | \sin \phi = m | \vec{r} | | \vec{\alpha} |
+
+.. math:: \Rightarrow | \vec{r} | | \vec{F} | \sin \phi = m r^2 \alpha
+
+.. math:: \Rightarrow | \vec{\tau} | = I | \vec{\alpha} |
+
+In the case of multiple forces, there could in principle be multiple torques on
+the mass about the same axis of rotation:
+
+.. math:: \sum \vec{\tau} = I \vec{\alpha}
+
+for constant :math:`I`.
+
+Just as we know that forces cause linear accelerations with the net force and
+the linear acceleration having the same direction, in rotational motion we see
+that torques cause angular accelerations with the net torque and angular
+acceleration having the same direction. `This is Newton's Second Law for
+rotational motion`.
+
+From the definition of torque :math:`\sum \tau = r \sum F \sin \phi`, if
+:math:`\sum F`, :math:`r` and :math:`\phi` are constant, then :math:`\sum \tau`
+is constant, and :math:`\vec{\alpha}` is also constant. Thus, we can write the
+equations:
+
+.. math:: \omega = \omega_0 + \alpha \Delta t
+
+.. math:: \Delta \theta = \omega_0 \Delta t + \frac{1}{2} \alpha \Delta t^2
+
+
+Moment of Inertia
+-----------------
+
+Let's consider an arbitrary shaped rigid body. Imagine we apply a force that
+causes it to rotate with some angular acceleration about an axis that remains
+fixed. We can consider this solid object as a collection of :math:`n` small
+masses :math:`m_1, m_2, ..., m_n`, which are at distances :math:`r_1, r_2, ...,
+r_n`, respectively, from the axis of rotation. Each small mass will experience a
+torque :math:`\tau_1, \tau_2, ... ,\tau_n`. Then, for the object as a whole, we
+will have:
+
+.. math:: \sum \vec{\tau}_z = \vec{\tau}_1 + \vec{\tau}_2 + ... + \vec{\tau}_n
+
+.. math:: = I_1 \vec{\alpha}_1 + I_2 \vec{\alpha}_2 + ... + I_n \vec{\alpha}_n
+
+.. math:: = (m_1 r_1^2 \vec{\alpha}_1 + m_2 r_2^2 \vec{\alpha}_2 + ... + m_n
+   r_n^2 \vec{\alpha}_n)
+
+Since this is a rigid body, all the small masses will rotate with the same
+angular acceleration :math:`\vec{\alpha}`:
+
+.. math:: \sum \vec{\tau} = (m_1r_1^2 + m_2 r_2^2 + ... + m_n r_n^2) \vec{\alpha} = (\sum_{i=1}^n m_i r_i^2) \vec{\alpha}
+
+From this equation, we see that the moment of inertia of this arbitrarily shaped
+extended rigid body is:
+
+.. math:: I = \sum_{i=1}^n m_i r_i^2
+
+By considering the limit where the masses become infinitesimal:
+
+.. math:: I = \int r^2 dm
+
+To calculate the moment of inertia of a continuous object, such as an uniform
+disk, we need to exploit some symmetries. In this particular example, we can
+consider the disk as made up of infinitely many rings of different radius. Since
+we are integrating on :math:`dm`, we need a way to express the mass in term of
+the radius. We can use the surface density :math:`\sigma` defined as mass per
+area:
+
+.. math:: \sigma = \frac{dm}{dA} = \frac{dm}{2\pi r dr} \Rightarrow dm =
+   \sigma^2 \pi r dr
+
+Therefore:
+
+.. math:: I_O = \int r^2 dm = \int_0^R r^2 \sigma^2 \pi r dr = 2 \pi \sigma
+   \frac{R^4}{4}
+
+However, because the disk is uniform of mass :math:`M` and area :math:`A = \pi
+R^2`, we can also say that :math:`\sigma = M / A = M / (\pi R^2)`:
+
+.. math:: I_O = 2 \pi \frac{M}{\pi R^2} \frac{R^4}{4} = \frac{1}{2} M R^2
+
+To find the moment of inertia of composite areas, which are areas made by
+combining simple-shaped areas like squares or circles, we can algebraically sum
+all these moments. If there are any holes in the area, then the momentum of
+inertia associated with the missing mass should be subtracted, since it does not
+contribute to the moment of inertia of the composite object.
+
+Perpendicular Axis Theorem for 3D Objects
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For a 3D object, given three orthogonal axes :math:`x, y` and :math:`z` and the
+moments of inertia of the object about the three axes :math:`I_x, I_y` and
+:math:`I_z`, respectively, then:
+
+.. math:: I_x + I_y + I_z = 2 \int (x^2 + y^2 + z^2)^2 dm
+
+In the special case of a planar object:
+
+.. math:: I_z = I_x + I_y
+
+Angular Momentum
+----------------
+
+Recall that the linear momentum :math:`\vec{p}` is a property of all moving
+masses and is defined as the product of an object's mass :math:`m` and velocity
+:math:`\vec{v}`:
+
+.. math:: \vec{p} = m \vec{v}
+
+We can use the change in an object's momentum to determine the net force
+:math:`\sum \vec{F}` exerted on it:
+
+.. math:: \sum \vec{F} = \frac{d\vec{p}}{dt}
+
+We see that the momentum of an object changes only when a net force is exerted
+on it by another object. It is possible to speak in a similar way about bodies
+in rotational motion and the effect they have on objects with which they come
+into contact using the `angular momentum` :math:`\vec{L}`:
+
+.. math:: \sum \vec{\tau} = \frac{d \vec{L}}{dt}
+
+Consider a mass rotating over an axis with a force:
+
+.. math:: \sum \vec{\tau} = \vec{r} \times \sum \vec{F} = \vec{r} \times
+   \frac{d \vec{p}}{dt}
+
+Now let's make some clever substitutions. Since the definition of linear
+momentum has the same direction as :math:`\vec{v} = \frac{d\vec{r}}{dt}`, then:
+
+.. math:: \vec{v} \times \vec{p} = \frac{d\vec{r}}{dt} \times \vec{p } =0
+
+Because this is equal to `0`, we can write:
+
+.. math:: \sum \vec{\tau} = \vec{r} \times \frac{d\vec{p}}{dt} + 0
+
+.. math:: \vec{r} \times \frac{d\vec{p}}{dt} + \frac{d\vec{r}}{dt} \times \vec{p}
+
+.. math:: \frac{d(\vec{r} \times \vec{p})}{dt}
+
+Thus, we see that angular momentum is defined as:
+
+.. math:: \vec{L} = \vec{r} \times \vec{p}
+
+For the point mass:
+
+.. math:: | \vec{L} | = | \vec{r} \times \vec{p} | = r p \sin \phi = r m v \sin
+   \phi
+
+The direction of :math:`\vec{L}` follows the right hand rule, with the fingers
+in the direction of :math:`\vec{p}`.
+
+In systems of discrete masses:
+
+.. math:: \vec{L}_{tot} = (\sum_{i=1}^n m_i r_i^2) \vec{\omega}
+
+If the system is continuous:
+
+.. math:: \vec{L} = (\int r^2 dm) \vec{\omega} = I \vec{\omega}
+
+Change in Angular Momentum
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+We can classify forces on objects in a system based on whether or not the source
+of the force is within the system (internal force) or outside the system
+(external force). The net force on the system can then be written as the sum of
+all the internal and external forces:
+
+.. math:: \sum \vec{F} = \vec{F}_{int, 1} + \vec{F}_{int, 2} + ... +
+   \vec{F}_{ext, 1} + \vec{F}_{ext, 2} + ... = \sum \vec{F}_{int} + \sum
+   \vec{F}_ext
+
+Because of Newton's Third law, :math:`\sum \vec{F}_{int} = 0`, so:
+
+.. math:: \sum \vec{\tau} = \sum \vec{\tau}_{int} + \sum \vec{\tau}_{ext} =
+   \vec{r} \times \sum \vec{F}_{int} + \vec{r} \times \sum \vec{F}_ext = \vec{r}
+   \times \sum \vec{F}_{ext} = \sum \vec{\tau}_{ext}
+
+.. math:: \Rightarrow \sum \vec{\tau} = \sum \vec{\tau}_{ext}
+
+So, for a system of point masses or a rigid body, Newton's second Law for
+rotational motion becomes:
+
+.. math:: \sum \vec{\tau} = \sum \vec{\tau}_{ext} = \frac{d \vec{L}_{tot}}{dt}
+
+Indeed, for constant :math:`I` we get:
+
+.. math:: \sum \vec{\tau} = \frac{d \vec{L}}{dt} = \frac{d (I \vec{\omega})}{dt}
+   = \frac{dI}{t} \vec{\omega} + I \frac{d \vec{\omega}}{dt}
+
+If :math:`I` is constant, then :math:`\frac{dI}{dt} = 0`, so the first term
+disappears, and using :math:`\frac{d\vec{\omega}}{dt} = \vec{\alpha}` we are
+left with:
+
+.. math:: \sum \vec{\tau} = I \vec{\alpha}
+
+Conservation of Angular Momentum
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Let's write the most general expression of Newton's Second Law for rotational
+motion to describe a system of objects:
+
+.. math:: \sum \vec{\tau}_{ext} = \frac{d \vec{L}_{tot}}{dt}
+
+If we multiply both sides with :math:`dt` and take the integral of the equation:
+
+.. math:: \int_{t_i}^{t_f} \sum \vec{\tau} dt = \int_{\vec{L}_{tot, i}}^{\vec{L}_{tot, f}} d\vec{L}_{tot}
+
+We now define the left-hand side of the equation to be equal to the rotational
+impulse:
+
+.. math:: \vec{\textit{I}}_{ext, r} := \int_{t_i}^{t_f} \sum \vec{\tau}_{ext} dt
+
+So:
+
+.. math:: \vec{\textit{I}}_{ext, r} = \int_{\vec{L}_{tot, i}}^{\vec{L}_{tot, f}} d\vec{L}_{tot} = \vec{L}_{tot, f} - \vec{L}_{tot, i} = \Delta \vec{L}_{tot}
+
+or:
+
+.. math:: \vec{L}_{tot, i} + \vec{\textit{I}}_{ext, r} = \vec{L}_{tot, f}
+
+This is the Angular Momentum-Impulse Theorem, which is really Newton's Second
+Law for rotational motion written in a different form. Therefore, it is always
+true.
+
+If the rotational impulse :math:`\vec{\textit{I}}_{ext, r}` is zero, then the
+total angular momentum remains constant in both magnitude and direction:
+
+.. math:: \vec{L}_{tot, i} = \vec{L}_{tot, f}
+
+Work and Energy
+---------------
+
+Recall the definition of work:
+
+.. math:: W = \int dW = \int_{S_i}^{S_f} \vec{F} \cdot d\vec{S} =
+   \int_{S_i}^{S_f} F dS \cos \phi
+
+where :math:`\vec{F}` is the force exerted on the object, :math:`d\vec{S}` is
+the infinitesimal displacement of the object, and :math:`\phi` is the angle
+between these two vectors. Since we are computing the scalar product between
+force and displacement, only the component of the force that is parallel to the
+displacement does work. Work expresses how much energy is transformed from one
+form to another. Then, using the concept of work and Newton's Second Law, we can
+define kinetic energy and derive the Work-Kinetic Energy theorem. We will follow
+a similar trajectory for rotational motion.
+
+Since :math:`d\vec{S} = d \vec{\theta} \times \vec{r}`, the work :math:`dW` done
+by the force :math:`\vec{F}` during the interval :math:`dt` is given by:
+
+.. math:: dW = \vec{F} \cdot d\vec{S} = \vec{F} \cdot (d\vec{\theta} \times
+   \vec{r})
+
+We can now use the identity that :math:`\vec{A} \cdot (\vec{B}\times \vec{C}) =
+\vec{B} \cdot (\vec{C}\times \vec{A})` so the equation becomes:
+
+.. math:: dW = d\vec{\theta} \cdot (\vec{r} \times \vec{F}) = d \vec{\theta}
+   \times \vec{\tau} = \vec{\tau} \cdot d \vec{\theta}
+
+Therefore:
+
+.. math:: W = \int dW = \int_{\theta_i}^{\theta_f} \vec{\tau} \cdot d\vec{\theta} = \int_{\theta_i}^{\theta_f} \tau d\theta \cos \phi
+
+Now, we know that the total work is given by the formula (I will not demonstrate
+it here), also known as `Kinetic Energy`:
+
+.. math:: W_{net} = \int_{S_i}^{S_f} \sum \vec{F} \cdot d\vec{S} =
+   \frac{1}{2}mv^2
+
+In a similar way, we can derive the net torque:
+
+.. math:: W_{net, torque} = \int_{\theta_i}^{\theta_f} \sum \vec{\tau} \cdot d
+   \vec{\theta}
+
+If the moment of inertia is constant, then :math:`\sum \vec{\tau} = I
+\vec{\alpha}`:
+
+.. math:: W_{net, torque} = \int_{\theta_i}^{\theta_f} I \vec{\alpha} \cdot d
+   \vec{\theta} = \int_{\theta_i}^{\theta_f} I \frac{d\vec{\omega}}{dt} \cdot
+   d\vec{\theta} = \int_{\theta_i}^{\theta_f} I d\vec{\omega} \cdot
+   \frac{d\vec{\theta}}{dt} = \int_{\omega_i}^{\omega_f} I \vec{\omega} \cdot
+   d\vec{\omega}
+
+Now using :math:`d \vec{\omega} \cdot \vec{\omega} = \frac{1}{2} d(\omega^2)`,
+then:
+
+.. math:: W_{net, torque} = \frac{I}{2} \int_{\omega_i}^{\omega_f} d(\omega^2) =
+   \frac{1}{2} I \omega^2_f - \frac{1}{2} I \omega^2_i
+
+And we define:
+
+.. math:: K_{rot} = \frac{1}{2} I \omega^2
+
+In this form, this equation says that the net work done by all torques results
+in the change in the rotational kinetic energy of the object. We can easily
+extend these equations and apply them to a system of objects, where we could
+have multiple forces or torques on different objects in the system:
+
+.. math:: K_{rot, tot} = K_{rot, 1} + K_{rot, 2} + ... + K_{rot, n}
+
+For a system of masses, or a continuous rigid body:
+
+.. math:: K_{rot} = \frac{1}{2}m_1 \omega^2 r_1^2 + \frac{1}{2}m_2 \omega^2
+   r_2^2 + ... + \frac{1}{2} m_n \omega^2 r_n^2 = \frac{1}{2} \omega^2 (m_1
+   r_1^2 + m_2r_2^2 + ... + m_n r_n^2) = \frac{1}{2} \omega^2 (\int_{i=1}^n m_i
+   r_i^2)
+
+.. math:: K_{rot} = \frac{1}{2} \omega^2 (\int r^2 dm)
+
+Power due to a Torque
+^^^^^^^^^^^^^^^^^^^^^
+
+In linear motion, we defined the instantaneous power :math:`P` of a force the be
+the rate at which a force does work:
+
+.. math:: \frac{dW}{dt} = \frac{\vec{F} \cdot d\vec{S}}{dt} = \vec{F} \cdot
+   \vec{v}
+
+If we are looking at the power due to the net force:
+
+.. mah:: P_{net} = \sum \vec{F} \cdot \vec{v}
+
+In a similar way, we can find the power delivered by a torque in rotational
+motion:
+
+.. math:: P_{rot} = \frac{dW}{dt} = \frac{\vec{\tau} \cdot d\vec{\theta}}{dt} =
+   \vec{\tau} \cdot \vec{\omega}
+
+.. math:: P_{net, torque} = \sum \vec{\tau} \cdot \vec{\omega}
+
+Conservation of Energy and Mechanical Energy
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Like for linear motion:
+
+.. math:: W_{net, torque} = W_{\tau, CF} + W_{\tau, NCF}
+
+.. math:: K_{rot, i} + W_{\tau, CF} + W_{\tau, NFC} = K_{rot, f}
+
+.. math:: K_{rot, i} + U_i + W_{\tau, NCF} = K_{rot, f} + U_f
+
+If :math:`W_{\tau NCF} = 0` then:
+
+.. math:: K_{rot, i} + U_i = K_{rot, f} + U_f
+
+Combining Translation and Rotation
+----------------------------------
+
+Chasles's Theorem
+^^^^^^^^^^^^^^^^^
+
+Chasles' theorem tells us that we can study the general motion of any rigid body
+by combining two independent motions: one is the translational motion of the
+center of mass, and the second is the rotation of all points of the body about
+the axis through the center of mass.
+
+Energy of Objection in both Translational and Rotational Motion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Studying the energy, a system that combines both translational motion and
+rotational motion will yield the total kinetic energy:
+
+.. math:: K_{tot} = K_{cm} + K_{rot} = \frac{1}{2}m v_{cm}^2 + \frac{1}{2} I
+   \omega^2
+
+An interesting property is the ration of energy:
+
+.. math:: \frac{K_{cm}}{K_{rot}} = \frac{\frac{1}{2}M v_{cm}^2}{\frac{1}{2} I
+   \omega^2} = \frac{M \omega^2 R^2}{I \omega^2} = \frac{M R^2}{I}
+
+This tells us what percentage of he work done on a rolling object results in a
+change in the translational kinetic energy vs the rotational kinetic energy.

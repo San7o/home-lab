@@ -35,7 +35,7 @@ https://www.automotivelinux.org/news/feed "Linux" "Linux Foundation" "Embedded"
 ## --------------
 
 ### Igalia
-https://planet.igalia.com/rss20.xml "Linux" "Embedded"
+# https://planet.igalia.com/rss20.xml "Linux" "Embedded"
 ### Collabora
 https://www.collabora.com/feed "Linux" "Embedded"
 ### Bootlin
@@ -45,7 +45,7 @@ https://blog.armbian.com/tag/armbian/feed "Linux" "Embedded"
 ### Linux phone
 https://nura.eco/devel/feed.atom "Linux" "Embedded"
 https://nura.eco/blog/feed.atom "Linux" "Embedded"
-### Crazy embeded linux developer
+### Crazy embedded linux developer
 https://www.marcusfolkesson.se/index.xml "Linux" "Embedded"
 ### Talented Igalia developer
 https://mairacanal.github.io/atom.xml "Linux" "Embedded" "Graphics"
@@ -77,7 +77,7 @@ https://pixelcluster.dev/feed.xml "Linux" "Graphics"
 https://blog.aheymans.xyz/index.xml "Embedded" "Firmware"
 https://www-concept.deinde.dev/blog/rss "Embedded" "Firmware"
 # The embedded rustacean
-https://rss.beehiiv.com/feeds/LyzGmG4pKl.xml "Embedded" "Rust"
+# https://rss.beehiiv.com/feeds/LyzGmG4pKl.xml "Embedded" "Rust"
 
 
 # Networking
@@ -86,7 +86,7 @@ https://rss.beehiiv.com/feeds/LyzGmG4pKl.xml "Embedded" "Rust"
 # Cloudflare
 https://blog.cloudflare.com/rss "Networking"
 # Recent RFCs
-https://www.rfc-editor.org/rfcrss.xml "Networking" "IETF"
+# https://www.rfc-editor.org/rfcrss.xml "Networking" "IETF"
 # RIPE blog
 https://labs.ripe.net/feed.xml "Networking"
 # APNIC blog
@@ -136,7 +136,7 @@ https://proofsandprompts.com/feed/ "Math"
 # ==
 
 # OpenAI blog
-https://openai.com/news/rss.xml "AI" "News"
+# https://openai.com/news/rss.xml "AI" "News"
 
 
 # Research
@@ -153,31 +153,31 @@ https://rss.arxiv.org/rss/cs.DC "Research"
 # Arxiv Performance
 https://rss.arxiv.org/rss/cs.PF "Research"
 # Arxiv Hardware Architecture
-https://rss.arxiv.org/rss/cs.AR "Research"
+# https://rss.arxiv.org/rss/cs.AR "Research"
 # USENIX news
 # Usenix publications: https://www.usenix.org/publications/proceedings
 https://www.usenix.org/rss.xml "Research"
 # Google research
-https://research.google/blog/rss/ "Research"
+# https://research.google/blog/rss/ "Research"
 
 # Finance
 # =======
 
 # Sometimes may be interesting
-https://ofdollarsanddata.com//feed "Finance"
+# https://ofdollarsanddata.com//feed "Finance"
 # General finance news
-https://www.thedailyupside.com//feed "Finance" "News"
+# https://www.thedailyupside.com//feed "Finance" "News"
 
 
 # Misc
 # ====
 
 # Hacker News
-https://hnrss.org/frontpage "Misc" "News"
+# https://hnrss.org/frontpage "Misc" "News"
 # General hardware / AI / HPC news
-https://www.nextplatform.com/?lab_viewport=rss "Misc" "News"
+# https://www.nextplatform.com/?lab_viewport=rss "Misc" "News"
 # General general news
-https://www.tomshardware.com/feeds.xml "Misc" "News"
+# https://www.tomshardware.com/feeds.xml "Misc" "News"
 # Netflix blog
 https://netflixtechblog.com/feed "Misc"
 # OG NVIDIA developer with some interesting posts sometimes
